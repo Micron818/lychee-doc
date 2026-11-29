@@ -65,7 +65,7 @@ COMMENT ON COLUMN lychee_erp.mrp_results.convert_status
 ;
 
 COMMENT ON COLUMN lychee_erp.mrp_results.has_bom
-	IS '运算时自制件是否存在相对 runDate 的有效 APPROVED BOM；采购建议恒为 false，PRODUCTION 且 false 表示仅制程'
+	IS '计划开工日是否有已审核且有效的 BOM'
 ;
 
 COMMENT ON COLUMN lychee_erp.mrp_results.converted_quantity

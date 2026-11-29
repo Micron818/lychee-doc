@@ -75,9 +75,10 @@ PP 模組負責管理生產製造相關的基礎資料與流程。本模組設�
     *   `is_active`: 標記是否為當前生效的主要版本。
     *   `approved_by` / `approved_at`: 核准人與核准時間。核准時由服務端寫入，反核准時清空；作廢與取消作廢不改。既有已核准資料留空，不回填。
 
-### 3.6 MRP 運算紀錄 (mrp_runs / mrp_results / mrp_schedules)
+### 3.6 MRP 運算紀錄 (mrp_runs / mrp_results / 解釋表 / mrp_schedules)
 *   `mrp_runs`: 記錄每次 MRP 的執行參數。`factory_id` 可空，資料範圍依工廠過濾。`planning_horizon_days` 為計劃展望天數；`trigger_source` 預設 `MANUAL`；`run_mode` 預設 `OPERATIVE`；`triggered_by` 記錄觸發人。
-*   `mrp_results`: (可選) 暫存詳細運算過程或例外訊息，但主要產出已實體化為 `planned_orders`。
+*   `mrp_results`: 本次運算的計劃訂單建議。`has_bom` 表示計劃開工日是否有已審核且有效的 BOM。再生運算只刪未固化的結果，不刪解釋表。
+*   `mrp_material_plans` / `mrp_plan_elements` / `mrp_lot_steps` / `mrp_exceptions`: 同一次運算凍住的物料參數、供需元素、數量橋和例外。生命週期等於 `mrp_runs`，`mrp_run_id` 為 `ON DELETE CASCADE`。`parameter_id` 可空，刪除參數配置時 `ON DELETE SET NULL`。不指向 `mrp_results`。
 *   `mrp_schedules`: MRP 排程。`factory_id` 可空，資料範圍依工廠過濾。
 
 ## 4. 關鍵選項值建議 (Reference Data)
@@ -115,5 +116,9 @@ PP 模組負責管理生產製造相關的基礎資料與流程。本模組設�
 | **bill_of_materials** | `docs/database/sql/schema_tables/PP/bill_of_materials.sql` | BOM 表頭 |
 | **bom_items** | `docs/database/sql/schema_tables/PP/bom_items.sql` | BOM 表身 |
 | **mrp_runs** | `docs/database/sql/schema_tables/PP/mrp_runs.sql` | MRP 執行紀錄 |
+| **mrp_material_plans** | `docs/database/sql/schema_tables/PP/mrp_material_plans.sql` | MRP 物料快照 |
+| **mrp_plan_elements** | `docs/database/sql/schema_tables/PP/mrp_plan_elements.sql` | MRP 供需元素 |
+| **mrp_lot_steps** | `docs/database/sql/schema_tables/PP/mrp_lot_steps.sql` | MRP 數量橋 |
+| **mrp_exceptions** | `docs/database/sql/schema_tables/PP/mrp_exceptions.sql` | MRP 例外 |
 | **mrp_schedules** | `docs/database/sql/schema_tables/PP/mrp_schedules.sql` | MRP 排程 |
 
