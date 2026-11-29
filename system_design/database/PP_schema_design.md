@@ -73,6 +73,7 @@ PP 模組負責管理生產製造相關的基礎資料與流程。本模組設�
     *   `product_material_id`: 對應到 MM 模組的父階物料 ID。
     *   `version`: 版本號 (如 V1.0, 2023-Q1)。
     *   `is_active`: 標記是否為當前生效的主要版本。
+    *   `approved_by` / `approved_at`: 核准人與核准時間。核准時由服務端寫入，反核准時清空；作廢與取消作廢不改。既有已核准資料留空，不回填。
 
 ### 3.6 MRP 運算紀錄 (mrp_runs / mrp_results / mrp_schedules)
 *   `mrp_runs`: 記錄每次 MRP 的執行參數。`factory_id` 可空，資料範圍依工廠過濾。`planning_horizon_days` 為計劃展望天數；`trigger_source` 預設 `MANUAL`；`run_mode` 預設 `OPERATIVE`；`triggered_by` 記錄觸發人。

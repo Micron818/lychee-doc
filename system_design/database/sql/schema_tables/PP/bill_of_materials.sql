@@ -16,7 +16,9 @@ CREATE TABLE lychee_erp.bill_of_materials
 	created_at timestamp without time zone NULL,
 	updated_at timestamp without time zone NULL,
 	created_by bigint NULL,
-	updated_by bigint NULL
+	updated_by bigint NULL,
+	approved_by bigint NULL,
+	approved_at timestamp without time zone NULL
 )
 ;
 
@@ -44,6 +46,10 @@ ALTER TABLE lychee_erp.bill_of_materials ADD CONSTRAINT fk_bom_created_by
 
 ALTER TABLE lychee_erp.bill_of_materials ADD CONSTRAINT fk_bom_updated_by
 	FOREIGN KEY (updated_by) REFERENCES lychee_erp.users (id) ON DELETE No Action ON UPDATE No Action
+;
+
+ALTER TABLE lychee_erp.bill_of_materials ADD CONSTRAINT fk_bom_approved_by
+	FOREIGN KEY (approved_by) REFERENCES lychee_erp.users (id) ON DELETE No Action ON UPDATE No Action
 ;
 
  
