@@ -1,7 +1,7 @@
 # MRP 运算可解释性
 
 > 编写日期：2026-11-29  
-> 状态：设计，未实现。同日修订：外键与快照保留、数量桥字段、例外粒度，以及和现有枚举、供给 DTO、提前返回的衔接。  
+> 状态：设计，未实现。同日再修订：预计可用量按行滚动、计划订单未展开的父件快照、供给排除顺序，以及结果被删后的物料入口。  
 > 对应 [02-evolution-plan.md](./02-evolution-plan.md) Phase 6 里的「例外视图」和「结果层供需投影」。本次与上次建议的差异比对、模拟 Run 仍留在演进计划，不在本文。
 
 计划员打开的是**这一次运算冻住的供需和判定**，不是运算之后又会变的库存、BOM 和 MRP 参数。
@@ -73,13 +73,13 @@
 
 四张表都带 `tenant_id`（`@TenantId`）、`mrp_run_id`、`factory_id`、`material_id`。不在 DTO 里暴露 `tenantId`。`factory_id` 非空。
 
-数量列 `numeric(18,6)`，非空且默认 0 的在下表标出。`lead_time_days` 为 `numeric(10,2)`，与 `mrp_parameters` 一致。日期是 `date`。枚举存 `varchar`，与现有 MRP 表一样用枚举名。
+数量列 `numeric(18,6)`，非空且默认 0 的在下表标出。`lead_time_days` 为 `numeric(10,2)`，与 `mrp_parameters` 一致。日期是 `date`。枚举存枚举名。现有 MRP 表的枚举列是 `varchar(20)`，这次有两列装不下：`mrp_exceptions.code` 用 `varchar(50)`（`RECEIPT_COVERED_BY_FACTORY_ORDER` 有 32 个字符），`parameter_level` 用 `varchar(40)`（`LEVEL_1_FACTORY_MATERIAL` 有 24 个字符）。实体 `@Column(length = …)` 与列宽一致。
 
 Liquibase：`lychee-erp/src/main/resources/db/changelog/v2/2026/1129-001-mrp-explainability.sql`。同步 `system_design/database/sql/schema_tables/PP/` 下四张表的当前结构，以及 `PP_schema_design.md`。同一次改动把 `mrp_results.has_bom` 的列注释改成「计划开工日是否有已审核且有效的 BOM」。
 
-四张实体都挂 `@DataScopeResource(path = "/pp/mrp-runs", dimension = FACTORY, field = "factoryId")`，过滤条件与 `MrpResult` 相同：`factory_id in (:ids)`。全厂 Run 的行已经拆到具体工厂，不用 `nullVisible`。
+四张实体都继承 `AuditableEntity`，保留 `created_at`、`updated_at`、`created_by`、`updated_by`。都挂 `@DataScopeResource(path = "/pp/mrp-runs", dimension = FACTORY, field = "factoryId")`，并按 `MrpResult` 配齐 `@FilterDef` 与 `@Filter`：`factory_id in (:ids)`。全厂 Run 的行已经拆到具体工厂，不用 `nullVisible`。
 
-外键只有两条。`mrp_run_id` → `mrp_runs`，`ON DELETE CASCADE`。`mrp_material_plans.parameter_id` → `mrp_parameters`，可空，`ON DELETE SET NULL`。不建指向 `mrp_results`、`mrp_plan_elements` 的外键。
+外键：`mrp_run_id` → `mrp_runs`，`ON DELETE CASCADE`。`mrp_material_plans.parameter_id` → `mrp_parameters`，可空，`ON DELETE SET NULL`。`tenant_id`、`factory_id`、`material_id` 按 `mrp_results` 的惯例建外键，`ON DELETE NO ACTION`。不建指向 `mrp_results`、`mrp_plan_elements` 的外键。`bom_id` 也不建外键，草稿 BOM 日后删除不被解释行挡住。新枚举放在 `lychee-erp-common`，`EnumController` 在 `lychee-erp-adm`，不能放进 `lychee-erp-pp`。
 
 索引：
 
@@ -111,7 +111,9 @@ Liquibase：`lychee-erp/src/main/resources/db/changelog/v2/2026/1129-001-mrp-exp
 | `period_days` | 非空 | 整数。无期间为 0 |
 | `lead_time_days` | 非空 | `numeric(10,2)` |
 
-`getEffectiveParameter` 改为返回「层级 + 来源 id + 参数值」。第 2–5 层在克隆前记下源行 id。克隆仍会改写工厂和物料，层级不能从事后对象反推。计算仍用同一套数值。
+`getEffectiveParameter` 改为返回不可变值对象「层级 + 来源 id + 参数值」，缓存里换这个对象，不再缓存 `MrpParameter` 实体。现有方法上的 `@Cacheable` 必须跟着换值类型，不能把带懒加载的实体放进新形状。第 2–5 层在克隆前记下源行 id。克隆仍会改写工厂和物料，层级不能从事后对象反推。计算仍用同一套数值。
+
+只被排除、没有进入净算的物料，日期正常的预计入库也写入元素：`participates=false`，`projected_available` 为空，不写例外。否则界面上只看得到无日期的那张单，看不到同一物料上日期正常的在途。无日期、结余为 0 的仍按决定 16，等低阶码循环结束后再筛选。
 
 ### 4.2 `mrp_plan_elements`
 
@@ -122,7 +124,7 @@ Liquibase：`lychee-erp/src/main/resources/db/changelog/v2/2026/1129-001-mrp-exp
 | `element_type` | 非空 | `ON_HAND` / `DEMAND` / `SCHEDULED_RECEIPT` / `PLANNED_RECEIPT` |
 | `element_date` | 可空 | 期初可用用 `runDate`。需求用需求日，预计入库用入库日，计划收货用建议日。没有日期的排除行为空 |
 | `quantity` | 非空 | 正数。参与净算的供给等于计入数量；不参与的供给等于单据未清数量，供阅读，不加进预计可用量 |
-| `projected_available` | 可空 | 应用到本行之后的预计可用量。`participates=false` 时为空 |
+| `projected_available` | 可空 | 按 `sort_no` 把本行数量计入之后的预计可用量，不是「该日结束时一个数」。同日拆出的多张计划收货要能看出逐行变化。`participates=false` 时为空，也不参与后面各行的滚动 |
 | `participates` | 非空 | 参与净算为 true |
 | `source_type` / `source_id` / `source_order_no` | 可空 | 来源。期初可用三者为空。类型沿用 `PeggingOrderType`。`source_id` 的含义与今天供给收集相同：采购申请、采购订单、委外是明细 id，计划订单和生产工单是单头 id。`source_order_no` 一律是单头号码 |
 | `mrp_result_id` | 可空 | 仅 `PLANNED_RECEIPT`。逻辑 id |
@@ -137,7 +139,7 @@ Liquibase：`lychee-erp/src/main/resources/db/changelog/v2/2026/1129-001-mrp-exp
 1. `ON_HAND` 永远第一，即使其他行的日期早于 `runDate`
 2. 其余行按 `element_date` 从早到晚；日期为空的排除行放在该物料最后
 3. 同一天：`SCHEDULED_RECEIPT`，然后 `DEMAND`，然后 `PLANNED_RECEIPT`
-4. 同类型再按 `source_id`
+4. 同类型再按 `source_type`、`source_id`、收集顺序。同一天既有工厂订单又有工单组件时，不拿不同表的 id 直接比。同一工单两行相同物料的 `source_id` 相同，靠收集顺序稳住。`PLANNED_RECEIPT` 没有 `source_id`，按生成顺序排，保存后就是 `mrp_result_id` 升序
 5. `participates=false` 且有日期的行，排在同一天同类型的末尾，不改变预计可用量
 
 前端按 `sort_no` 展示，不再按 `element_date` 排。逾期需求的日期可以早于期初可用那一行。
@@ -163,7 +165,7 @@ Liquibase：`lychee-erp/src/main/resources/db/changelog/v2/2026/1129-001-mrp-exp
 | `MIN_LOT` | 被抬到最小批量 | 抬高前 → 最小批量 |
 | `MAX_LOT` | 被最大批量封顶 | 封顶前 → 本张批量。剩余缺口由下一张建议的 `NET` 继续 |
 
-顺序与代码一致：窗口或固定批量，然后取整，然后最小，然后最大。最大批量没有把数量改小的那一张不写 `MAX_LOT`。参数值不在步骤上重复，读物料快照。
+顺序与代码一致：窗口或固定批量，然后取整，然后最小，然后最大。最大批量没有把数量改小的那一张不写 `MAX_LOT`。是否变化用 `BigDecimal.compareTo != 0`，不用 `equals`，避免 `10` 和 `10.000000` 被当成两步。参数值不在步骤上重复，读物料快照。
 
 提前期不进数量桥。`PLANNED_RECEIPT` 的 `element_date` 是建议日。`MrpResult.plannedStartDate` 仍是建议日减 `ceil(lead_time_days)`。
 
@@ -179,7 +181,7 @@ Liquibase：`lychee-erp/src/main/resources/db/changelog/v2/2026/1129-001-mrp-exp
 | `source_type` / `source_id` / `source_order_no` | 可空 | 被排除的需求或供给 |
 | `quantity` / `related_quantity` | 可空 | 见下表。`related_quantity` 没有第二数时为空 |
 
-写入时按下面的键归并，已有则不插第二行。键里带空的来源或空的建议 id 也要归并，不能依赖数据库唯一约束。
+写入时按下面的键归并。键里带空的来源或空的建议 id 也要归并，不能依赖数据库唯一约束。`BEYOND_HORIZON`、`DEMAND_NO_DATE`、`RECEIPT_NO_DATE`、`RECEIPT_COVERED_BY_FACTORY_ORDER` 撞键时，把 `quantity` 和已有值的 `related_quantity` 加到已有行，不丢第二笔数量。其余码撞键则不插第二行。元素仍然各写各的：工单组件的 `source_id` 是单头，同一工单两行相同物料会合成一条例外，数量是两行之和。
 
 | 码 | 归并键（都含 run、工厂、物料、码） |
 |---|---|
@@ -197,7 +199,9 @@ BOM 候选在内存里决定，禁止按每张建议再查一次库。自制件�
 4. 否则：`NO_BOM`。
 5. 采用了 BOM 但启用子件为空：`BOM_NO_ACTIVE_ITEMS`，`hasBom` 仍为 true，不展开。
 
-第 2–5 种同时写 `NO_DEPENDENT_DEMAND` 到这张建议上。已确认计划订单展开失败时没有 `MrpResult`，`NO_DEPENDENT_DEMAND` 的来源记为该计划订单。
+版本号最大与 `findActiveBomsByDate` 相同：`version` 按字符串降序，取第一笔，不把版本号转成数字。
+
+第 2–5 种同时写 `NO_DEPENDENT_DEMAND`。建议上的例外挂这张 `MrpResult`。已确认计划订单没有 `MrpResult`：例外的 `material_id` 是父件，来源是该计划订单；父件还没有物料快照时补一行（期初可用留空）。这里同样覆盖「BOM 存在但启用子件为空」，不是只在 BOM 完全缺失时写。父件上不写 `DEMAND` 元素。
 
 | 码 | 档 | 何时写 | `quantity` / `related_quantity` |
 |---|---|---|---|
@@ -208,11 +212,11 @@ BOM 候选在内存里决定，禁止按每张建议再查一次库。自制件�
 | `NO_DEPENDENT_DEMAND` | ACTION | 因上面四种，或已确认计划订单同样没有可展开 BOM，子件需求没有生成 | |
 | `BEYOND_HORIZON` | ACTION | 需求日晚于 `runDate + planningHorizonDays`。期间天数为空时不会出现。已确认计划订单超期时记在**父件物料**上，来源是该计划订单，不展开子件，也不在父件上写 `DEMAND` 元素。对父件来说这张计划订单是供给，被跳过的是子件展开 | 需求数量。计划订单超期时用订单数量 |
 | `DEMAND_NO_DATE` | ACTION | 需求被跳过，因为没有需求日。包括工单组件（开工日、完工日都空）、工厂订单行没有交期 | 被跳过的数量 |
-| `RECEIPT_NO_DATE` | ACTION | 预计入库被跳过，因为没有入库日或完工日。只记那些本应和某条需求候选同一物料的单据 | 未清数量 |
-| `RECEIPT_COVERED_BY_FACTORY_ORDER` | ACTION | 工单或委外按上一节公式结余为 0 | 未清数量 / `excluded_quantity`（等于未清） |
+| `RECEIPT_NO_DATE` | ACTION | 预计入库被跳过，因为没有入库日或完工日。先看日期，再看结余：日期为空就记这一码，即使结余也是 0，不再另记抵完。只记低阶码循环结束后仍属于某条需求候选的物料 | 未清数量 |
+| `RECEIPT_COVERED_BY_FACTORY_ORDER` | ACTION | 有日期，且工单或委外按上一节公式结余为 0 | 未清数量 / `excluded_quantity`（等于未清） |
 | `PLANNED_START_IN_PAST` | ACTION | 计划开工日早于 `runDate` | |
 | `COVERED_BY_SUPPLY` | INFO | 有参与净算的需求，且一张建议都没产生 | 本次参与净算的需求数量之和（多天相加） / 期初可用 |
-| `SAFETY_STOCK` | INFO | 产生了建议，且若安全库存为 0 则当天不会缺料。同一张建议只写一行，不按缺料日拆 | 安全库存 / 不含安全库存时的预计可用量 |
+| `SAFETY_STOCK` | INFO | 进入这张建议对应的那一轮 `while` 之前，预计可用量已经 `≥ 0`，缺料只因安全库存。不把安全库存改成 0 再重跑一遍。同一天被最大批量拆开的下一张，按它自己那一轮之前的预计可用量单独判断 | 安全库存 / 这一轮开始前的预计可用量 |
 | `PERIOD_WINDOW` | INFO | 这张建议写了 `PERIOD_WINDOW` 步骤 | 当天净需求 / 窗口净需求 |
 | `FIXED_LOT` | INFO | 写了 `FIXED_LOT` 步骤 | 上一步输出 / 本步输出 |
 | `ROUNDING` | INFO | 写了 `ROUNDING` 步骤 | 取整前 / 取整后 |
@@ -228,15 +232,17 @@ BOM 候选在内存里决定，禁止按每张建议再查一次库。自制件�
 
 ## 5. 界面
 
-都在现有 MRP Run 详情里，权限 `/pp/mrp-runs:read`。文案进 `src/locales/{en-US,zh-CN,vi-VN}/` 的页面语言包，三语一起加。例外码和参数层级用已导出的枚举文案，不在页面语言包里再写一份。
+都在现有 MRP Run 详情里，权限 `/pp/mrp-runs:read`。文案进 `src/locales/{en-US,zh-CN,vi-VN}/` 的页面语言包，三语一起加。例外码、参数层级和来源单据类型用枚举文案，不在页面语言包里再写一份。来源类型复用 `PeggingOrderType`：补进 `EXPORT_ENUMS`，并在三语 `enums*.properties` 补上现有文件里没有的 `OUTSOURCE_ORDER`，键的相对位置与英文文件一致。供需上的来源名称走这套枚举，不沿用追溯组件里手写的映射。
 
-Run 不是 `COMPLETED` 时，例外和供需显示空状态「运算未完成，没有供需快照」。失败会回滚本次写入，进行中的事务还没提交，两种情况都没有行，不用分两套文案。
+Run 不是 `COMPLETED` 时，例外、物料和供需显示空状态「运算未完成，没有供需快照」。失败会回滚本次写入，进行中的事务还没提交，两种情况都没有行，不用分两套文案。
 
-**例外。** Run 详情增加例外列表。默认 `severity=ACTION`，可改成全部或只看 `INFO`，可按码、物料筛选。`NO_BOM`、`BOM_NOT_APPROVED`、`BOM_NOT_EFFECTIVE` 显示查询日、候选版本和当时状态。点物料打开该物料的供需。
+**物料。** Run 详情增加物料列表，数据来自 `mrp_material_plans`。结果行和例外行仍然可以点进供需。结果被后续再生运算删掉、并且该物料没有任何例外时，只剩这个列表能打开快照。
 
-**结果行。** `hasBom=false` 时，现有「仅制程」标记旁显示该建议自己的 BOM 例外码（`NO_BOM`、`BOM_NOT_APPROVED` 或 `BOM_NOT_EFFECTIVE`）。不显示 `NO_DEPENDENT_DEMAND`，那个码在例外列表里。不回查 BOM 主数据。结果行已被后续再生运算删掉时，这一列自然不存在；供需仍从元素读。
+**例外。** 默认 `severity=ACTION`，可改成全部或只看 `INFO`，可按码、物料筛选。`NO_BOM`、`BOM_NOT_APPROVED`、`BOM_NOT_EFFECTIVE`、`BOM_NO_ACTIVE_ITEMS` 显示查询日、候选或已采用的版本和当时状态。点物料打开该物料的供需。
 
-**供需。** 从结果行、例外行打开，范围是该 Run 的该工厂、该物料。
+**结果行。** `hasBom=false` 时，现有「仅制程」标记旁显示 `NO_BOM`、`BOM_NOT_APPROVED` 或 `BOM_NOT_EFFECTIVE`。`hasBom=true` 但子件都未启用时，有 BOM 标记旁显示 `BOM_NO_ACTIVE_ITEMS`。不显示 `NO_DEPENDENT_DEMAND`，那个码在例外列表里。不回查 BOM 主数据。结果行已被后续再生运算删掉时，这一列自然不存在。
+
+**供需。** 从物料列表、结果行、例外行打开，范围是该 Run 的该工厂、该物料。
 
 - 抬头：自制/采购、低阶码、参数层级、批量程序、最小/最大/取整/固定批量/期间/提前期/安全库存、期初可用。数值以快照为准。不给参数页加按 id 定位，参数列表今天也没有这条路由；参数行被删或本来就是系统默认时，`parameter_id` 为空，抬头只显示层级和当时的数。
 - 表：严格按 `sortNo`。日期、元素、来源单号、数量、预计可用量。`participates=false` 的行标为未参与。组件需求行展示父件数量、用量、损耗率。
@@ -250,19 +256,21 @@ Run 不是 `COMPLETED` 时，例外和供需显示空状态「运算未完成，
 
 沿用 `/api/v1/pp/mrp-runs`，`@PreAuthorize("hasAuthority('/pp/mrp-runs:read')")`。分页请求用 `ProPageRequest`。手写 DTO，同步 `lychee-frontend/src/services/pp/mrp-run/model.ts` 与 `api.ts`，端点写入 `endpoints.ts`。
 
-新枚举 `MrpExceptionCode`、`MrpExceptionSeverity`、`MrpElementType`、`MrpLotStepCode` 注册到 `EnumController.EXPORT_ENUMS`。`MrpParameterLevel` 已经导出，不重复注册。三语 `enums*.properties` 的 key 顺序与英文文件一致。
+新枚举 `MrpExceptionCode`、`MrpExceptionSeverity`、`MrpElementType`、`MrpLotStepCode` 放在 `lychee-erp-common`，注册到 `EnumController.EXPORT_ENUMS`。`MrpParameterLevel` 已经导出，不重复注册。`PeggingOrderType` 这次补注册，并补 `enum.PeggingOrderType.OUTSOURCE_ORDER` 的三语。三语 `enums*.properties` 的 key 顺序与英文文件一致。
 
-**结果分页**沿用 `POST /{id}/results/page`。`MrpResultResponse` 增加可空的 `bomExceptionCode`。`getMrpResultPage` 按本页结果 id 批量装入，只取该结果上 `NO_BOM`、`BOM_NOT_APPROVED`、`BOM_NOT_EFFECTIVE` 中的一行。没有则空。
+**结果分页**沿用 `POST /{id}/results/page`。`MrpResultResponse` 增加可空的 `bomExceptionCode`。`getMrpResultPage` 按本页结果 id 批量装入，取该结果上 `NO_BOM`、`BOM_NOT_APPROVED`、`BOM_NOT_EFFECTIVE`、`BOM_NO_ACTIVE_ITEMS` 中的一行。没有则空。
 
-**例外分页** `POST /{id}/exceptions/page`。服务端 `putIfAbsent("mrpRunId", id)`。实体上用懒加载的 `material`、`factory` 关联，过滤与结果分页同一套 `DynamicSpecifications`：`severity`、`code` 等值，`material.code` 前缀，`material.name` 包含，`factoryId` 等值。
+**物料分页** `POST /{id}/materials/page`。与结果分页相同，先 `mrpRunRepository.existsById`，Run 不存在则 404，再 `putIfAbsent("mrpRunId", id)`。筛 `material.code`、`material.name`、`factoryId`。响应是物料快照加上物料代号、名称和工厂代号、名称，供列表点进供需。
+
+**例外分页** `POST /{id}/exceptions/page`。同样先确认 Run 存在，否则 404，再 `putIfAbsent("mrpRunId", id)`。实体上用懒加载的 `material`、`factory` 关联，过滤与结果分页同一套 `DynamicSpecifications`：`severity`、`code` 等值，`material.code` 前缀，`material.name` 包含，`factoryId` 等值。
 
 `MrpExceptionResponse`：`id`、`mrpRunId`、`factoryId`、`factoryCode`、`factoryName`、`materialId`、`materialCode`、`materialName`、`severity`、`code`、`mrpResultId`、`lookupDate`、`bomId`、`bomVersion`、`bomStatus`、`validFrom`、`validTo`、`sourceType`、`sourceId`、`sourceOrderNo`、`quantity`、`relatedQuantity`。
 
-**供需** `POST /{id}/materials/{materialId}/plan`。请求体只有 `factoryId`。Run 自己有工厂时用 Run 的工厂，请求里的工厂不一致则 `ValidationException`。Run 是全厂运算时 `factoryId` 必填，缺了同样拒绝。
+**供需** `POST /{id}/materials/{materialId}/plan`。请求体只有可空的 `factoryId`。Run 不存在返回 404。Run 不是 `COMPLETED`，或该工厂该物料没有快照，都返回 200，`plan` 为 null、`elements` 为空数组，由界面显示空状态。单厂 Run 省略 `factoryId` 或传 null 时用 Run 自己的工厂；传了且不一致则 `ValidationException`。全厂 Run 的 `factoryId` 必填，缺了同样拒绝。
 
 响应：
 
-- `plan`：第 4.1 节的快照，外加物料代号和名称、工厂代号和名称
+- `plan`：第 4.1 节的快照，外加物料代号和名称、工厂代号和名称。没有快照时为 null
 - `elements`：按 `sortNo` 排好的元素。`PLANNED_RECEIPT` 嵌 `lotSteps`：`stepNo`、`stepCode`、`inputQuantity`、`outputQuantity`。其他元素没有步骤
 
 数据权限靠实体上的工厂过滤器，接口不再手写工厂白名单。
@@ -276,13 +284,13 @@ Run 不是 `COMPLETED` 时，例外和供需显示空状态「运算未完成，
 | 参数层级与数值 | `getEffectiveParameter` 的返回值。进入净算的在 `processMaterial` 写；只被排除的在种子阶段写，期初可用留空 |
 | 期初可用、安全库存、自制标记 | `processMaterial` 已取到的 `onHand`、`mrpParam`、`manufactured` |
 | 需求元素 | 传给 `MrpTimePhasedPlanner` 的 `PendingDemand`。展开事实加在 `PendingDemand` 上：`parentMrpResultId`、`bomId`、`usageQuantity`、`scrapRate`、`parentQuantity`。建议展开的子件填父件建议 id；已确认计划订单展开的子件父件建议 id 为空，来源仍是计划订单 |
-| 预计入库元素与结余 | 收集结果分成参与净算的明细和排除项。排除项（无日期、结余为 0）先按 `(factoryId, materialId)` 暂存，低阶码循环结束后再按决定 16 筛选落库。`buildReceiptIndex` 仍只加总有日期且数量为正的行。`RemoteScheduledReceiptDTO` 增加单头号码 `sourceOrderNo`，`sourceId` 的含义不变。`lychee-erp-scm` 的 `RemoteMrpSupplyServiceImpl` 填上单号，并停止在采购订单、委外单上把「日期为空」直接丢掉；日期为空的行回到引擎记 `RECEIPT_NO_DATE`，不进净算。采购申请今天已经会把空日期传回来，同样记例外 |
+| 预计入库元素与结余 | 收集给引擎的明细同时带未清数量、计入净算的数量和未计入数量，不能在返回前把未清改写成结余。日期为空的先记 `RECEIPT_NO_DATE`，不再看结余。有日期且结余为 0 的才记 `RECEIPT_COVERED_BY_FACTORY_ORDER`。这两类先按 `(factoryId, materialId)` 暂存，低阶码循环结束后再按决定 16 筛选。没进入净算、但已有物料快照的，日期正常的预计入库也落成不参与的元素。`buildReceiptIndex` 仍只加总有日期且计入量为正的行。`RemoteScheduledReceiptDTO` 增加单头号码 `sourceOrderNo`，`sourceId` 的含义不变。`lychee-erp-scm` 的 `RemoteMrpSupplyServiceImpl` 填上单号，并停止在采购订单、委外单上把「日期为空」直接丢掉。采购申请今天已经会把空日期传回来，同样先记 `RECEIPT_NO_DATE` |
 | 无完工日的已确认计划订单、无完工日的生产工单 | 不放宽 `findFirmedForMrp` 的 `endDate IS NOT NULL`。放宽会让「有开工日、无完工日」的计划订单开始展开子件，净算就变了。无完工日的计划订单用单独查询只写 `RECEIPT_NO_DATE`，不展开。生产工单无完工日仍不进供给，改记 `RECEIPT_NO_DATE` |
 | 工单组件没有开工日也没有完工日 | `DEMAND_NO_DATE`，不进 `demandMap` |
 | 超出期间 | 工厂订单、工单组件等真实需求：写 `DEMAND` 元素（`participates=false`）和 `BEYOND_HORIZON`。已确认计划订单先判断期间、再展开：超期则只在父件写物料快照和 `BEYOND_HORIZON`，不写 `DEMAND` 元素，不展开。父件若另有需求，它作为供给仍按原规则出现在供需里 |
-| 计划收货、预计可用量、数量桥 | `MrpTimePhasedPlanner` 在现有 `PlannedSupply` 之外返回逐步数量（含输入和输出）和每个事件日的预计可用量。`supplies` 为空仍返回轨迹，供 `COVERED_BY_SUPPLY` |
+| 计划收货、预计可用量、数量桥 | `MrpTimePhasedPlanner` 在现有 `PlannedSupply` 之外返回逐步数量（含输入和输出），以及按 `sort_no` 应用到每一行之后的预计可用量，不是每个事件日一个期末数。`supplies` 为空仍返回轨迹，供 `COVERED_BY_SUPPLY`。安全库存例外看这一张建议的 `while` 开始前预计可用量是否已经 `≥ 0` |
 | BOM 判定 | 替换只返回 `Optional<BillOfMaterial>` 的 `approvedBom`。展开用的 BOM 与现在相同 |
-| 已确认计划订单未展开 | `seedFirmedPlannedOrderComponentDemands` 在 BOM 为空时写例外 |
+| 已确认计划订单未展开 | `seedFirmedPlannedOrderComponentDemands` 在没有可展开 BOM，或 BOM 没有启用子件时，都在父件写例外和物料快照（还没有快照才补）。不写父件需求元素，不展开 |
 | 种子之后没有任何参与净算的需求 | 今天 `demandMap.isEmpty()` 会直接返回。改为：先把排除项和「未展开」落库，再返回。排除项也没有时，保持现在的直接返回 |
 
 `MrpTimePhasedPlanner` 的净算结果必须与改动前一致。数量桥是额外返回值，不参与再算。供给收集把日期为空的单据留到排除项，不得因此多计入一笔供给。
@@ -300,6 +308,7 @@ Run 不是 `COMPLETED` 时，例外和供需显示空状态「运算未完成，
 7. 期间批量把后续需求并进缺料日。缺料日一张建议。`NET` 是当天净需求，`PERIOD_WINDOW` 的输入是当天净需求、输出是窗口净需求。后续日期不再为已并入的数量另开建议。
 8. 没有参数行。快照 `parameter_level=LEVEL_5_SYSTEM_DEFAULT`，`parameter_id` 为空，提前期 0，产生建议时有 `LEAD_TIME_ZERO`。
 9. 某次运算的需求全部晚于计划期间。`demandMap` 为空，仍然有 `BEYOND_HORIZON`，该需求 `participates=false`，没有建议。已确认计划订单超期时，例外在父件物料上，子件没有需求行，父件供需里也不出现一条类型为需求的计划订单。
-10. 再生运算删掉上一轮未转单的 `MrpResult` 之后，上一轮 Run 的供需和数量桥仍能打开。再删除该 Run，四张表中该 Run 的行一并删除。另一工厂的 Run 不受影响。全被库存盖住、因而从未产生 `MrpResult` 的 Run，解释不被当成空跑清掉。
+10. 再生运算删掉上一轮未转单的 `MrpResult` 之后，从该 Run 的物料列表仍能打开供需和数量桥，包括没有任何例外的物料。再删除该 Run，四张表中该 Run 的行一并删除。另一工厂的 Run 不受影响。全被库存盖住、因而从未产生 `MrpResult` 的 Run，解释不被当成空跑清掉。
 11. 现有回归仍成立：有缺口时建议量、pegging、展开数量、转单和再生清理与改动前一致。解释表的存在不改变建议数量。无完工日的已确认计划订单不会因为这次改动开始展开子件。
-12. 同一物料两个开工日，一张建议是仅制程、另一张有 BOM。结果行各自的 `bomExceptionCode` 不同。全厂 Run 里两个工厂的同码例外同时存在。
+12. 同一物料两个开工日，一张建议是仅制程、另一张有 BOM。结果行各自的 `bomExceptionCode` 不同。全厂 Run 里两个工厂的同码例外同时存在。采用了 BOM 但没有启用子件时，结果行 `hasBom=true`，旁边仍显示 `BOM_NO_ACTIVE_ITEMS`。
+13. 已确认计划订单的 BOM 没有启用子件，父件自己没有别的需求。父件仍有物料快照，例外是 `BOM_NO_ACTIVE_ITEMS` 和 `NO_DEPENDENT_DEMAND`，供需里没有一条类型为需求的计划订单。同一工单两行相同物料都没有需求日：元素两行，例外一行，数量是两行之和。工单既无完工日又被工厂订单抵完时，只有 `RECEIPT_NO_DATE`。
