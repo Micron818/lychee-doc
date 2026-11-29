@@ -219,7 +219,7 @@ CANCELLED：枚举存在，无业务写入
 | MRP Parameters | 完整 CRUD |
 | MRP Schedules | 完整 CRUD；立即执行（按排程参数创建 SCHEDULED Run） |
 
-**没有：** 取消运算、模拟模式逻辑、例外清单、供需投影视图、Net Change。
+**没有：** 取消运算、模拟模式逻辑、例外清单、供需投影视图、Net Change。例外与供需快照的目标见 [03-explainability.md](./03-explainability.md)。
 
 ---
 

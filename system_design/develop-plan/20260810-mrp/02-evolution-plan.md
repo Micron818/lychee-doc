@@ -194,12 +194,9 @@
 
 ### Phase 6 — 体验与可解释性（P2）
 
-基于已有 Result + Pegging，增强计划员效率：
-
-- Run 差异比对（本次 vs 上次建议量/交期）
-- 例外视图：缺 BOM、lead time=0、净需求被 max lot 截断等（计算中写 exception 码，今日无）
-- 结果层供需投影（库存 + receipts − demands 时间轴）
-- 模拟 Run：不参与「正式清理」、不可转单或转至隔离区（字段已预留 `runMode`）
+- 例外视图与结果层供需投影：见 [03-explainability.md](./03-explainability.md)（设计已写，未实现）
+- Run 差异比对（本次 vs 上次建议量/交期）：未设计
+- 模拟 Run：不参与「正式清理」、不可转单或转至隔离区（字段已预留 `runMode`）：未设计
 
 ---
 
