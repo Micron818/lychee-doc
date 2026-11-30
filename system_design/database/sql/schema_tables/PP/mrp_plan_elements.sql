@@ -21,6 +21,7 @@ CREATE TABLE lychee_erp.mrp_plan_elements
 	gross_quantity numeric(18,6) NULL,
 	excluded_quantity numeric(18,6) NULL,
 	parent_mrp_result_id bigint NULL,
+	parent_material_id bigint NULL,
 	bom_id bigint NULL,
 	usage_quantity numeric(18,6) NULL,
 	scrap_rate numeric(18,6) NULL,
@@ -57,10 +58,18 @@ ALTER TABLE lychee_erp.mrp_plan_elements ADD CONSTRAINT fk_mrp_plan_elements_mat
 	FOREIGN KEY (material_id) REFERENCES lychee_erp.materials (id) ON DELETE No Action ON UPDATE No Action
 ;
 
+ALTER TABLE lychee_erp.mrp_plan_elements ADD CONSTRAINT fk_mrp_plan_elements_parent_material
+	FOREIGN KEY (parent_material_id) REFERENCES lychee_erp.materials (id) ON DELETE No Action ON UPDATE No Action
+;
+
 COMMENT ON COLUMN lychee_erp.mrp_plan_elements.projected_available
 	IS '计入本行之后的预计可用量；不参与净算时为空'
 ;
 
 COMMENT ON COLUMN lychee_erp.mrp_plan_elements.mrp_result_id
 	IS '计划收货对应的建议，逻辑 id，不建外键'
+;
+
+COMMENT ON COLUMN lychee_erp.mrp_plan_elements.parent_material_id
+	IS '组件需求的父件物料。有父件数量时填写，展示时读物料主数据，不回读建议'
 ;

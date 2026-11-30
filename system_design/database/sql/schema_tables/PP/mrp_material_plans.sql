@@ -58,7 +58,7 @@ ALTER TABLE lychee_erp.mrp_material_plans ADD CONSTRAINT fk_mrp_material_plans_p
 ;
 
 COMMENT ON COLUMN lychee_erp.mrp_material_plans.on_hand_quantity
-	IS '运算当时的期初可用；未进净算则为空'
+	IS '运算当时的可用库存；未进净算则为空'
 ;
 
 COMMENT ON COLUMN lychee_erp.mrp_material_plans.parameter_level
