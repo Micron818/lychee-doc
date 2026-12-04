@@ -14,6 +14,7 @@ CREATE TABLE lychee_erp.production_order_components
 	required_quantity numeric(18,6) NOT NULL   DEFAULT 0,
 	issued_quantity numeric(18,6) NOT NULL   DEFAULT 0,
 	is_backflush boolean NOT NULL   DEFAULT false,
+	substitution_strategy varchar(20) NOT NULL   DEFAULT 'MANUAL',
 	under_issue_tolerance numeric(18,6) NULL   DEFAULT 0,
 	remarks text NULL
 )

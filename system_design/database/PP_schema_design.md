@@ -24,7 +24,8 @@ PP 模組負責管理生產製造相關的基礎資料與流程。本模組設�
 核心為 BOM 的「表頭-表身」結構，並與 MM 模組的 `materials` 表形成關聯：
 *   **父階成品**: 由 `bill_of_materials` 連結至 `materials` (Product Material)。
 *   **子階組件**: 由 `bom_items` 連結至 `materials` (Component Material)。
-*   **工單用料**: 當建立 `production_orders` 時，會將 BOM 展開並複製到 `production_order_components`，作為領料依據。
+*   **替代清單**: `bom_item_substitutes` 掛在 BOM 行上，MRP 展開不讀這張表。計劃訂單轉工單時複製到 `production_order_component_substitutes`。
+*   **工單用料**: 當建立 `production_orders` 時，會將 BOM 展開並複製到 `production_order_components`，作為領料依據。需求數量仍是整張工單的主料配比。
 
 ## 3. 資料表清單與設計備忘
 
@@ -66,6 +67,8 @@ PP 模組負責管理生產製造相關的基礎資料與流程。本模組設�
     *   `required_quantity`: 根據 BOM 與工單數量計算的應領量。
     *   `issued_quantity`: 實際已從倉庫領出的數量 (回寫自 WM 的 `stock_issues`)。
     *   `is_backflush`: 是否採用倒扣料模式。
+    *   `substitution_strategy`: 轉入當時的替代策略。`MANUAL` 仍建議主料；`FULL_COVER` 可整筆改用一筆替代料。沒有替代清單時為 `MANUAL`。
+    *   `production_order_component_substitutes`: 替代料快照。`conversion_factor` 是 1 個主料基本單位對應的替代料數量。
 
 ### 3.5 BOM 表頭 (bill_of_materials)
 *   **用途**: 定義一個產品 (成品/半成品) 的 BOM 版本與生效資訊。變體成品用「按款生成 BOM」寫入 SKU 級表頭，**沒有**款號級 BOM 表；執行鏈仍只認 `product_material_id` + `version`。
@@ -114,7 +117,9 @@ PP 模組負責管理生產製造相關的基礎資料與流程。本模組設�
 | **production_orders** | `docs/database/sql/schema_tables/PP/production_orders.sql` | 生產工單 (MO) |
 | **production_order_components** | `docs/database/sql/schema_tables/PP/production_order_components.sql` | 工單用料明細 |
 | **bill_of_materials** | `docs/database/sql/schema_tables/PP/bill_of_materials.sql` | BOM 表頭 |
-| **bom_items** | `docs/database/sql/schema_tables/PP/bom_items.sql` | BOM 表身 |
+| **bom_items** | `docs/database/sql/schema_tables/PP/bom_items.sql` | BOM 表身。`substitution_strategy` 預設 `MANUAL` |
+| **bom_item_substitutes** | `docs/database/sql/schema_tables/PP/bom_item_substitutes.sql` | BOM 行替代清單 |
+| **production_order_component_substitutes** | `docs/database/sql/schema_tables/PP/production_order_component_substitutes.sql` | 工單用料替代快照 |
 | **mrp_runs** | `docs/database/sql/schema_tables/PP/mrp_runs.sql` | MRP 執行紀錄 |
 | **mrp_material_plans** | `docs/database/sql/schema_tables/PP/mrp_material_plans.sql` | MRP 物料快照 |
 | **mrp_plan_elements** | `docs/database/sql/schema_tables/PP/mrp_plan_elements.sql` | MRP 供需元素 |

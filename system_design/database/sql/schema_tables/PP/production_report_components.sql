@@ -15,6 +15,7 @@ CREATE TABLE lychee_erp.production_report_components
 	material_id bigint NOT NULL,
 	unit_id bigint NOT NULL,
 	issue_quantity numeric(18,6) NOT NULL   DEFAULT 0,
+	requirement_coverage numeric(18,6) NOT NULL   DEFAULT 0,
 	remarks text NULL,
 	created_at timestamp without time zone NULL,
 	updated_at timestamp without time zone NULL,

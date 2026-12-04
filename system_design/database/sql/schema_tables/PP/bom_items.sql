@@ -13,6 +13,7 @@ CREATE TABLE lychee_erp.bom_items
 	quantity numeric(18,6) NOT NULL,
 	scrap_rate numeric(5,2) NULL   DEFAULT 0,
 	is_backflush boolean NULL,
+	substitution_strategy varchar(20) NOT NULL   DEFAULT 'MANUAL',
 	active_status varchar(20) NOT NULL,
 	remarks text NULL,
 	created_at timestamp without time zone NULL,
