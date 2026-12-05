@@ -1,7 +1,5 @@
 # 速查：财务会计（FI）
 
-> 版本：2026-08-08 | 语言：zh | vi 同步：待同步
-
 ## 入口（界面菜单）
 
 ### 主数据
@@ -66,3 +64,4 @@
 - 成本结算作废由财务负责；影响仓储重开。  
 - 过账后更正优先冲销，勿改历史。  
 详见 [PB-03](../03-process-playbooks/PB-03-procure-to-pay.md)、[PB-05](../03-process-playbooks/PB-05-period-close.md)、[PB-07](../03-process-playbooks/PB-07-import-center.md)、[PB-10](../03-process-playbooks/PB-10-order-to-cash.md)。
+

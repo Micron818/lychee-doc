@@ -1,7 +1,5 @@
 # 速查：采购管理（SCM）
 
-> 版本：2026-08-28 | 语言：zh | vi 同步：待同步
-
 ## 入口（界面菜单）
 
 | 菜单路径 | 训练深度 |
@@ -29,3 +27,4 @@ OSO → 发料/收货协同仓储。
 - 导出需 `export` 权限。  
 - 界面缩写为 **OSO**（非 OO）。  
 详见 [PB-03](../03-process-playbooks/PB-03-procure-to-pay.md)、[PB-06](../03-process-playbooks/PB-06-export-and-print.md)、[PB-08](../03-process-playbooks/PB-08-outsource-loop.md)。
+

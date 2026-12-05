@@ -1,132 +1,46 @@
-# Lychee ERP 用户教育训练文档
+# 用户训练
 
-> 编写日期：2026-08-01  
-> 修订：2026-08-28  
-> 状态：**骨架与剧本按现行菜单整体整理**；采购主路径已改为订单页工作台（vi 待同步）
-> 语言策略：**仅维护中文（zh）与越南文（vi）两套**；先完成中文，再同步越南文  
-> 功能范围：以系统界面当前中文菜单名为准
+面向操作人员与关键管理员。先确认能登录，再看业务如何衔接，然后按岗位跟练。
 
-## 目标
+## 建议顺序
 
-面向终端用户与关键管理员，提供可课堂讲授、可自学跟练的操作文档。本文档只讲「谁、何时、点哪里、结果怎样」。
+1. [系统入门](./zh/01-getting-started/01-system-overview.md)：登录、界面，以及导出、导入入口。
+2. [业务全景](./zh/00-overview/)：模块如何协作。动手前先看。
+3. 下表按岗位进入角色手册和流程剧本。
 
-## 如何浏览（VitePress）
+## 角色矩阵
 
-在 `lychee-doc/site` 执行：
+| 角色 | 先看 | 再跟练 |
+|------|------|--------|
+| 全体 | [业务全景](./zh/00-overview/01-system-process-map.md) | [系统入门](./zh/01-getting-started/01-system-overview.md) |
+| 系统管理员 | [业务全景](./zh/00-overview/01-system-process-map.md) | [菜单与权限](./zh/05-admin-ops/01-menu-and-permission.md) |
+| 主数据维护 | [业务全景](./zh/00-overview/01-system-process-map.md) | [主数据就绪](./zh/03-process-playbooks/PB-01-master-data-ready.md)、[导入中心](./zh/03-process-playbooks/PB-07-import-center.md) |
+| 销售 | [销货闭环](./zh/00-overview/02-order-to-cash.md) | [销售出货](./zh/03-process-playbooks/PB-02-sales-to-delivery.md) |
+| 采购 | [采购闭环](./zh/00-overview/03-procure-to-pay.md) | [采购入库与应付](./zh/03-process-playbooks/PB-03-procure-to-pay.md)、[导出与打印](./zh/03-process-playbooks/PB-06-export-and-print.md)、[委外闭环](./zh/03-process-playbooks/PB-08-outsource-loop.md) |
+| 仓储 | [采购闭环](./zh/00-overview/03-procure-to-pay.md)、[关账协作](./zh/00-overview/05-period-close-collaboration.md) | [采购入库与应付](./zh/03-process-playbooks/PB-03-procure-to-pay.md)、[库存与财务关账](./zh/03-process-playbooks/PB-05-period-close.md)、[库存盘点](./zh/03-process-playbooks/PB-09-physical-inventory.md) |
+| 生产计划 | [计划生产](./zh/00-overview/04-plan-to-produce.md) | [计划到生产回馈](./zh/03-process-playbooks/PB-04-mrp-to-production.md)、[采购入库与应付](./zh/03-process-playbooks/PB-03-procure-to-pay.md)、[委外闭环](./zh/03-process-playbooks/PB-08-outsource-loop.md) |
+| 财务 | [销货闭环](./zh/00-overview/02-order-to-cash.md)、[采购闭环](./zh/00-overview/03-procure-to-pay.md)、[关账协作](./zh/00-overview/05-period-close-collaboration.md) | [采购入库与应付](./zh/03-process-playbooks/PB-03-procure-to-pay.md)、[库存与财务关账](./zh/03-process-playbooks/PB-05-period-close.md)、[导入中心](./zh/03-process-playbooks/PB-07-import-center.md)、[销货到收款](./zh/03-process-playbooks/PB-10-order-to-cash.md) |
 
-```bash
-pnpm install
-pnpm docs:dev
-```
+角色一天怎么干活，见侧栏「角色手册」。
 
-然后打开本地站点，从 [训练首页](./) 或站点导航「用户训练」进入。构建说明见 `site/README.md`。
+## 流程剧本
 
-## 语言与版本同步
-
-| 约定 | 说明 |
+| 文档 | 场景 |
 |------|------|
-| 主语言 | 中文，从 [整体流程](./zh/00-overview/) 进入 |
-| 第二语言 | 越南文，目录 [`vi/`](./vi/)，中文稳定后再翻译 |
-| 不维护 | 英文用户手册（系统界面三语文案仍可保留 en） |
-| 同步规则 | 以中文为源；改中文后必须在 PR / 变更记录中标注「待同步 vi」；vi 文件路径与 zh 一一对应 |
-| 术语 | 统一见 [`glossary.md`](./glossary.md)；缩写（SO/PO/GR 等）两语共用 |
-| 菜单名 | 一律用系统界面中文名；勿直接使用 SQL 菜单表英文 `name` |
+| [主数据就绪](./zh/03-process-playbooks/PB-01-master-data-ready.md) | 公司、工厂、物料、客户与供应商 |
+| [销售出货](./zh/03-process-playbooks/PB-02-sales-to-delivery.md) | 销售订单到出货 |
+| [采购入库与应付](./zh/03-process-playbooks/PB-03-procure-to-pay.md) | 下单、收货到应付 |
+| [计划到生产回馈](./zh/03-process-playbooks/PB-04-mrp-to-production.md) | 用料清单、需求计划、工单与产量回馈 |
+| [库存与财务关账](./zh/03-process-playbooks/PB-05-period-close.md) | 库存期末与成本、会计期间 |
+| [导出与打印](./zh/03-process-playbooks/PB-06-export-and-print.md) | 供应商 Excel、订购单打印、导出中心 |
+| [导入中心](./zh/03-process-playbooks/PB-07-import-center.md) | 下载模板、上传、跟踪导入结果 |
+| [委外闭环](./zh/03-process-playbooks/PB-08-outsource-loop.md) | 委外下单、发料、回货 |
+| [库存盘点](./zh/03-process-playbooks/PB-09-physical-inventory.md) | 实盘、差异、再关账 |
+| [销货到收款](./zh/03-process-playbooks/PB-10-order-to-cash.md) | 出货、开票到收款 |
 
-写作规范与截图约定写在仓库内的 `00-conventions.md`，不随主站发布。
+## 其他
 
-## 文档分层
-
-| 层级 | 目录 | 用途 |
-|------|------|------|
-| L0 总纲 | 本文件 + 约定 + 术语表 | 训练计划、索引、语言策略 |
-| L0.5 整体流程 | `zh/00-overview/` | 跨模块业务全景、价值链概念图（不写逐步点击） |
-| 入门 | `zh/01-getting-started/` | 登录、界面、导出/导入中心 |
-| L1 角色手册 | `zh/02-roles/` | 按岗位一天怎么干活 |
-| L2 流程剧本 | `zh/03-process-playbooks/` | 端到端场景（主战场） |
-| 速查 | `zh/04-module-quickref/` | 模块入口、状态、禁忌（薄文档） |
-| 运维开通 | `zh/05-admin-ops/` | 菜单/权限/导入导出等上线配置 |
-
-建议阅读顺序：**总纲 → 入门（登录）→ 整体流程 → 角色手册 → 流程剧本**。
-
-## 角色矩阵（训练分班参考）
-
-| 角色 | 主要模块 | 概念（OV） | 优先剧本 |
-|------|----------|------------|----------|
-| 全体 | — | OV-01 | 系统入门 |
-| 系统管理员 | ADM | OV-01 | 权限与菜单开通 |
-| 主数据维护 | BASIS / MM / SD 客户 / SCM 供应商 | OV-01 | PB-01、PB-07 |
-| 销售 | SD | OV-02 | PB-02 |
-| 采购 | SCM | OV-03 | PB-03、PB-06、PB-08 |
-| 仓储 | WM | OV-03、OV-05 | PB-03、PB-05、PB-09 |
-| 生产计划 | PP | OV-04 | PB-04、PB-03（采购交接）、PB-08（协同） |
-| 财务 | FI | OV-02、OV-03、OV-05 | PB-03、PB-05、PB-07、PB-10 |
-
-## 流程剧本（准备期优先填满顺序）
-
-下列剧本与现行菜单功能为**同一套训练材料**，按课堂依赖关系排序（先主数据与出入库主链，再导入/委外/盘点/收款等场景）。
-
-| 编号 | 文档 | 场景 |
-|------|------|------|
-| PB-01 | [主数据就绪](./zh/03-process-playbooks/PB-01-master-data-ready.md) | 公司/工厂/物料/客户/供应商就绪 |
-| PB-02 | [销售出货](./zh/03-process-playbooks/PB-02-sales-to-delivery.md) | SO → DN |
-| PB-03 | [采购入库与应付](./zh/03-process-playbooks/PB-03-procure-to-pay.md) | 工作台 / 手工 → PO → GR → AP |
-| PB-04 | [计划到生产回馈](./zh/03-process-playbooks/PB-04-mrp-to-production.md) | BOM → FO → MRP → PLO → MO → MOR |
-| PB-05 | [库存与财务关账](./zh/03-process-playbooks/PB-05-period-close.md) | 库存期末 ↔ 成本结算 / 会计期间 |
-| PB-06 | [导出与打印](./zh/03-process-playbooks/PB-06-export-and-print.md) | 供应商 Excel、订购单打印 / PDF、导出中心 |
-| PB-07 | [导入中心](./zh/03-process-playbooks/PB-07-import-center.md) | 模板下载 → 上传 → 导入中心跟踪 / 错误报告 |
-| PB-08 | [委外闭环](./zh/03-process-playbooks/PB-08-outsource-loop.md) | OSO → 发料 → GR →（AP） |
-| PB-09 | [库存盘点](./zh/03-process-playbooks/PB-09-physical-inventory.md) | PI 录入 → 差异处理 → 再关账 |
-| PB-10 | [销货到收款](./zh/03-process-playbooks/PB-10-order-to-cash.md) | DN → AR → 收付款 |
-
-## 中文文档索引
-
-### 整体流程
-
-- [本节索引](./zh/00-overview/)
-- [OV-01 系统整体流程地图](./zh/00-overview/01-system-process-map.md)
-- [OV-02 销货闭环（概念）](./zh/00-overview/02-order-to-cash.md)
-- [OV-03 采购闭环（概念）](./zh/00-overview/03-procure-to-pay.md)
-- [OV-04 计划生产（概念）](./zh/00-overview/04-plan-to-produce.md)
-- [OV-05 关账协作（概念）](./zh/00-overview/05-period-close-collaboration.md)
-
-### 入门
-
-- [系统入门](./zh/01-getting-started/01-system-overview.md)
-- [导出中心使用说明](./zh/01-getting-started/02-export-center.md)
-- [导入中心使用说明](./zh/01-getting-started/03-import-center.md)
-
-### 角色手册
-
-- [系统管理员](./zh/02-roles/role-admin.md)
-- [主数据维护](./zh/02-roles/role-master-data.md)
-- [销售](./zh/02-roles/role-sales.md)
-- [采购](./zh/02-roles/role-procurement.md)
-- [仓储](./zh/02-roles/role-warehouse.md)
-- [生产计划](./zh/02-roles/role-production.md)
-- [财务](./zh/02-roles/role-finance.md)
-
-### 模块速查
-
-- [模块速查索引](./zh/04-module-quickref/)
-
-### 运维开通
-
-- [菜单与权限开通](./zh/05-admin-ops/01-menu-and-permission.md)
-- [导入导出功能上线检查清单](./zh/05-admin-ops/02-export-go-live-checklist.md)
-
-## 越南文
-
-见 [`vi/`](./vi/)。目录结构与 `zh/` 镜像；当前为占位，待中文剧本试讲稳定后启动翻译。
-
-## 资产
-
-截图统一放在 `assets/screenshots/`，按模块分子目录；规范见 `00-conventions.md`。
-
-## 进度约定
-
-1. 当前处于**训练文件准备阶段**（尚未开课）：以 `menus_20260808` 与界面菜单名为整体范围，整理 OV / 角色 / 速查 / **PB-01～PB-10**。  
-2. 准备期优先按上表顺序填满剧本正文，并在训练环境自行走通；角色手册与模块速查与剧本同步完善。  
-3. 开课后：第 0 节用 **OV-01** 建全景；专篇 OV-02～05 作预习/串讲；分班跟练对应 PB。  
-4. 中文试讲一轮后冻结术语表，启动 `vi/` 同步（含 `vi/00-overview/` 镜像）。  
-5. 此后若系统新增功能，再以新剧本追加，并更新本索引与 OV 总图（若影响主价值链）；菜单名变更以系统界面为准回改正文。  
-6. **2026-08-28**：采购主路径改为采购订单页工作台（MRP 待转 / 请购待转 / 手工新增），已回改 OV-03、PB-03、采购与生产角色手册及 SCM/PP 速查；**vi 待同步**。
+- [术语表](./glossary.md)
+- [模块速查](./zh/04-module-quickref/)
+- [导入导出上线检查清单](./zh/05-admin-ops/02-export-go-live-checklist.md)
+- [越南文](./vi/)

@@ -1,7 +1,5 @@
 # 速查：仓储管理（WM）
 
-> 版本：2026-08-08 | 语言：zh | vi 同步：待同步
-
 ## 入口（界面菜单）
 
 | 菜单路径 | 训练深度 |
@@ -26,3 +24,4 @@
 - **有活跃成本结算时不可重开库存期**——联系财务。  
 - 盘点未完成前勿强行关账。  
 详见 [PB-05](../03-process-playbooks/PB-05-period-close.md)、[PB-09](../03-process-playbooks/PB-09-physical-inventory.md)。
+

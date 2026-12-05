@@ -6,25 +6,25 @@ Lychee 对外站点，基于 VitePress。只构建本目录。仓库上一级的
 
 | 路径 | 说明 |
 |------|------|
-| [`intro/`](./intro/) | 系统介绍 |
+| [`intro/`](./intro/) | 产品介绍 |
 | [`user_training/`](./user_training/) | 用户训练（中文为源，`vi/` 为镜像） |
 | [`.vitepress/`](./.vitepress/) | VitePress 配置 |
 
-站点页面使用 `index.md`。`README.md` 与 `user_training/00-conventions.md` 只在仓库里阅读，已从构建中排除。
+站点页面使用 `index.md`。`README.md`、`user_training/00-conventions.md` 与 `user_training/00-plan.md` 只在仓库里阅读，已从构建中排除。`00-plan.md` 是训练文档的编写索引。
 
 ## 本地预览
 
 ```bash
 cd lychee-doc/site
 pnpm install
-pnpm docs:dev
+pnpm dev
 ```
 
 | 命令 | 说明 |
 |------|------|
-| `pnpm docs:dev` | 本地预览 |
-| `pnpm docs:build` | 构建到 `.vitepress/dist` |
-| `pnpm docs:preview` | 预览构建产物 |
+| `pnpm dev` | 本地预览 |
+| `pnpm build` | 构建到 `.vitepress/dist` |
+| `pnpm preview` | 预览构建产物 |
 
 ## 发布
 

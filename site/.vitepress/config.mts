@@ -4,19 +4,10 @@ import { withMermaid } from 'vitepress-plugin-mermaid'
 /**
  * 主站 VitePress。项目根是 `site/`，仓库里的 `system_design/` 在源目录之外，不参与构建。
  *
- * 内容：`intro/` 系统介绍，`user_training/` 用户训练。
+ * 内容：`intro/` 产品介绍，`user_training/` 用户训练。
  * 中文为源；越南文入口挂在导航，待内容就绪后再升级为完整 locales。
  * Mermaid：```mermaid 代码块由 vitepress-plugin-mermaid 渲染为流程图。
  */
-function introSidebar(): DefaultTheme.SidebarItem[] {
-  return [
-    {
-      text: '系统介绍',
-      items: [{ text: '产品概览', link: '/intro/' }],
-    },
-  ]
-}
-
 function userTrainingSidebar(): DefaultTheme.SidebarItem[] {
   return [
     {
@@ -104,7 +95,7 @@ function userTrainingSidebar(): DefaultTheme.SidebarItem[] {
     {
       text: '越南文',
       collapsed: true,
-      items: [{ text: '进度说明', link: '/user_training/vi/' }],
+      items: [{ text: '尚未发布', link: '/user_training/vi/' }],
     },
   ]
 }
@@ -112,11 +103,11 @@ function userTrainingSidebar(): DefaultTheme.SidebarItem[] {
 export default withMermaid({
   ...defineConfig({
     title: 'Lychee ERP',
-    description: 'Lychee ERP 系统介绍与用户训练',
+    description: 'Lychee ERP 产品介绍与用户训练',
     lang: 'zh-CN',
     // 保留 .html，页面地址与 OSS 对象键一致。目录首页仍用结尾斜杠。
-    // README 与截图目录不作为页面。写作约定只给仓库内阅读，不发布。
-    srcExclude: ['README.md', '**/assets/**', 'user_training/00-conventions.md'],
+    // README、截图目录、写作约定与编写索引不作为页面。
+    srcExclude: ['README.md', '**/assets/**', 'user_training/00-conventions.md', 'user_training/00-plan.md'],
 
     head: [
       ['link', { rel: 'icon', type: 'image/png', href: '/LycheeTech.png' }],
@@ -136,14 +127,12 @@ export default withMermaid({
 
       nav: [
         { text: '首页', link: '/' },
-        { text: '系统介绍', link: '/intro/', activeMatch: '/intro/' },
+        { text: '产品', link: '/intro/', activeMatch: '/intro/' },
         { text: '用户训练', link: '/user_training/', activeMatch: '/user_training/' },
-        { text: '术语表', link: '/user_training/glossary.html' },
-        { text: 'Tiếng Việt', link: '/user_training/vi/' },
       ],
 
+      // 产品介绍只有一页，页内小节由右侧「本页目录」列出。侧栏留给多页的用户训练。
       sidebar: {
-        '/intro/': introSidebar(),
         '/user_training/': userTrainingSidebar(),
       },
 

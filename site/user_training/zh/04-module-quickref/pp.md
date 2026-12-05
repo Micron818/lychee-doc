@@ -1,7 +1,5 @@
 # 速查：生产计划（PP）
 
-> 版本：2026-08-28 | 语言：zh | vi 同步：待同步
-
 ## 入口（界面菜单）
 
 | 菜单路径 | 训练深度 |
@@ -29,3 +27,4 @@ BOM →（FO）→ MRP → 建议生产转 PLO → MO → MOR；异常进倒扣�
 - 草稿 PO 占用供给；重跑 MRP 前请采购清理不打算下的草稿。  
 - 结案前处理倒扣料异常（除非豁免流程）。  
 详见 [PB-04](../03-process-playbooks/PB-04-mrp-to-production.md)、[PB-03](../03-process-playbooks/PB-03-procure-to-pay.md)。
+
