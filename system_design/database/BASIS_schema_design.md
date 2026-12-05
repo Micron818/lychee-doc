@@ -63,6 +63,13 @@ companies.local_currency_id ──► option_values (CURRENCY)
 *   **唯一約束**: `(tenant_id, company_id, locale)`。另有索引 `ix_company_texts_company (company_id)`，不再另建 `(tenant_id, company_id)` 索引。
 *   **外鍵**: `tenant`、`company`、`created_by`、`updated_by` 均為 `NO ACTION`。刪除公司前由應用先刪文本行，包含子級公司。
 
+### 3.5 操作記錄 (operation_logs)
+*   **用途**: 記下使用者在界面上發起、並且事務已提交的單據狀態動作，包含草稿整單刪除。不記字段修改、明細增刪改、內部回寫，也不提供跨單據檢索。
+*   **不增列**: 沿用現有欄位。操作人用審計欄 `created_by`（系統任務用戶 id 為 0 時留空，界面顯示「系統」）。`note` 可空；有內容時只存消息 key，查詢時按請求語言解析。`operation_type` 以字符串保存全部枚舉值，可空定義不改，實體維持 `nullable = false`。
+*   **索引**:
+    *   `idx_operation_logs (tenant_id, document_type, document_no)`：原有，保留。
+    *   `idx_operation_logs_document (tenant_id, document_type, document_id, created_at DESC)`：單據詳情按類型與 id 倒序查詢。
+
 ## 4. 檔案路徑對照
 
 | 資料表 | SQL 檔案路徑 |
@@ -71,3 +78,4 @@ companies.local_currency_id ──► option_values (CURRENCY)
 | company_texts | `system_design/backend/database/sql/schema_tables/BASIS/company_texts.sql` |
 | factories | `system_design/backend/database/sql/schema_tables/BASIS/factories.sql` |
 | exchange_rates | `system_design/backend/database/sql/schema_tables/BASIS/exchange_rates.sql` |
+| operation_logs | `system_design/database/sql/schema_tables/BASIS/operation_logs.sql` |

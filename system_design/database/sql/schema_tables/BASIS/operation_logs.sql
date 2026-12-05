@@ -10,7 +10,7 @@ CREATE TABLE lychee_erp.operation_logs
 	document_type varchar(50) NOT NULL,
 	document_id bigint NOT NULL,
 	document_no varchar(50) NULL,
-	operation_type varchar(50) NULL,    -- CREATE,UPDATE,DELETE,CLOSE,FORCE_CLOSE,CANCEL,APPROVE,REJECT,UNPUBLISH
+	operation_type varchar(50) NULL,    -- CREATE,UPDATE,DELETE,CLOSE,FORCE_CLOSE,CANCEL,APPROVE,REJECT,UNPUBLISH,PUBLISH,UNAPPROVE,CONFIRM,UNCONFIRM,POST,REVERSE,VOID,SUBMIT,RELEASE,UNRELEASE,FINISH
 	note text NULL,
 	created_at timestamp without time zone NULL,
 	updated_at timestamp without time zone NULL,
@@ -26,8 +26,11 @@ ALTER TABLE lychee_erp.operation_logs ADD CONSTRAINT pk_operation_logs
 CREATE INDEX idx_operation_logs ON lychee_erp.operation_logs (tenant_id ASC,document_type ASC,document_no ASC)
 ;
 
+CREATE INDEX idx_operation_logs_document ON lychee_erp.operation_logs (tenant_id ASC,document_type ASC,document_id ASC,created_at DESC)
+;
+
 COMMENT ON COLUMN lychee_erp.operation_logs.operation_type
-	IS 'CREATE,UPDATE,DELETE,CLOSE,FORCE_CLOSE,CANCEL,APPROVE,REJECT,UNPUBLISH'
+	IS 'CREATE,UPDATE,DELETE,CLOSE,FORCE_CLOSE,CANCEL,APPROVE,REJECT,UNPUBLISH,PUBLISH,UNAPPROVE,CONFIRM,UNCONFIRM,POST,REVERSE,VOID,SUBMIT,RELEASE,UNRELEASE,FINISH'
 ;
 
  
