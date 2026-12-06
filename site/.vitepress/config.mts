@@ -106,8 +106,8 @@ export default withMermaid({
     description: 'Lychee ERP 产品介绍与用户训练',
     lang: 'zh-CN',
     // 保留 .html，页面地址与 OSS 对象键一致。目录首页仍用结尾斜杠。
-    // README、截图目录、写作约定与编写索引不作为页面。
-    srcExclude: ['README.md', '**/assets/**', 'user_training/00-conventions.md', 'user_training/00-plan.md'],
+    // README、截图目录，以及 user_training/_internal 整段不作为页面。
+    srcExclude: ['README.md', '**/assets/**', 'user_training/_internal/**'],
 
     head: [
       ['link', { rel: 'icon', type: 'image/png', href: '/LycheeTech.png' }],

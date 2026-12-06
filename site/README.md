@@ -10,7 +10,7 @@ Lychee 对外站点，基于 VitePress。只构建本目录。仓库上一级的
 | [`user_training/`](./user_training/) | 用户训练（中文为源，`vi/` 为镜像） |
 | [`.vitepress/`](./.vitepress/) | VitePress 配置 |
 
-站点页面使用 `index.md`。`README.md`、`user_training/00-conventions.md` 与 `user_training/00-plan.md` 只在仓库里阅读，已从构建中排除。`00-plan.md` 是训练文档的编写索引。
+站点页面使用 `index.md`。`README.md`、`user_training/assets/` 与 `user_training/_internal/` 只在仓库里阅读，已从构建中排除。`_internal/00-plan.md` 是训练文档的编写索引，`_internal/00-conventions.md` 是写作约定。
 
 ## 本地预览
 

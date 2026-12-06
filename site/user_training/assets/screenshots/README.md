@@ -6,4 +6,4 @@
 
 命名：英文小写 + 连字符，例如 `scm/po-print-toolbar.png`。
 
-规范详见 [`../../00-conventions.md`](../../00-conventions.md) 第 5 节。
+规范详见 [`../../_internal/00-conventions.md`](../../_internal/00-conventions.md) 第 5 节。
