@@ -64,7 +64,7 @@ companies.local_currency_id ──► option_values (CURRENCY)
 *   **外鍵**: `tenant`、`company`、`created_by`、`updated_by` 均為 `NO ACTION`。刪除公司前由應用先刪文本行，包含子級公司。
 
 ### 3.5 操作記錄 (operation_logs)
-*   **用途**: 記下使用者在界面上發起、並且事務已提交的單據狀態動作，包含草稿整單刪除。不記字段修改、明細增刪改、內部回寫，也不提供跨單據檢索。
+*   **用途**: 記下使用者在界面上發起、並且事務已提交的單據狀態動作，包含草稿整單刪除。盤點的完成盤點、退回繼續盤點記在抬頭。不記字段修改、明細增刪改、內部回寫，也不記盤點的生成明細、帶入帳面數量、列印與行內改數，也不提供跨單據檢索。
 *   **不增列**: 沿用現有欄位。操作人用審計欄 `created_by`（系統任務用戶 id 為 0 時留空，界面顯示「系統」）。`note` 可空；有內容時只存消息 key，查詢時按請求語言解析。`operation_type` 以字符串保存全部枚舉值，可空定義不改，實體維持 `nullable = false`。
 *   **索引**:
     *   `idx_operation_logs (tenant_id, document_type, document_no)`：原有，保留。
