@@ -11,9 +11,6 @@ hero:
     - theme: alt
       text: 了解产品
       link: /intro/
-    - theme: alt
-      text: 用户训练
-      link: /user_training/
 features:
   - title: 销货
     details: 销售订单、出货、开票与收款。
@@ -33,4 +30,3 @@ features:
     linkText: 查看说明
 ---
 
-已在使用本系统的同事，从 [用户训练](/user_training/) 按岗位开始。演示环境使用鞋业虚构资料，与任何正式公司的业务数据无关。

@@ -3,10 +3,11 @@
   "version": "1.0.0",
   "private": true,
   "type": "module",
-  "description": "Lychee ERP public site: product intro and user training (VitePress)",
+  "description": "Lychee ERP public site and help site (VitePress)",
   "scripts": {
     "dev": "vitepress dev",
-    "build": "vitepress build",
+    "build:public": "node ./scripts/build-site.mjs public",
+    "build:help": "node ./scripts/build-site.mjs help",
     "preview": "vitepress preview"
   },
   "devDependencies": {

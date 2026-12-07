@@ -4,10 +4,39 @@ import { withMermaid } from 'vitepress-plugin-mermaid'
 /**
  * 主站 VitePress。项目根是 `site/`，仓库里的 `system_design/` 在源目录之外，不参与构建。
  *
+ * `LYCHEE_SITE=public` 只发布产品介绍，产物在 `.vitepress/dist-public`。
+ * `LYCHEE_SITE=help` 发布用户训练，产物在 `.vitepress/dist-help`。
+ * 未设置时是本地预览，导航保留首页、产品和用户训练。
+ *
  * 内容：`intro/` 产品介绍，`user_training/` 用户训练。
  * 中文为源；越南文入口挂在导航，待内容就绪后再升级为完整 locales。
  * Mermaid：```mermaid 代码块由 vitepress-plugin-mermaid 渲染为流程图。
  */
+
+const siteMode = process.env.LYCHEE_SITE
+if (siteMode && siteMode !== 'public' && siteMode !== 'help') {
+  throw new Error(`LYCHEE_SITE must be public or help, got: ${siteMode}`)
+}
+
+const srcExclude = ['README.md', '**/assets/**', 'user_training/_internal/**']
+if (siteMode === 'public') {
+  srcExclude.push('user_training/**')
+}
+
+function siteDescription(): string {
+  if (siteMode === 'public') return 'Lychee ERP 产品介绍'
+  if (siteMode === 'help') return 'Lychee ERP 用户训练'
+  return 'Lychee ERP 产品介绍与用户训练'
+}
+
+function siteNav(): DefaultTheme.NavItem[] {
+  const home = { text: '首页', link: '/' }
+  const product = { text: '产品', link: '/intro/', activeMatch: '/intro/' }
+  const training = { text: '用户训练', link: '/user_training/', activeMatch: '/user_training/' }
+  if (siteMode === 'public') return [home, product]
+  if (siteMode === 'help') return [training]
+  return [home, product, training]
+}
 function userTrainingSidebar(): DefaultTheme.SidebarItem[] {
   return [
     {
@@ -103,11 +132,14 @@ function userTrainingSidebar(): DefaultTheme.SidebarItem[] {
 export default withMermaid({
   ...defineConfig({
     title: 'Lychee ERP',
-    description: 'Lychee ERP 产品介绍与用户训练',
+    description: siteDescription(),
     lang: 'zh-CN',
     // 保留 .html，页面地址与 OSS 对象键一致。目录首页仍用结尾斜杠。
     // README、截图目录，以及 user_training/_internal 整段不作为页面。
-    srcExclude: ['README.md', '**/assets/**', 'user_training/_internal/**'],
+    // 公开构建再排除整个 user_training。
+    srcExclude,
+    ...(siteMode === 'public' ? { outDir: '.vitepress/dist-public' } : {}),
+    ...(siteMode === 'help' ? { outDir: '.vitepress/dist-help' } : {}),
 
     head: [
       ['link', { rel: 'icon', type: 'image/png', href: '/LycheeTech.png' }],
@@ -125,16 +157,13 @@ export default withMermaid({
       logo: undefined,
       siteTitle: 'Lychee',
 
-      nav: [
-        { text: '首页', link: '/' },
-        { text: '产品', link: '/intro/', activeMatch: '/intro/' },
-        { text: '用户训练', link: '/user_training/', activeMatch: '/user_training/' },
-      ],
+      nav: siteNav(),
+
+      // 帮助构建里，站点标题进入用户训练。
+      ...(siteMode === 'help' ? { logoLink: '/user_training/' } : {}),
 
       // 产品介绍只有一页，页内小节由右侧「本页目录」列出。侧栏留给多页的用户训练。
-      sidebar: {
-        '/user_training/': userTrainingSidebar(),
-      },
+      sidebar: siteMode === 'public' ? {} : { '/user_training/': userTrainingSidebar() },
 
       search: {
         provider: 'local',

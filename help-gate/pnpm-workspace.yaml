@@ -1,0 +1,6 @@
+# pnpm deploy only runs inside a workspace. This package is the only project.
+# hoisted node_modules is real files, so the deploy directory can be zipped on Windows.
+packages:
+  - .
+injectWorkspacePackages: true
+nodeLinker: hoisted
