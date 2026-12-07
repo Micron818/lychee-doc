@@ -1,11 +1,12 @@
 name: Site
 
-# Build the public site from site/. Publish to the site bucket only from main.
-# Does not build images or deploy khh-test, demo, or khh-prod.
+# Build the public site and the help site from site/.
+# Publish both buckets only from main. Does not build images or deploy stacks.
+# help-gate/ is not a path filter. Function releases are separate from this sync.
 #
-# Secrets (this bucket and CDN refresh only):
-#   ALIYUN_ACCESS_KEY_ID
-#   ALIYUN_ACCESS_KEY_SECRET
+# Secrets:
+#   ALIYUN_ACCESS_KEY_ID / ALIYUN_ACCESS_KEY_SECRET — lycheetech-site and its CDN refresh
+#   ALIYUN_HELP_ACCESS_KEY_ID / ALIYUN_HELP_ACCESS_KEY_SECRET — lycheetech-help only
 
 on:
   pull_request:
@@ -44,13 +45,21 @@ jobs:
         working-directory: site
         run: |
           pnpm install --frozen-lockfile
-          pnpm build
+          pnpm build:help
+          pnpm build:public
 
-      - name: Upload dist
+      - name: Upload help dist
         uses: actions/upload-artifact@v4
         with:
-          name: site-dist
-          path: site/.vitepress/dist
+          name: site-dist-help
+          path: site/.vitepress/dist-help
+          retention-days: 5
+
+      - name: Upload public dist
+        uses: actions/upload-artifact@v4
+        with:
+          name: site-dist-public
+          path: site/.vitepress/dist-public
           retention-days: 5
 
   deploy:
@@ -63,28 +72,42 @@ jobs:
     env:
       ALIYUN_ACCESS_KEY_ID: ${{ secrets.ALIYUN_ACCESS_KEY_ID }}
       ALIYUN_ACCESS_KEY_SECRET: ${{ secrets.ALIYUN_ACCESS_KEY_SECRET }}
+      ALIYUN_HELP_ACCESS_KEY_ID: ${{ secrets.ALIYUN_HELP_ACCESS_KEY_ID }}
+      ALIYUN_HELP_ACCESS_KEY_SECRET: ${{ secrets.ALIYUN_HELP_ACCESS_KEY_SECRET }}
       OSS_ENDPOINT: https://oss-ap-southeast-1.aliyuncs.com
       OSS_REGION: ap-southeast-1
-      OSS_BUCKET: lycheetech-site
     steps:
-      - name: Download dist
+      - name: Download help dist
         uses: actions/download-artifact@v4
         with:
-          name: site-dist
-          path: site-dist
+          name: site-dist-help
+          path: site-dist-help
 
-      - name: Resolve dist directory
+      - name: Download public dist
+        uses: actions/download-artifact@v4
+        with:
+          name: site-dist-public
+          path: site-dist-public
+
+      - name: Resolve dist directories
         id: dist
         run: |
-          if [[ -f site-dist/index.html ]]; then
-            echo "dir=site-dist" >> "$GITHUB_OUTPUT"
-          elif [[ -f site-dist/site/.vitepress/dist/index.html ]]; then
-            echo "dir=site-dist/site/.vitepress/dist" >> "$GITHUB_OUTPUT"
-          else
-            find site-dist -type f -name index.html -print
-            echo "index.html not found in artifact" >&2
-            exit 1
-          fi
+          resolve() {
+            local root="$1"
+            local nested="$2"
+            local key="$3"
+            if [[ -f "${root}/index.html" ]]; then
+              echo "${key}=${root}" >> "$GITHUB_OUTPUT"
+            elif [[ -f "${root}/${nested}/index.html" ]]; then
+              echo "${key}=${root}/${nested}" >> "$GITHUB_OUTPUT"
+            else
+              find "$root" -type f -name index.html -print
+              echo "index.html not found in ${root}" >&2
+              exit 1
+            fi
+          }
+          resolve site-dist-help "site/.vitepress/dist-help" help
+          resolve site-dist-public "site/.vitepress/dist-public" public
 
       - name: Install ossutil
         run: |
@@ -102,7 +125,18 @@ jobs:
           sudo mv /tmp/aliyun /usr/local/bin/aliyun
           aliyun version
 
-      - name: Sync to OSS
+      - name: Sync help bucket
+        run: |
+          if [[ -z "$ALIYUN_HELP_ACCESS_KEY_ID" || -z "$ALIYUN_HELP_ACCESS_KEY_SECRET" ]]; then
+            echo "Set GitHub secrets ALIYUN_HELP_ACCESS_KEY_ID and ALIYUN_HELP_ACCESS_KEY_SECRET before publishing the help site." >&2
+            exit 1
+          fi
+          export OSS_ACCESS_KEY_ID="$ALIYUN_HELP_ACCESS_KEY_ID"
+          export OSS_ACCESS_KEY_SECRET="$ALIYUN_HELP_ACCESS_KEY_SECRET"
+          src="${{ steps.dist.outputs.help }}"
+          ossutil sync "$src" "oss://lycheetech-help/" --delete --force --job 32
+
+      - name: Sync public bucket
         run: |
           if [[ -z "$ALIYUN_ACCESS_KEY_ID" || -z "$ALIYUN_ACCESS_KEY_SECRET" ]]; then
             echo "Set GitHub secrets ALIYUN_ACCESS_KEY_ID and ALIYUN_ACCESS_KEY_SECRET before publishing." >&2
@@ -110,8 +144,8 @@ jobs:
           fi
           export OSS_ACCESS_KEY_ID="$ALIYUN_ACCESS_KEY_ID"
           export OSS_ACCESS_KEY_SECRET="$ALIYUN_ACCESS_KEY_SECRET"
-          src="${{ steps.dist.outputs.dir }}"
-          dest="oss://${OSS_BUCKET}/"
+          src="${{ steps.dist.outputs.public }}"
+          dest="oss://lycheetech-site/"
           ossutil sync "$src" "$dest" --delete --force --job 32
           ossutil set-props "$dest" \
             --cache-control "no-cache" \
@@ -122,7 +156,7 @@ jobs:
             --include "*.js" --include "*.css" --include "*.woff2" \
             --metadata-directive update -r -f --job 32
 
-      - name: Refresh CDN HTML
+      - name: Refresh public CDN HTML
         run: |
           aliyun configure set \
             --profile default \

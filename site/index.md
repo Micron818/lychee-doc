@@ -11,9 +11,6 @@ hero:
     - theme: alt
       text: 了解产品
       link: /intro/
-    - theme: alt
-      text: 用户训练
-      link: /user_training/
 features:
   - title: 销货
     details: 销售订单、出货、开票与收款。

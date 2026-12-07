@@ -1,0 +1,21 @@
+{
+  "name": "lychee-help-gate",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "start": "node src/server.mjs",
+    "test": "node --test",
+    "deploy:prod": "node --input-type=commonjs -e \"require('fs').rmSync('../.deploy/help-gate',{recursive:true,force:true})\" && pnpm --filter lychee-help-gate deploy --prod ../.deploy/help-gate && tar -a -cf ../.deploy/help-gate.zip -C ../.deploy/help-gate ."
+  },
+  "files": [
+    "bootstrap",
+    "src"
+  ],
+  "dependencies": {
+    "ali-oss": "^6.22.0"
+  }
+}
