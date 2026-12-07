@@ -7,9 +7,10 @@
     "node": ">=20"
   },
   "scripts": {
+    "start:local": "node --env-file=.env local.mjs",
     "start": "node src/server.mjs",
     "test": "node --test",
-    "deploy:prod": "node --input-type=commonjs -e \"require('fs').rmSync('../.deploy/help-gate',{recursive:true,force:true})\" && pnpm --filter lychee-help-gate deploy --prod ../.deploy/help-gate && tar -a -cf ../.deploy/help-gate.zip -C ../.deploy/help-gate ."
+    "deploy:prod": "node --input-type=commonjs -e \"require('fs').rmSync('../.deploy/help-gate',{recursive:true,force:true})\" && pnpm --filter lychee-help-gate deploy --prod ../.deploy/help-gate"
   },
   "files": [
     "bootstrap",

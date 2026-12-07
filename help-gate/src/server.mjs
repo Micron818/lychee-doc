@@ -9,15 +9,14 @@ import { ossStore } from './store.mjs'
  * Help-site gate. Listens on FC_SERVER_PORT (default 9000).
  * TRAINING_TICKET_SECRET signs and verifies. TRAINING_TICKET_SECRET_PREVIOUS
  * is optional and is only used when verifying. OSS credentials come from the
- * function role (ALIBABA_CLOUD_ACCESS_KEY_ID / SECRET / SECURITY_TOKEN).
+ * function role. The local process passes a directory store instead.
  */
-export function start() {
+export function start(store = ossStore()) {
   const secret = process.env.TRAINING_TICKET_SECRET || ''
   if (!secret) {
     console.error('TRAINING_TICKET_SECRET is required')
     process.exit(1)
   }
-  const store = ossStore()
   const port = Number(process.env.FC_SERVER_PORT || 9000)
   const server = http.createServer((req, res) => {
     handle(req, res, {
