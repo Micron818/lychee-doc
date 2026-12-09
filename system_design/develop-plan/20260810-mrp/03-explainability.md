@@ -96,7 +96,7 @@ Liquibase：`lychee-erp/src/main/resources/db/changelog/v2/2026/1129-001-mrp-exp
 
 一个 Run、一个工厂、一个物料一行。进入 `processMaterial` 的物料要写。种子阶段被排除、因而没进入净算的物料也要写。没有任何需求候选、只有供给被排除的物料不写（决定 16）。
 
-只被排除、没有进入 `processMaterial` 的物料：仍调用 `getEffectiveParameter`，参数列、`manufactured`、`low_level_code` 照填。`on_hand_quantity` 留空，因为净算没有读库存。同一物料后来又进入 `processMaterial` 时，补上可用库存，不另插一行。
+只被排除、没有进入 `processMaterial` 的物料：仍调用 `getEffectiveParameter`，参数列、`manufactured`、`low_level_code` 照填。`on_hand_quantity` 留空。同一物料后来又进入 `processMaterial` 时，补上进入净算的可用库存，不另插一行。待出货占用的扣减口径见 [04-pending-shipment-on-hand.md](./04-pending-shipment-on-hand.md)。
 
 | 列 | 空 | 说明 |
 |---|---|---|
