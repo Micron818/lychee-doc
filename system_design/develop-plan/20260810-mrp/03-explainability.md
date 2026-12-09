@@ -100,7 +100,7 @@ Liquibase：`lychee-erp/src/main/resources/db/changelog/v2/2026/1129-001-mrp-exp
 
 | 列 | 空 | 说明 |
 |---|---|---|
-| `on_hand_quantity` | 可空 | 运算当时 `getTotalAvailableQuantity`。未进净算则为空 |
+| `on_hand_quantity` | 可空 | 进入净算的可用库存。未进净算则为空。待出货占用从这里扣掉，口径见 [04-pending-shipment-on-hand.md](./04-pending-shipment-on-hand.md) |
 | `safety_stock_quantity` | 非空 | 当时生效参数 |
 | `manufactured` | 非空 | 当时 `isManufactured`。建议类型由此决定，与 BOM 无关 |
 | `low_level_code` | 非空 | 运算使用的低阶码 |

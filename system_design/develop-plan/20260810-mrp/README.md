@@ -6,7 +6,8 @@
 |------|------|
 | [01-current-capability.md](./01-current-capability.md) | 现有功能盘点（As-Is） |
 | [02-evolution-plan.md](./02-evolution-plan.md) | 演进计划（To-Be，分阶段） |
-| [03-explainability.md](./03-explainability.md) | 运算可解释性：供需快照、例外码、数量桥（设计，未实现） |
+| [03-explainability.md](./03-explainability.md) | 运算可解释性：供需快照、例外码、数量桥（设计；表和界面已落地，文首状态未改） |
+| [04-pending-shipment-on-hand.md](./04-pending-shipment-on-hand.md) | 销售订单已完工未出货的数量不进入 MRP 可用库存（设计，待实现） |
 
 相关代码主路径：
 

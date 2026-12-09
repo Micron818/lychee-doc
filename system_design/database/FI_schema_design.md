@@ -49,7 +49,7 @@ cost_calculations ── cost_calculation_items
 *   **科目管理**: `gl_accounts` 支援 `parent_id` 階層結構 (tenant 級)。
 *   **稅碼子域**: `tax_classes`（物料/往來稅分類）+ `tax_codes` / `tax_code_rates` + `tax_determinations`（含 `country_code`）。開單判定寫入行上 `tax_code_id` + `tax_rate` 快照；稅行 GL 優先用稅碼覆蓋，否則回退 `INPUT_TAX` / `OUTPUT_TAX`。不可抵扣進項必須有 `input_gl_account_id`，禁止回退 `INPUT_TAX`。
 *   **科目判定**: `valuation_classes` + `fi_account_determination`（company + posting_key + valuation_class → GL）；採購側 GR/IR 與 AP 發票、銷售側 AR 收入/銷項稅與發料 COGS/WIP 共用同一判定引擎。
-    *   採購鍵：`INV_STOCK`, `GRIR`, `INPUT_TAX`, `EXPENSE`, `PRICE_VAR`, `CIP`（資本性採購借在建工程）
+    *   採購鍵：`INV_STOCK`, `GRIR`, `MISC_RECEIPT`（雜項收貨對方科目，公司級、評估類為空，遷移不插入科目）, `INPUT_TAX`, `EXPENSE`, `PRICE_VAR`, `CIP`（資本性採購借在建工程）
     *   **存貨判定 SSOT**: 執行期（GR 庫存／倉庫、GR/IR、發料）只認 `valuation_classes.is_inventoried`；`material_types.is_inventoried` 僅約束類型↔評估類映射必須同值。
     *   銷售/發料鍵：`REVENUE`（AR 行貸方）、`OUTPUT_TAX`（銷項）、`COGS`（銷售發料借方）、`WIP`（生產領料借方；貸方仍用 `INV_STOCK`）
 *   **成本政策**: `fi_costing_policies`（公司默認 `cost_method`、差異結轉、製造費用吸收基準、關帳是否強制已過帳 Cost Run）。
