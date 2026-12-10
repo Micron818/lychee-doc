@@ -190,7 +190,7 @@ CANCELLED：枚举存在，无业务写入
 ### 5.1 → Planned Order
 
 - 仅 `PRODUCTION` 且未转单
-- 若 FO pegging 需求侧已有 FIRMED/CONVERTED PLO，则跳过（`hasProtectedOrder`）
+- 有正数工厂订单追溯时，已覆盖（同明细、同物料上 FIRMED/CONVERTED 计划单的正数追溯之和）加本建议数量不超过明细 quantity 才可转，等于明细数量可以转。没有这类追溯的建议可转。超限原因码仍是 `PROTECTED_PLO`。见 [05-protected-plo-remainder.md](./05-protected-plo-remainder.md)
 - 新建 PLO：`orderType=MAKE`，`orderStatus=PROPOSED`，带 `mrpRunId`
 - Pegging：`MRP_RESULT → PLANNED_ORDER`；`isConverted=true`
 - PLO→MO：无有效 BOM 时允许转工单（`bomId` 空、无组件），用于仅制程件

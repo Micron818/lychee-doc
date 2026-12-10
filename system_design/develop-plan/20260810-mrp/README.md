@@ -8,6 +8,7 @@
 | [02-evolution-plan.md](./02-evolution-plan.md) | 演进计划（To-Be，分阶段） |
 | [03-explainability.md](./03-explainability.md) | 运算可解释性：供需快照、例外码、数量桥（设计；表和界面已落地，文首状态未改） |
 | [04-pending-shipment-on-hand.md](./04-pending-shipment-on-hand.md) | 销售订单已完工未出货的数量不进入 MRP 可用库存 |
+| [05-protected-plo-remainder.md](./05-protected-plo-remainder.md) | 工厂订单明细上已有确认或已转计划单时，未超过明细数量的差额仍可转计划单 |
 
 相关代码主路径：
 
