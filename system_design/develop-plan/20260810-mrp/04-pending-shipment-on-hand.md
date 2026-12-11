@@ -1,7 +1,7 @@
 # MRP 可用库存扣减待出货占用
 
 > 编写日期：2026-12-09  
-> 状态：已实现。  
+> 状态：已实现。12-11 再修订：供需接口不再带回例外，供需抽屉也不跳到例外页签；例外页签档位留空、不按档位过滤。  
 > 现有供需规则见 [01-current-capability.md](./01-current-capability.md) §4.3。解释快照的表、元素和例外沿用 [03-explainability.md](./03-explainability.md)；该文文首仍写「未实现」，表和界面已经落地，本文按落地后的快照写。
 
 销售订单已经完工入库、还没出货的数量，留在仓库里给出货，不进入 MRP 可用库存。别的投产单不能用这批数量来抵消自己的缺口。
@@ -43,7 +43,7 @@ MRP202612090001 对 `Z01027-A`（工厂 8，成品仓 F1-K03，参与 MRP）的�
 | 工厂订单明细上，已被销售订单追溯接走、且尚未交货的已完工。表头仍是 `FORECAST` 的接管也占用 | 把已分配完的工厂订单重新算回需求 |
 | 合批完工时，按工厂订单明细的未完工上限依次回填 `completed_quantity` | 把结余为 0 的工单、委外未清加回供给 |
 | 解释：现存量一行记下仓库可用量和未计入的占用，并按销售明细写例外 | 改 `stock_on_hand.reserved_quantity`，或按批次把库存行挂到某一张销售订单 |
-| 供需表显示已有的 `grossQuantity`、`excludedQuantity`；供需接口带回该物料的例外 | 还留在预测追溯上的完工，以及没有销售订单追溯的手工投产完工。这两类仍全部可用 |
+| 供需表显示已有的 `grossQuantity`、`excludedQuantity`。例外只在例外页签查看 | 还留在预测追溯上的完工，以及没有销售订单追溯的手工投产完工。这两类仍全部可用 |
 | `RemoteSalesOrderItemDTO` 补上已交货数量 | 销售预计交货日为空时，转投产把交期写成当天。见第 8 节 |
 
 已落库的 MRP202612090001 不回写。下次运算才使用新的可用库存。
@@ -63,7 +63,7 @@ MRP202612090001 对 `Z01027-A`（工厂 8，成品仓 F1-K03，参与 MRP）的�
 | 7 | 工厂订单开量、工单和委外的 `surplusOpenQuantity` 都不改。待出货占用只从可用库存里拿走已经入库的数量 |
 | 8 | 现存量仍是一行 `ON_HAND`，`participates=true`。`quantity` 是进入净算的可用库存。`gross_quantity` 是仓库可用量，`excluded_quantity` 是实际扣掉的占用。参与净算的供给继续满足 `gross_quantity - excluded_quantity = quantity` |
 | 9 | 实际扣减为 0 时视同没有扣减。现存量与今天相同：`quantity` 等于仓库可用量，`gross_quantity` 和 `excluded_quantity` 留空，不写例外。仓库可用量为负、待出货占用大于 0 时也如此 |
-| 10 | 例外码 `ON_HAND_HELD_FOR_SHIPMENT`，档位 `INFO`。一笔销售明细一行。默认例外列表仍只显示 `ACTION` |
+| 10 | 例外码 `ON_HAND_HELD_FOR_SHIPMENT`，档位 `INFO`。一笔销售明细一行。例外页签默认不按档位过滤，档位留空就是不过滤，可改成只看 `ACTION` 或 `INFO` |
 | 11 | `mrp_material_plans.on_hand_quantity` 改为进入净算的可用库存。未进净算时仍为空。`COVERED_BY_SUPPLY` 的 `related_quantity` 继续用这个数 |
 
 ---
@@ -147,9 +147,7 @@ MRP202612090001 对 `Z01027-A`（工厂 8，成品仓 F1-K03，参与 MRP）的�
 
 供需表增加两列，数据已经在 `MrpPlanElementResponse` 上：`grossQuantity` 列名「毛数量」，`excludedQuantity` 列名「未计入」。单元格看字段值：`null` 显示空，`0` 显示 0。没有占用的现存量这两列是 `null`。预计入库整笔计入时 `excludedQuantity` 仍是 0，单元格显示 0，不把 0 隐藏掉。抬头「可用库存」绑定 `onHandQuantity`，显示进入净算的数。
 
-`POST /{id}/materials/{materialId}/plan` 的 `MrpMaterialPlanDetailResponse` 增加 `exceptions`，类型与例外分页的 `MrpExceptionResponse` 相同，一次带回该工厂、该物料的全部例外，含 `INFO`，不分页。`empty()` 给空列表，不给 `null`。前端 `model.ts` 同步这个字段。抽屉不另调例外分页，避免默认 `severity=ACTION` 和页大小把 `INFO` 截掉。
-
-表下用现有文案 `pages.pp.mrpRuns.exceptions.title`。列用例外页已有的档位、码、来源单号、数量、相关数量、查询日、BOM 版本，不新做一套筛选。例外页的默认筛选仍是 `ACTION`。点例外上的物料打开供需的行为不变。
+供需接口不带回例外。`MrpMaterialPlanDetailResponse` 只有 `plan` 和 `elements`，`empty()` 的 `elements` 仍是空列表。供需抽屉不展示例外，也不提供跳到例外页签的入口。例外页签档位留空，不另做「全部」选项；选了才按 `ACTION` 或 `INFO` 过滤。点例外上的物料打开供需的行为不变。
 
 列注释改成「进入净算的可用库存，等于仓库可用量减去待出货占用；未进净算则为空」。用一条只改注释的 Liquibase，并同步 `system_design/database/sql/schema_tables/PP/mrp_material_plans.sql`。[03-explainability.md](./03-explainability.md) §4.1 里「运算当时的可用库存」改为指向本文。`PP_schema_design.md` 没有展开这列，不用改。不新增表，不新增元素类型。
 
@@ -174,7 +172,7 @@ MRP202612090001 对 `Z01027-A`（工厂 8，成品仓 F1-K03，参与 MRP）的�
 | 合批完工回填 | `FactoryOrderProgressServiceImpl.updateFactoryOrderProgress` |
 | 扣减后写入净算 | `MrpCalculationEngine.loadOnHand` 只改返回给净算的数量，并把毛数量、未计入、例外草稿按工厂 + 物料暂存 |
 | 现存量元素与例外 | 进入 `processMaterial` 时由 `MrpExplanationBook.addOnHand` 写入。签名带上毛数量和未计入 |
-| 供需里的例外 | `MrpMaterialPlanDetailResponse.exceptions`；`MaterialPlanDrawer` 在表下展示 |
+| 供需里的例外 | 不放进 `MrpMaterialPlanDetailResponse`。`MaterialPlanDrawer` 不展示例外，也不跳到例外页签 |
 | 已交货 | `RemoteSalesOrderItemDTO` 与 `SalesOrderServiceImpl.getSalesOrderItems` |
 
 占用计算做成纯函数，输入是工厂订单完工、追溯数量、销售明细状态和已交货、仓库可用量。第 7 节的数量例子测这个函数，不靠整次 MRP 集成测试。
@@ -197,7 +195,7 @@ MRP202612090001 对 `Z01027-A`（工厂 8，成品仓 F1-K03，参与 MRP）的�
 12. 全厂运算时，占用只扣本工厂的仓库可用量。另一工厂的同物料库存不变。有库存、有占用、但这次没有进入净算的物料，不写 `ON_HAND_HELD_FOR_SHIPMENT`，也没有现存量元素。
 13. 没有销售订单完工的物料，可用库存与改动前一致。`MrpRelevantOnHandIT` 仍是只计参与 MRP 的启用仓库。
 14. 安全库存、批量和提前期仍作用在扣完占用之后的可用库存上。第 1 节的物料安全库存是 0、逐批，建议量等于缺口 17,750。
-15. 供需一次返回里带上这条 `INFO` 例外。表上毛数量 11,918、未计入 11,918；抬头可用库存是 0。预计入库 `excludedQuantity = 0` 的单元格显示 0，两列为 `null` 的单元格留空。例外页默认仍只列出 `ACTION`。
+15. 表上毛数量 11,918、未计入 11,918；抬头可用库存是 0。预计入库 `excludedQuantity = 0` 的单元格显示 0，两列为 `null` 的单元格留空。例外页签档位留空时列出 `ACTION` 和 `INFO`，能看到这条 `INFO`。
 
 ---
 
