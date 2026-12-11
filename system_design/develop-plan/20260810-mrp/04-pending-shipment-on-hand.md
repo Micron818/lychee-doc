@@ -136,16 +136,16 @@ MRP202612090001 对 `Z01027-A`（工厂 8，成品仓 F1-K03，参与 MRP）的�
 
 第 1 节那次运算若按本规则重跑，`Z01027-A` 的供需是：
 
-| 元素 | 参与 | 数量 | 毛数量 | 未计入 | 预计可用量 |
+| 元素 | 参与 | 净数量 | 原数量 | 扣除 | 预计可用量 |
 |---|---|---:|---:|---:|---:|
 | 现存量 2026-12-09 | 是 | 0 | 11,918 | 11,918 | 0 |
 | 需求 FO202612050001，2026-12-05 | 是 | 17,750 | | | −17,750 |
 | 计划收货 | 是 | 17,750 | | | 0 |
-| 预计入库 MO202612030001 | 否 | 6,082 | 6,082 | 6,082 | 空 |
+| 预计入库 MO202612030001 | 否 | | 6,082 | 6,082 | 空 |
 
 例外一条：`ON_HAND_HELD_FOR_SHIPMENT`，来源 SO2026110395，`quantity=11918`，`related_quantity=11918`。另有今天已经会写的 `RECEIPT_COVERED_BY_FACTORY_ORDER`。没有为 SO2026110395 再产生建议。
 
-供需表增加两列，数据已经在 `MrpPlanElementResponse` 上：`grossQuantity` 列名「毛数量」，`excludedQuantity` 列名「未计入」。单元格看字段值：`null` 显示空，`0` 显示 0。没有占用的现存量这两列是 `null`。预计入库整笔计入时 `excludedQuantity` 仍是 0，单元格显示 0，不把 0 隐藏掉。抬头「可用库存」绑定 `onHandQuantity`，显示进入净算的数。
+供需表四列：`grossQuantity` 列名「原数量」，`excludedQuantity` 列名「扣除」，`quantity` 列名「净数量」，`projectedAvailable` 列名「预计可用量」。单元格看字段值：`null` 显示空，`0` 显示 0。没有占用的现存量前两列是 `null`。预计入库整笔计入时 `excludedQuantity` 仍是 0，单元格显示 0，不把 0 隐藏掉。不参与净算的预计入库 `quantity` 为空，净数量列留空，未清在原数量。行标签是「不参与」，与「扣除」分开。抬头「可用库存」绑定 `onHandQuantity`，显示进入净算的数。英文 Original、Deducted、Net、Projected available，行标签 Not participating。越南文 Số lượng gốc、Khấu trừ、Số lượng ròng、Tồn dự kiến，行标签 Không tham gia。
 
 供需接口不带回例外。`MrpMaterialPlanDetailResponse` 只有 `plan` 和 `elements`，`empty()` 的 `elements` 仍是空列表。供需抽屉不展示例外，也不提供跳到例外页签的入口。例外页签档位留空，不另做「全部」选项；选了才按 `ACTION` 或 `INFO` 过滤。点例外上的物料打开供需的行为不变。
 
@@ -159,7 +159,7 @@ MRP202612090001 对 `Z01027-A`（工厂 8，成品仓 F1-K03，参与 MRP）的�
 | `zh_CN` | 可用库存被未出货的销售订单占用 |
 | `vi` | Tồn khả dụng đang giữ cho đơn bán chưa giao |
 
-供需两列的页面文案进 `src/locales/{en-US,zh-CN,vi-VN}/pages.ts`：`pages.pp.mrpRuns.plan.grossQuantity`、`pages.pp.mrpRuns.plan.excludedQuantity`。英文用 Gross 和 Excluded。
+供需四列和行标签的文案在上一节，键是 `pages.pp.mrpRuns.plan.grossQuantity`、`excludedQuantity`、`quantity`、`projectedAvailable`、`notParticipating`。
 
 ---
 
@@ -195,7 +195,7 @@ MRP202612090001 对 `Z01027-A`（工厂 8，成品仓 F1-K03，参与 MRP）的�
 12. 全厂运算时，占用只扣本工厂的仓库可用量。另一工厂的同物料库存不变。有库存、有占用、但这次没有进入净算的物料，不写 `ON_HAND_HELD_FOR_SHIPMENT`，也没有现存量元素。
 13. 没有销售订单完工的物料，可用库存与改动前一致。`MrpRelevantOnHandIT` 仍是只计参与 MRP 的启用仓库。
 14. 安全库存、批量和提前期仍作用在扣完占用之后的可用库存上。第 1 节的物料安全库存是 0、逐批，建议量等于缺口 17,750。
-15. 表上毛数量 11,918、未计入 11,918；抬头可用库存是 0。预计入库 `excludedQuantity = 0` 的单元格显示 0，两列为 `null` 的单元格留空。例外页签档位留空时列出 `ACTION` 和 `INFO`，能看到这条 `INFO`。
+15. 表上原数量 11,918、扣除 11,918、净数量 0；抬头可用库存是 0。预计入库 `excludedQuantity = 0` 的单元格显示 0，两列为 `null` 的单元格留空。不参与净算的预计入库净数量列留空，行标签是「不参与」。例外页签档位留空时列出 `ACTION` 和 `INFO`，能看到这条 `INFO`。
 
 ---
 

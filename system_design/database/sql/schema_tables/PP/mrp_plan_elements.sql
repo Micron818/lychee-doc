@@ -11,7 +11,7 @@ CREATE TABLE lychee_erp.mrp_plan_elements
 	material_id bigint NOT NULL,
 	element_type varchar(30) NOT NULL,
 	element_date date NULL,
-	quantity numeric(18,6) NOT NULL DEFAULT 0,
+	quantity numeric(18,6) NULL,
 	projected_available numeric(18,6) NULL,
 	participates boolean NOT NULL,
 	source_type varchar(30) NULL,
@@ -62,6 +62,10 @@ ALTER TABLE lychee_erp.mrp_plan_elements ADD CONSTRAINT fk_mrp_plan_elements_mat
 
 ALTER TABLE lychee_erp.mrp_plan_elements ADD CONSTRAINT fk_mrp_plan_elements_parent_material
 	FOREIGN KEY (parent_material_id) REFERENCES lychee_erp.materials (id) ON DELETE No Action ON UPDATE No Action
+;
+
+COMMENT ON COLUMN lychee_erp.mrp_plan_elements.quantity
+	IS '进入净算的数量。参与的供给等于原数量减去扣除；需求为正数。不参与的预计入库为空，未清在 gross_quantity。不参与的需求仍记被跳过的数量'
 ;
 
 COMMENT ON COLUMN lychee_erp.mrp_plan_elements.projected_available
