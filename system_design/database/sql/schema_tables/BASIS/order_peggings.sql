@@ -24,6 +24,8 @@ ALTER TABLE lychee_erp.order_peggings ADD CONSTRAINT pk_order_peggings
 	PRIMARY KEY (id)
 ;
 
+ALTER SEQUENCE lychee_erp.order_peggings_id_seq INCREMENT BY 50;
+
 ALTER TABLE lychee_erp.order_peggings ADD CONSTRAINT uk_order_peggings UNIQUE (tenant_id,material_id,demand_type,demand_id,supply_type,supply_id)
 ;
 

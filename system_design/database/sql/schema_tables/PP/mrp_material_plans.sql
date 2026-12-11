@@ -33,6 +33,8 @@ ALTER TABLE lychee_erp.mrp_material_plans ADD CONSTRAINT mrp_material_plans_pkey
 	PRIMARY KEY (id)
 ;
 
+ALTER SEQUENCE lychee_erp.mrp_material_plans_id_seq INCREMENT BY 50;
+
 CREATE UNIQUE INDEX uq_mrp_material_plans_run_factory_material
 	ON lychee_erp.mrp_material_plans (mrp_run_id ASC, factory_id ASC, material_id ASC)
 ;

@@ -38,6 +38,8 @@ ALTER TABLE lychee_erp.mrp_plan_elements ADD CONSTRAINT mrp_plan_elements_pkey
 	PRIMARY KEY (id)
 ;
 
+ALTER SEQUENCE lychee_erp.mrp_plan_elements_id_seq INCREMENT BY 50;
+
 CREATE INDEX idx_mrp_plan_elements_run_factory_material_sort
 	ON lychee_erp.mrp_plan_elements (mrp_run_id ASC, factory_id ASC, material_id ASC, sort_no ASC)
 ;

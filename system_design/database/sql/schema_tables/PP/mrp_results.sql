@@ -29,6 +29,8 @@ ALTER TABLE lychee_erp.mrp_results ADD CONSTRAINT mrp_results_pkey
 	PRIMARY KEY (id)
 ;
 
+ALTER SEQUENCE lychee_erp.mrp_results_id_seq INCREMENT BY 50;
+
 CREATE INDEX IXFK_mrp_results_factories ON lychee_erp.mrp_results (factory_id ASC)
 ;
 
