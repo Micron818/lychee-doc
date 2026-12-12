@@ -100,7 +100,7 @@ Source List + 簡版採購信息記錄。**不要**把預設供應商塞進 `mat
 
 ### 3.5 委外訂單 (`outsource_orders` / `items` / `components`)
 
-外包加工：表頭供應商 + 收回件明細 + 發料組件（`is_supplier_provided` 區分代料）。設計細節見 [委外加工系統設計](../chartExp/委外加工/委外加工系統設計.md)。
+外包加工：表頭供應商 + 收回件明細 + 發料組件（`is_supplier_provided` 區分代料）。單據、分層、發料與收貨見 [委外加工](../develop-plan/20260618-委外加工/README.md)。
 
 *   **表頭地址快照**（可空 `text`，與採購單相同）:
     *   `billing_address`: 開單時取供應商 `address_local`，空白則 `address_en`。歷史單按此回填。
