@@ -194,7 +194,8 @@
 
 ### Phase 6 — 体验与可解释性（P2）
 
-- 例外视图与结果层供需投影：见 [03-explainability.md](./03-explainability.md)（设计已写，未实现）
+- 例外视图与结果层供需投影：见 [03-explainability.md](./03-explainability.md)（设计已写；快照表和界面已落地）
+- 销售订单已完工未出货的库存不进入可用库存：见 [04-pending-shipment-on-hand.md](./04-pending-shipment-on-hand.md)（设计，待实现）
 - Run 差异比对（本次 vs 上次建议量/交期）：未设计
 - 模拟 Run：不参与「正式清理」、不可转单或转至隔离区（字段已预留 `runMode`）：未设计
 

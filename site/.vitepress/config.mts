@@ -37,6 +37,7 @@ function siteNav(): DefaultTheme.NavItem[] {
   if (siteMode === 'help') return [training]
   return [home, product, training]
 }
+
 function userTrainingSidebar(): DefaultTheme.SidebarItem[] {
   return [
     {
@@ -142,8 +143,12 @@ export default withMermaid({
     ...(siteMode === 'help' ? { outDir: '.vitepress/dist-help' } : {}),
 
     head: [
-      ['link', { rel: 'icon', type: 'image/png', href: '/LycheeTech.png' }],
-      ['meta', { name: 'theme-color', content: '#1a5f4a' }],
+      ['link', { rel: 'icon', href: '/favicon.ico', sizes: 'any' }],
+      ['link', { rel: 'icon', type: 'image/png', sizes: '32x32', href: '/favicon-32x32.png' }],
+      ['link', { rel: 'icon', type: 'image/png', sizes: '16x16', href: '/favicon-16x16.png' }],
+      ['link', { rel: 'apple-touch-icon', sizes: '180x180', href: '/apple-touch-icon.png' }],
+      ['link', { rel: 'manifest', href: '/site.webmanifest' }],
+      ['meta', { name: 'theme-color', content: '#0056b3' }],
     ],
 
     // pnpm 下预构建 mermaid，避免开发态 ambiguous export
@@ -154,8 +159,8 @@ export default withMermaid({
     },
 
     themeConfig: {
-      logo: undefined,
-      siteTitle: 'Lychee',
+      logo: '/images/logo.svg',
+      siteTitle: 'Lychee ERP',
 
       nav: siteNav(),
 
@@ -197,6 +202,11 @@ export default withMermaid({
         next: '下一页',
       },
 
+      footer: {
+        message: '面向制造企业的业财一体 ERP（销售 · 采购与委外 · 计划生产 · 仓储 · 财务）',
+        copyright: 'Copyright © 2026 LycheeTech',
+      },
+
       returnToTopLabel: '回到顶部',
       sidebarMenuLabel: '菜单',
       darkModeSwitchLabel: '主题',
@@ -206,12 +216,30 @@ export default withMermaid({
       socialLinks: [],
     },
   }),
-  // Mermaid 默认主题；深色模式由插件按 body.dark 切换
+  // Mermaid 科技蓝节点配色；深色模式由插件按 html.dark 切换
   mermaid: {
     theme: 'base',
+    themeVariables: {
+      primaryColor: '#eef5fc',
+      primaryTextColor: '#1e293b',
+      primaryBorderColor: '#0056b3',
+      lineColor: '#475569',
+      secondaryColor: '#f8fafc',
+      secondaryTextColor: '#1e293b',
+      secondaryBorderColor: '#94a3b8',
+      tertiaryColor: '#f1f5f9',
+      tertiaryBorderColor: '#cbd5e1',
+      clusterBkg: '#f8fafc',
+      clusterBorder: '#cbd5e1',
+      fontFamily: "'Inter', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans SC', sans-serif",
+      fontSize: '14px',
+    },
     flowchart: {
       htmlLabels: true,
       curve: 'basis',
+      nodeSpacing: 40,
+      rankSpacing: 48,
+      padding: 16,
     },
   },
 })

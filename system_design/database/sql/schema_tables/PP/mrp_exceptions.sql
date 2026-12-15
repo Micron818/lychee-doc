@@ -34,6 +34,8 @@ ALTER TABLE lychee_erp.mrp_exceptions ADD CONSTRAINT mrp_exceptions_pkey
 	PRIMARY KEY (id)
 ;
 
+ALTER SEQUENCE lychee_erp.mrp_exceptions_id_seq INCREMENT BY 50;
+
 CREATE INDEX idx_mrp_exceptions_run_severity
 	ON lychee_erp.mrp_exceptions (mrp_run_id ASC, severity ASC)
 ;

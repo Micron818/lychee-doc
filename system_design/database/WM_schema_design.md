@@ -35,7 +35,8 @@ WM 模組負責管理企業的庫存與物流作業。核心功能包含 **倉�
     *   `receipt_type`: `PURCHASE`, `PRODUCTION_REPORT`, `MISC`, `OUTSOURCE`。
     *   `status`: `DRAFT`（編輯中）, `POSTED`（已過帳）, `REVERSED`（已沖銷）。
 *   **明細關鍵欄位**:
-    *   `source_doc_id` / `source_doc_type`: 來源追蹤。支援 `PURCHASE_ORDER_ITEM`, `PRODUCTION_REPORT`, `OUTSOURCE_ORDER_ITEM` 等。不含 `PURCHASE_RETURN_ITEM` / `CUSTOMER_RETURN_ITEM`；採購退貨走獨立 `purchase_returns`，客戶退貨走獨立 `customer_returns`。
+    *   `source_doc_id` / `source_doc_type`: 來源追蹤。支援 `PURCHASE_ORDER_ITEM`, `PRODUCTION_REPORT`, `OUTSOURCE_ORDER_ITEM`, `MISC_RECEIPT`。不含 `PURCHASE_RETURN_ITEM` / `CUSTOMER_RETURN_ITEM`；採購退貨走獨立 `purchase_returns`，客戶退貨走獨立 `customer_returns`。
+    *   **雜項收貨**: `receipt_type = MISC` 的明細來源固定為 `MISC_RECEIPT`，`source_doc_id` 寫入本收貨單 id。不核銷採購、委外或生產訂單，不參與開票。開票狀態仍存 `UNINVOICED`。
     *   `returned_quantity`: 已過帳採購退貨基本單位合計。可退單據量見採購退貨設計，禁止把本欄反換算成單據單位。
     *   `batch_no`: 批號維度，無批號時預設空字串 `''`。
     *   `is_foc`: 贈品標記，影響 AP 核銷邏輯。

@@ -33,6 +33,8 @@ ALTER TABLE lychee_erp.mrp_material_plans ADD CONSTRAINT mrp_material_plans_pkey
 	PRIMARY KEY (id)
 ;
 
+ALTER SEQUENCE lychee_erp.mrp_material_plans_id_seq INCREMENT BY 50;
+
 CREATE UNIQUE INDEX uq_mrp_material_plans_run_factory_material
 	ON lychee_erp.mrp_material_plans (mrp_run_id ASC, factory_id ASC, material_id ASC)
 ;
@@ -58,7 +60,7 @@ ALTER TABLE lychee_erp.mrp_material_plans ADD CONSTRAINT fk_mrp_material_plans_p
 ;
 
 COMMENT ON COLUMN lychee_erp.mrp_material_plans.on_hand_quantity
-	IS '运算当时的可用库存；未进净算则为空'
+	IS '进入净算的可用库存，等于仓库可用量减去待出货占用；未进净算则为空'
 ;
 
 COMMENT ON COLUMN lychee_erp.mrp_material_plans.parameter_level

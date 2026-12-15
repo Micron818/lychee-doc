@@ -26,6 +26,8 @@ ALTER TABLE lychee_erp.mrp_lot_steps ADD CONSTRAINT mrp_lot_steps_pkey
 	PRIMARY KEY (id)
 ;
 
+ALTER SEQUENCE lychee_erp.mrp_lot_steps_id_seq INCREMENT BY 50;
+
 CREATE INDEX idx_mrp_lot_steps_run_result_step
 	ON lychee_erp.mrp_lot_steps (mrp_run_id ASC, mrp_result_id ASC, step_no ASC)
 ;
