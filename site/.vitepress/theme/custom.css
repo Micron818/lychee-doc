@@ -1,0 +1,211 @@
+/**
+ * Lychee ERP Brand Theme (Light / Dark)
+ * 路线 A：科技蓝主色 + 克制荔枝红点缀，兼顾公开主站与帮助站共用基础样式
+ */
+
+:root {
+  /* 品牌主色：科技蓝 */
+  --vp-c-brand-1: #0056b3;
+  --vp-c-brand-2: #004494;
+  --vp-c-brand-3: #1a73e8;
+  --vp-c-brand-soft: rgba(0, 86, 179, 0.10);
+
+  /* 品牌点缀色：荔枝红 */
+  --lychee-c-accent: #c81e1e;
+  --lychee-c-accent-soft: rgba(200, 30, 30, 0.08);
+
+  /* 表面与边框微调 */
+  --lychee-card-border: rgba(15, 23, 42, 0.08);
+  --lychee-card-shadow: 0 1px 3px rgba(15, 23, 42, 0.04), 0 1px 2px rgba(15, 23, 42, 0.03);
+  --lychee-card-shadow-hover: 0 10px 24px rgba(0, 86, 179, 0.09), 0 2px 6px rgba(15, 23, 42, 0.04);
+
+  /* 字体栈与等宽数字 */
+  --vp-font-family-base: 'Inter', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans SC', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --vp-font-family-mono: 'JetBrains Mono', 'Fira Code', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;
+
+  /* Hero 品牌渐变（红蓝荔枝）与光晕 */
+  --vp-home-hero-name-color: transparent;
+  --vp-home-hero-name-background: linear-gradient(125deg, #c81e1e 0%, #0056b3 72%);
+  --vp-home-hero-image-background-image: radial-gradient(
+    circle at 55% 45%,
+    rgba(0, 86, 179, 0.16) 0%,
+    rgba(200, 30, 30, 0.06) 46%,
+    transparent 74%
+  );
+  --vp-home-hero-image-filter: blur(44px);
+
+  /* 主按钮科技蓝体系 */
+  --vp-button-brand-border: transparent;
+  --vp-button-brand-text: #ffffff;
+  --vp-button-brand-bg: var(--vp-c-brand-1);
+  --vp-button-brand-hover-border: transparent;
+  --vp-button-brand-hover-text: #ffffff;
+  --vp-button-brand-hover-bg: var(--vp-c-brand-2);
+  --vp-button-brand-active-border: transparent;
+  --vp-button-brand-active-text: #ffffff;
+  --vp-button-brand-active-bg: var(--vp-c-brand-2);
+
+  /* 导航 Logo 尺寸 */
+  --vp-nav-logo-height: 28px;
+}
+
+.dark {
+  --vp-c-brand-1: #3b9eff;
+  --vp-c-brand-2: #2b86e6;
+  --vp-c-brand-3: #60b2ff;
+  --vp-c-brand-soft: rgba(59, 158, 255, 0.16);
+
+  --lychee-c-accent: #f05252;
+  --lychee-c-accent-soft: rgba(240, 82, 82, 0.14);
+
+  --lychee-card-border: rgba(148, 163, 184, 0.16);
+  --lychee-card-shadow: 0 1px 3px rgba(0, 0, 0, 0.25);
+  --lychee-card-shadow-hover: 0 10px 26px rgba(0, 0, 0, 0.42), 0 0 0 1px rgba(59, 158, 255, 0.25);
+
+  --vp-home-hero-name-background: linear-gradient(125deg, #f05252 0%, #3b9eff 72%);
+  --vp-home-hero-image-background-image: radial-gradient(
+    circle at 55% 45%,
+    rgba(59, 158, 255, 0.22) 0%,
+    rgba(240, 82, 82, 0.08) 48%,
+    transparent 74%
+  );
+}
+
+/* 全局等宽数字对齐（表格、单据编号、指标更工整） */
+body {
+  font-variant-numeric: tabular-nums;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* 顶栏品牌标题与 Logo 微调 */
+.VPNavBarTitle .title {
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.VPNavBarTitle .logo {
+  height: var(--vp-nav-logo-height);
+  width: auto;
+}
+
+/* 首页 Hero 视觉留白与排版秩序 */
+.VPHome {
+  padding-bottom: 64px;
+}
+
+.VPHero .tagline {
+  max-width: 560px;
+  line-height: 1.65;
+}
+
+/* 首页 Features 卡片质感升级 */
+.VPFeatures .VPFeature {
+  border: 1px solid var(--lychee-card-border);
+  border-radius: 12px;
+  background-color: var(--vp-c-bg-soft);
+  box-shadow: var(--lychee-card-shadow);
+  transition:
+    transform 0.22s ease,
+    border-color 0.22s ease,
+    box-shadow 0.22s ease,
+    background-color 0.22s ease;
+}
+
+.VPFeatures .VPFeature:hover {
+  transform: translateY(-2px);
+  border-color: var(--vp-c-brand-3);
+  box-shadow: var(--lychee-card-shadow-hover);
+}
+
+.VPFeatures .VPFeature .icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 10px;
+  background-color: var(--vp-c-brand-soft);
+  margin-bottom: 16px;
+}
+
+.VPFeatures .VPFeature .icon img {
+  width: 22px;
+  height: 22px;
+}
+
+.dark .VPFeatures .VPFeature .icon img {
+  filter: brightness(1.75) saturate(1.1);
+}
+
+.VPFeatures .VPFeature .title {
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.VPFeatures .VPFeature .details {
+  line-height: 1.65;
+  color: var(--vp-c-text-2);
+}
+
+/* 文档正文阅读舒适度与表格对齐 */
+.vp-doc h2 {
+  margin-top: 44px;
+  padding-top: 22px;
+  letter-spacing: -0.01em;
+}
+
+.vp-doc table {
+  width: 100%;
+  display: table;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+}
+
+.vp-doc th {
+  font-weight: 600;
+  background-color: var(--vp-c-bg-soft);
+}
+
+.vp-doc tr:hover td {
+  background-color: var(--vp-c-bg-soft);
+}
+
+/* Mermaid 图表容器与节点质感 */
+.vp-doc .mermaid {
+  margin: 24px 0;
+  padding: 20px 16px;
+  border: 1px solid var(--lychee-card-border);
+  border-radius: 12px;
+  background-color: var(--vp-c-bg-soft);
+  display: flex;
+  justify-content: center;
+  overflow-x: auto;
+}
+
+.vp-doc .mermaid svg {
+  max-width: 100%;
+  height: auto;
+}
+
+.vp-doc .mermaid .node rect,
+.vp-doc .mermaid .node polygon {
+  rx: 8px;
+  ry: 8px;
+}
+
+/* VitePress 容器提示块微调 */
+.vp-doc .custom-block {
+  border-radius: 10px;
+}
+
+.vp-doc .custom-block.info {
+  border-color: var(--vp-c-brand-soft);
+  background-color: var(--vp-c-brand-soft);
+}
+
+/* 页脚轻分隔 */
+.VPFooter {
+  border-top: 1px solid var(--vp-c-divider);
+}
