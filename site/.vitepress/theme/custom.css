@@ -318,6 +318,32 @@ body {
   background-color: var(--vp-c-bg-soft);
 }
 
+/* 带跨行分组的模块总览表（兼容暗色模式与窄屏滚动） */
+.lychee-table-wrap {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.vp-doc .lychee-module-table tr:nth-child(2n) {
+  background-color: transparent;
+}
+
+.vp-doc .lychee-module-table td.lychee-group-cell {
+  vertical-align: middle;
+  white-space: nowrap;
+  font-weight: 600;
+  color: var(--vp-c-text-1);
+  background-color: var(--vp-c-bg-soft);
+}
+
+.vp-doc .lychee-module-table tr:hover td.lychee-group-cell {
+  background-color: var(--vp-c-bg-soft);
+}
+
+.vp-doc .lychee-module-table td.lychee-module-cell {
+  white-space: nowrap;
+}
+
 /* Mermaid 图表容器与节点质感 */
 .vp-doc .mermaid {
   margin: 24px 0;

@@ -130,17 +130,59 @@ Lychee ERP 面向鞋服及离散制造企业，把销售、采购与委外、计
 
 系统按制造企业职责划分为九大核心模块，菜单与权限可按岗位精细授权：
 
-| 分组 | 模块 | 核心能力与行业特色 |
-|------|------|--------------------|
-| 基础与主数据 | 基础资料 (BASIS) | 公司、工厂、部门、汇率等多组织与基础参数管理 |
-| 基础与主数据 | 物料管理 (MM) | 物料类别/分层分类、单位换算、**尺码组/颜色/产品型号**、变体生成与工厂物料 |
-| 核心业务链 | 销售管理 (SD) | 客户资料、预告订单(SFO)、销售订单(SO)、交货单(DN)、全链路溯源与双语打印 |
-| 核心业务链 | 采购管理 (SCM) | 供应商与物料供应商、采购申请(PR)、采购订单(PO)、**委外加工订单(OSO)** |
-| 核心业务链 | 生产计划 (PP) | BOM 矩阵生成、工厂订单(FO)、MRP 参数/排程/运算、工单(PLO/MO)、产量回馈(MOR)与**倒扣料异常处理** |
-| 核心业务链 | 仓储管理 (WM) | 仓库管理、收货(GR)、退货(PRT/CRT)、领退料(SI/SIR)、调拨(ST)、现存量/流水、盘点(PI)、期末结账与进耗存汇总表 |
-| 财务与成本 | 财务会计 (FI) | 总账与日记账、应收应付及收付款核销、**固定资产与折旧**、科目确定与税码判定、**GR/IR 余额分析**、物料采购成本分析、**成本分摊与成本结算** |
-| 平台与支撑 | 报表中心 (RPT) | 导出中心、导入中心、**管理监测**与 HTML5/Chromium 高清 PDF 单据引擎 |
-| 平台与支撑 | 系统管理 (ADM) | 用户、角色、菜单、权限、租户与系统选项管理 |
+<div class="lychee-table-wrap">
+  <table class="lychee-module-table">
+    <thead>
+      <tr>
+        <th>分组</th>
+        <th>模块</th>
+        <th>核心能力与行业特色</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td rowspan="2" class="lychee-group-cell">基础与主数据</td>
+        <td class="lychee-module-cell">基础资料 (BASIS)</td>
+        <td>公司、工厂、部门、汇率等多组织与基础参数管理</td>
+      </tr>
+      <tr>
+        <td class="lychee-module-cell">物料管理 (MM)</td>
+        <td>物料类别/分层分类、单位换算、<strong>尺码组/颜色/产品型号</strong>、变体生成与工厂物料</td>
+      </tr>
+      <tr>
+        <td rowspan="4" class="lychee-group-cell">核心业务链</td>
+        <td class="lychee-module-cell">销售管理 (SD)</td>
+        <td>客户资料、预告订单(SFO)、销售订单(SO)、交货单(DN)、全链路溯源与双语打印</td>
+      </tr>
+      <tr>
+        <td class="lychee-module-cell">采购管理 (SCM)</td>
+        <td>供应商与物料供应商、采购申请(PR)、采购订单(PO)、<strong>委外加工订单(OSO)</strong></td>
+      </tr>
+      <tr>
+        <td class="lychee-module-cell">生产计划 (PP)</td>
+        <td>BOM 矩阵生成、工厂订单(FO)、MRP 参数/排程/运算、工单(PLO/MO)、产量回馈(MOR)与<strong>倒扣料异常处理</strong></td>
+      </tr>
+      <tr>
+        <td class="lychee-module-cell">仓储管理 (WM)</td>
+        <td>仓库管理、收货(GR)、退货(PRT/CRT)、领退料(SI/SIR)、调拨(ST)、现存量/流水、盘点(PI)、期末结账与进耗存汇总表</td>
+      </tr>
+      <tr>
+        <td class="lychee-group-cell">财务与成本</td>
+        <td class="lychee-module-cell">财务会计 (FI)</td>
+        <td>总账与日记账、应收应付及收付款核销、<strong>固定资产与折旧</strong>、科目确定与税码判定、<strong>GR/IR 余额分析</strong>、物料采购成本分析、<strong>成本分摊与成本结算</strong></td>
+      </tr>
+      <tr>
+        <td rowspan="2" class="lychee-group-cell">平台与支撑</td>
+        <td class="lychee-module-cell">报表中心 (RPT)</td>
+        <td>导出中心、导入中心、<strong>管理监测</strong>与 HTML5/Chromium 高清 PDF 单据引擎</td>
+      </tr>
+      <tr>
+        <td class="lychee-module-cell">系统管理 (ADM)</td>
+        <td>用户、角色、菜单、权限、租户与系统选项管理</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
 
 各模块的具体操作步骤，登录系统后从右上角账户菜单的「帮助」进入。
 
