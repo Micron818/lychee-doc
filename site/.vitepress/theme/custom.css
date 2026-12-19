@@ -91,7 +91,13 @@ body {
 
 /* 首页 Hero 视觉留白与排版秩序 */
 .VPHome {
-  padding-bottom: 0;
+  padding-bottom: 72px;
+}
+
+@media (max-width: 768px) {
+  .VPHome {
+    padding-bottom: 52px;
+  }
 }
 
 .VPHero .tagline {

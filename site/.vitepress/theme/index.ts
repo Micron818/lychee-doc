@@ -7,6 +7,7 @@ import ProductShowcase from './components/ProductShowcase.vue'
 import PainPoints from './components/PainPoints.vue'
 import BottomCta from './components/BottomCta.vue'
 import ShowcaseFigure from './components/ShowcaseFigure.vue'
+import SiteFooter from './components/SiteFooter.vue'
 import './custom.css'
 
 export default {
@@ -14,6 +15,7 @@ export default {
   Layout() {
     return h(DefaultTheme.Layout, null, {
       'home-hero-image': () => h(HeroMockup),
+      'layout-bottom': () => h(SiteFooter),
     })
   },
   enhanceApp({ app }) {

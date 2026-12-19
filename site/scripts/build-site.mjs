@@ -33,6 +33,11 @@ function assertHelp(dir, limit) {
     console.error('help dist is missing user_training/index.html')
     process.exit(1)
   }
+  const helpHtml = readFileSync(index, 'utf8')
+  if (helpHtml.includes('lycheetech.com/android-chrome-512x512.png') || helpHtml.includes('lycheetech.com/images/og-cover')) {
+    console.error('help dist must not contain public site og:image meta tags')
+    process.exit(1)
+  }
   let failed = false
   walk(dir, (file, size) => {
     if (size > limit) {
@@ -48,6 +53,18 @@ function assertPublic(dir) {
   if (existsSync(path.join(dir, 'user_training'))) {
     console.error('public dist must not contain user_training/')
     process.exit(1)
+  }
+  for (const rel of ['index.html', path.join('intro', 'index.html')]) {
+    const htmlPath = path.join(dir, rel)
+    if (!existsSync(htmlPath)) {
+      console.error(`public dist is missing ${rel}`)
+      process.exit(1)
+    }
+    const html = readFileSync(htmlPath, 'utf8')
+    if (!/property="og:image"\s+content="https:\/\/lycheetech\.com\/[^"]+"/.test(html)) {
+      console.error(`${htmlPath} is missing absolute HTTPS og:image meta tag`)
+      process.exit(1)
+    }
   }
   const forbiddenHtmlTerms = ['用户训练', 'help.lycheetech.com', 'khh-test']
   let failed = false
