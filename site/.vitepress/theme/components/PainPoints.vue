@@ -114,6 +114,7 @@ const items: CompareItem[] = [
   font-weight: 700;
   letter-spacing: -0.02em;
   color: var(--vp-c-text-1);
+  text-wrap: balance;
 }
 
 .lychee-section-header p {
@@ -121,6 +122,7 @@ const items: CompareItem[] = [
   font-size: 15px;
   line-height: 1.65;
   color: var(--vp-c-text-2);
+  text-wrap: balance;
 }
 
 .pain-grid {
@@ -211,7 +213,7 @@ const items: CompareItem[] = [
 
 @media (max-width: 768px) {
   .lychee-section {
-    padding: 52px 16px 0;
+    padding: 52px 24px 0;
   }
 
   .lychee-section-header h2 {
