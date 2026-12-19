@@ -177,10 +177,10 @@ export default withMermaid({
         .replace(/\.md$/, '.html')
       const url = `${siteOrigin}/${pagePath}`
 
-      // 过渡期复用已定稿的 512x512 PNG；专属 1200x630 横幅就绪后替换为 /images/og-cover.png 并切回 summary_large_image
-      const image = `${siteOrigin}/android-chrome-512x512.png`
-      const imageWidth = '512'
-      const imageHeight = '512'
+      // 正式 1200x630 PNG 品牌分享横幅（位于 site/public/images/og-cover.png）
+      const image = `${siteOrigin}/images/og-cover.png`
+      const imageWidth = '1200'
+      const imageHeight = '630'
 
       return [
         ['meta', { property: 'og:type', content: 'website' }],
@@ -193,7 +193,7 @@ export default withMermaid({
         ['meta', { property: 'og:image:type', content: 'image/png' }],
         ['meta', { property: 'og:image:width', content: imageWidth }],
         ['meta', { property: 'og:image:height', content: imageHeight }],
-        ['meta', { name: 'twitter:card', content: 'summary' }],
+        ['meta', { name: 'twitter:card', content: 'summary_large_image' }],
         ['meta', { name: 'twitter:title', content: title }],
         ['meta', { name: 'twitter:description', content: description }],
         ['meta', { name: 'twitter:image', content: image }],

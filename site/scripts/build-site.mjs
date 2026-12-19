@@ -61,10 +61,14 @@ function assertPublic(dir) {
       process.exit(1)
     }
     const html = readFileSync(htmlPath, 'utf8')
-    if (!/property="og:image"\s+content="https:\/\/lycheetech\.com\/[^"]+"/.test(html)) {
-      console.error(`${htmlPath} is missing absolute HTTPS og:image meta tag`)
+    if (!/property="og:image"\s+content="https:\/\/lycheetech\.com\/images\/og-cover\.png"/.test(html)) {
+      console.error(`${htmlPath} is missing expected og:image meta tag pointing to https://lycheetech.com/images/og-cover.png`)
       process.exit(1)
     }
+  }
+  if (!existsSync(path.join(dir, 'images', 'og-cover.png'))) {
+    console.error('public dist is missing images/og-cover.png')
+    process.exit(1)
   }
   const forbiddenHtmlTerms = ['用户训练', 'help.lycheetech.com', 'khh-test']
   let failed = false
