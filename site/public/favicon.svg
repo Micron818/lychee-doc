@@ -8,7 +8,7 @@
       .leaf-l { fill: #22c55e; }
       .leaf-r { fill: #4ade80; }
       .half-l { fill: #f05252; }
-      .half-r { fill: #3b9eff; }
+      .half-r { fill: #2b86e6; }
     }
   </style>
   <g transform="translate(20 20) scale(1.06) translate(-20 -19.45)">
