@@ -152,6 +152,55 @@ export default withMermaid({
       ['meta', { name: 'theme-color', content: '#0056b3' }],
     ],
 
+    // 仅公开站构建注入 Open Graph / 分享元数据，避免污染帮助站产物
+    transformHead({ pageData }) {
+      if (siteMode !== 'public') return []
+
+      const siteOrigin = 'https://lycheetech.com'
+      const isHome = pageData.relativePath === 'index.md'
+      const isIntro = pageData.relativePath === 'intro/index.md'
+
+      const title = isHome
+        ? 'Lychee ERP — 面向鞋服及离散制造的业财一体 ERP'
+        : `${pageData.title} | Lychee ERP`
+      const description =
+        pageData.description ||
+        (isHome
+          ? '打通销售、采购与委外、计划生产、仓储与财务关账，支持款色码变体与全链路溯源。'
+          : isIntro
+            ? '了解 Lychee ERP 九大核心模块、销货/采购委外/计划生产/库存关账全流程及在线鞋业演示环境。'
+            : siteDescription())
+
+      // 与 01-架构与部署.md 一致：未开启 cleanUrls，目录首页以 / 结尾
+      const pagePath = pageData.relativePath
+        .replace(/index\.md$/, '')
+        .replace(/\.md$/, '.html')
+      const url = `${siteOrigin}/${pagePath}`
+
+      // 正式 1200x630 PNG 品牌分享横幅（位于 site/public/images/og-cover.png）
+      const image = `${siteOrigin}/images/og-cover.png`
+      const imageWidth = '1200'
+      const imageHeight = '630'
+
+      return [
+        ['meta', { property: 'og:type', content: 'website' }],
+        ['meta', { property: 'og:site_name', content: 'Lychee ERP' }],
+        ['meta', { property: 'og:locale', content: 'zh_CN' }],
+        ['meta', { property: 'og:title', content: title }],
+        ['meta', { property: 'og:description', content: description }],
+        ['meta', { property: 'og:url', content: url }],
+        ['meta', { property: 'og:image', content: image }],
+        ['meta', { property: 'og:image:type', content: 'image/png' }],
+        ['meta', { property: 'og:image:width', content: imageWidth }],
+        ['meta', { property: 'og:image:height', content: imageHeight }],
+        ['meta', { name: 'twitter:card', content: 'summary_large_image' }],
+        ['meta', { name: 'twitter:title', content: title }],
+        ['meta', { name: 'twitter:description', content: description }],
+        ['meta', { name: 'twitter:image', content: image }],
+        ['meta', { itemprop: 'image', content: image }],
+      ]
+    },
+
     // pnpm 下预构建 mermaid，避免开发态 ambiguous export
     vite: {
       optimizeDeps: {
@@ -207,10 +256,15 @@ export default withMermaid({
         next: '下一页',
       },
 
-      footer: {
-        message: '面向制造企业的业财一体 ERP（销售 · 采购与委外 · 计划生产 · 仓储 · 财务）',
-        copyright: 'Copyright © 2026 LycheeTech',
-      },
+      // 公开站与本地预览使用自定义 SiteFooter（layout-bottom 插槽），避免双页脚
+      ...(siteMode === 'help'
+        ? {
+            footer: {
+              message: '面向制造企业的业财一体 ERP（销售 · 采购与委外 · 计划生产 · 仓储 · 财务）',
+              copyright: 'Copyright © 2026 LycheeTech',
+            },
+          }
+        : {}),
 
       returnToTopLabel: '回到顶部',
       sidebarMenuLabel: '菜单',
