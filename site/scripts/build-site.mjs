@@ -49,21 +49,26 @@ function assertPublic(dir) {
     console.error('public dist must not contain user_training/')
     process.exit(1)
   }
-  const index = readFileSync(path.join(dir, 'index.html'), 'utf8')
-  if (index.includes('用户训练')) {
-    console.error('public homepage must not mention 用户训练')
-    process.exit(1)
-  }
+  const forbiddenHtmlTerms = ['用户训练', 'help.lycheetech.com', 'khh-test']
   let failed = false
   walk(dir, (file) => {
     if (!/\.(html|js|css|json|svg)$/.test(file)) return
     const text = readFileSync(file, 'utf8')
+    if (file.endsWith('.html')) {
+      for (const term of forbiddenHtmlTerms) {
+        if (text.includes(term)) {
+          console.error(`${file} must not contain ${term}`)
+          failed = true
+        }
+      }
+    }
     if (text.includes('菜单与权限开通')) {
       console.error(`${file} still contains 菜单与权限开通`)
       failed = true
     }
   })
   if (failed) process.exit(1)
+  console.log(`public dist checks passed for ${dir}`)
 }
 
 function walk(dir, visit) {

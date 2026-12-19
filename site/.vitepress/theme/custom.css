@@ -91,15 +91,161 @@ body {
 
 /* 首页 Hero 视觉留白与排版秩序 */
 .VPHome {
-  padding-bottom: 64px;
+  padding-bottom: 72px;
 }
 
 .VPHero .tagline {
-  max-width: 560px;
+  max-width: 540px;
   line-height: 1.65;
 }
 
-/* 首页 Features 卡片质感升级 */
+@media (min-width: 960px) {
+  .VPHero.has-image .container {
+    gap: 32px;
+  }
+
+  .VPHero.has-image .main {
+    max-width: 520px;
+  }
+
+  .VPHero.has-image .text {
+    font-size: 46px;
+    line-height: 58px;
+  }
+
+  .VPHero.has-image .image {
+    flex-grow: 1.15;
+  }
+
+  .VPHero .image-container {
+    width: 100%;
+    height: auto;
+    min-height: 360px;
+    max-width: 600px;
+    transform: none;
+  }
+}
+
+/* 首页自定义区块在 VPHome 中与 Features 保持一致留白 */
+.VPHome .vp-doc {
+  max-width: none;
+  padding: 0;
+}
+
+.VPHome .vp-doc > div {
+  margin: 0;
+}
+
+/* 文档页标准单据流条 */
+.lychee-doc-flow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin: 12px 0 16px;
+  padding: 12px 14px;
+  border: 1px solid var(--lychee-card-border);
+  border-radius: 10px;
+  background-color: var(--vp-c-bg-soft);
+}
+
+.lychee-doc-flow .step {
+  padding: 3px 10px;
+  border-radius: 6px;
+  border: 1px solid var(--lychee-card-border);
+  background-color: var(--vp-c-bg);
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--vp-c-text-1);
+}
+
+.lychee-doc-flow .arrow {
+  color: var(--vp-c-brand-1);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+/* 文档页双图并排容器 */
+.lychee-figure-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  margin: 18px 0 24px;
+}
+
+.lychee-figure-grid .lychee-figure {
+  margin: 0;
+}
+
+@media (max-width: 768px) {
+  .lychee-figure-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* 全局图片放大灯箱（Teleport to body） */
+.lychee-lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  background-color: rgba(15, 23, 42, 0.82);
+  backdrop-filter: blur(4px);
+}
+
+.lychee-lightbox-inner {
+  position: relative;
+  max-width: min(1320px, 96vw);
+  max-height: 92vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.lychee-lightbox-inner img {
+  max-width: 100%;
+  max-height: calc(92vh - 56px);
+  width: auto;
+  height: auto;
+  border-radius: 10px;
+  background-color: #ffffff;
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.5);
+}
+
+.lychee-lightbox-close {
+  position: absolute;
+  top: -14px;
+  right: -14px;
+  width: 36px;
+  height: 36px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  background-color: rgba(15, 23, 42, 0.92);
+  color: #ffffff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: transform 0.16s ease, background-color 0.16s ease;
+}
+
+.lychee-lightbox-close:hover {
+  transform: scale(1.06);
+  background-color: var(--vp-c-brand-1);
+}
+
+.lychee-lightbox-caption {
+  margin: 12px 0 0;
+  font-size: 13.5px;
+  line-height: 1.5;
+  color: rgba(241, 245, 249, 0.92);
+  text-align: center;
+}
+
+/* 首页 Features 卡片质感升级（3x2 网格） */
 .VPFeatures .VPFeature {
   border: 1px solid var(--lychee-card-border);
   border-radius: 12px;
@@ -170,6 +316,32 @@ body {
 
 .vp-doc tr:hover td {
   background-color: var(--vp-c-bg-soft);
+}
+
+/* 带跨行分组的模块总览表（兼容暗色模式与窄屏滚动） */
+.lychee-table-wrap {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.vp-doc .lychee-module-table tr:nth-child(2n) {
+  background-color: transparent;
+}
+
+.vp-doc .lychee-module-table td.lychee-group-cell {
+  vertical-align: middle;
+  white-space: nowrap;
+  font-weight: 600;
+  color: var(--vp-c-text-1);
+  background-color: var(--vp-c-bg-soft);
+}
+
+.vp-doc .lychee-module-table tr:hover td.lychee-group-cell {
+  background-color: var(--vp-c-bg-soft);
+}
+
+.vp-doc .lychee-module-table td.lychee-module-cell {
+  white-space: nowrap;
 }
 
 /* Mermaid 图表容器与节点质感 */
