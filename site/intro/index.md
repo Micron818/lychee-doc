@@ -34,7 +34,7 @@ Lychee ERP 面向鞋服及离散制造企业，把销售、采购与委外、计
 - 交货过账同步扣减库存现存量，并自动衔接客户退货(CRT)与应收贷项场景。
 
 <ShowcaseFigure
-  src="/images/showcase/SD03-销售订单(SO)-溯源分析.webp"
+  src="/images/showcase/sd03-sales-order-pegging.webp"
   alt="销售订单全链路溯源关系图（虚构鞋业示例数据）"
   caption="全链路溯源视图：从销售订单(SO)出发，一图串联工厂订单、MRP 建议、生产/委外/采购单与收货单（点击可放大）。"
 />
@@ -57,12 +57,12 @@ Lychee ERP 面向鞋服及离散制造企业，把销售、采购与委外、计
 
 <div class="lychee-figure-grid">
   <ShowcaseFigure
-    src="/images/showcase/SCM05-委外加工单(OSO).webp"
+    src="/images/showcase/scm05-outsource-order.webp"
     alt="委外加工订单(OSO)明细与发料组件界面"
     caption="委外加工订单(OSO)：上半部成品明细与税额，下半部发料组件已发/已耗跟踪。"
   />
   <ShowcaseFigure
-    src="/images/showcase/WM09-库存流水-委外.webp"
+    src="/images/showcase/wm09-stock-tx-outsource.webp"
     alt="委外仓库存流水记录"
     caption="委外仓(OS01)库存流水：调拨入库与完工倒冲扣料逐笔留痕。"
   />
@@ -86,12 +86,12 @@ Lychee ERP 面向鞋服及离散制造企业，把销售、采购与委外、计
 
 <div class="lychee-figure-grid">
   <ShowcaseFigure
-    src="/images/showcase/MM08-物料资料-变体生成.webp"
+    src="/images/showcase/mm08-material-variants.webp"
     alt="向导式按款号批量生成物料变体"
     caption="物料资料变体生成：勾选颜色与尺码组合，一键创建 SKU 物料档案。"
   />
   <ShowcaseFigure
-    src="/images/showcase/PP01-BOM管理-变体生成.webp"
+    src="/images/showcase/pp01-bom-variants.webp"
     alt="按款号矩阵批量生成 BOM"
     caption="BOM 变体矩阵预览：自动识别新建格子并跳过已存在版本。"
   />
@@ -115,12 +115,12 @@ Lychee ERP 面向鞋服及离散制造企业，把销售、采购与委外、计
 
 <div class="lychee-figure-grid">
   <ShowcaseFigure
-    src="/images/showcase/FI3010-应收发票-会计凭证.webp"
+    src="/images/showcase/fi3010-ar-invoice-je.webp"
     alt="应收发票自动生成的会计凭证分录"
     caption="应收发票自动过账凭证：按款色码明细拆解收入与销项税额。"
   />
   <ShowcaseFigure
-    src="/images/showcase/FI3060-GRIR余额分析.webp"
+    src="/images/showcase/fi3060-grir-balance.webp"
     alt="GR/IR 余额分析页面"
     caption="GR/IR 余额分析：实时核对借贷合计、净贷方余额与未清收货单数。"
   />

@@ -2,12 +2,12 @@
 import { onBeforeUnmount, onMounted, ref } from 'vue'
 
 const primaryImage = {
-  src: '/images/showcase/SD03-销售订单(SO)-工作台.webp',
+  src: '/images/showcase/sd03-sales-order-workbench.webp',
   alt: 'Lychee ERP 销售订单(SO) 工作台界面（虚构鞋业示例数据）',
 }
 
 const floatingImage = {
-  src: '/images/showcase/SD03-销售明细表-打印PDF.webp',
+  src: '/images/showcase/sd03-sales-detail-pdf.webp',
   alt: 'Lychee ERP 销售明细表 PDF 打印预览（尺码矩阵与产品样图）',
 }
 

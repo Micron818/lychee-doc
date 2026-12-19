@@ -5,7 +5,7 @@ hero:
   text: 从接单到关账，<br>跑通制造全链路
   tagline: 面向鞋服及离散制造企业。打通销售、采购与委外、计划生产、仓储与财务关账，支持款色码变体与全链路溯源。
   image:
-    src: /images/showcase/SD03-销售订单(SO)-工作台.webp
+    src: /images/showcase/sd03-sales-order-workbench.webp
     alt: Lychee ERP 销售订单工作台与单据打印预览
   actions:
     - theme: brand
