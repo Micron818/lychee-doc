@@ -372,6 +372,7 @@ onBeforeUnmount(() => {
   font-weight: 700;
   letter-spacing: -0.02em;
   color: var(--vp-c-text-1);
+  text-wrap: balance;
 }
 
 .lychee-section-header p {
@@ -379,6 +380,7 @@ onBeforeUnmount(() => {
   font-size: 15px;
   line-height: 1.65;
   color: var(--vp-c-text-2);
+  text-wrap: balance;
 }
 
 .lychee-section-header code {
@@ -389,6 +391,7 @@ onBeforeUnmount(() => {
   background-color: var(--vp-c-bg-soft);
   border: 1px solid var(--lychee-card-border);
   color: var(--vp-c-brand-1);
+  white-space: nowrap;
 }
 
 .showcase-tabs {
@@ -445,6 +448,7 @@ onBeforeUnmount(() => {
   font-size: 19px;
   font-weight: 600;
   color: var(--vp-c-text-1);
+  text-wrap: balance;
 }
 
 .showcase-meta-text p {
@@ -572,17 +576,20 @@ onBeforeUnmount(() => {
 }
 
 .chrome-zoom {
+  flex-shrink: 0;
   display: inline-flex;
   align-items: center;
   gap: 5px;
-  padding: 4px 10px;
+  padding: 5px 10px;
   border-radius: 6px;
   border: 1px solid var(--lychee-card-border);
   background-color: var(--vp-c-bg);
   font-size: 12px;
+  line-height: 1.2;
   font-weight: 500;
   color: var(--vp-c-text-2);
   cursor: pointer;
+  white-space: nowrap;
   transition: all 0.18s ease;
 }
 
@@ -621,19 +628,31 @@ onBeforeUnmount(() => {
 
 @media (max-width: 768px) {
   .lychee-section {
-    padding: 52px 16px 0;
+    padding: 52px 24px 0;
   }
 
   .lychee-section-header h2 {
     font-size: 23px;
   }
 
+  .lychee-section-header code {
+    font-size: 12.5px;
+  }
+
   .showcase-tabs {
     justify-content: flex-start;
     flex-wrap: nowrap;
     overflow-x: auto;
-    padding-bottom: 6px;
+    padding-bottom: 4px;
+    padding-right: 28px;
+    scrollbar-width: none;
     -webkit-overflow-scrolling: touch;
+    -webkit-mask-image: linear-gradient(to right, #000 0%, #000 88%, transparent 100%);
+    mask-image: linear-gradient(to right, #000 0%, #000 88%, transparent 100%);
+  }
+
+  .showcase-tabs::-webkit-scrollbar {
+    display: none;
   }
 
   .showcase-card {

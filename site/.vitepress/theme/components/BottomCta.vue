@@ -101,6 +101,7 @@ withDefaults(
   font-weight: 700;
   letter-spacing: -0.02em;
   color: var(--vp-c-text-1);
+  text-wrap: balance;
 }
 
 .lychee-cta-copy p {
@@ -158,7 +159,7 @@ withDefaults(
 
 @media (max-width: 768px) {
   .lychee-cta-wrap {
-    padding: 52px 16px 0;
+    padding: 52px 24px 0;
   }
 
   .lychee-cta {

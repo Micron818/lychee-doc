@@ -182,10 +182,10 @@ function nodeState(idx: number): 'active' | 'upstream' | 'downstream' | 'idle' {
         </div>
         <p class="flow-detail-summary">{{ activeStep.summary }}</p>
         <div class="flow-docs">
-          <template v-for="(doc, i) in activeStep.docs" :key="doc">
+          <span v-for="(doc, i) in activeStep.docs" :key="doc" class="flow-doc-item">
+            <span v-if="i > 0" class="flow-doc-sep" aria-hidden="true">→</span>
             <span class="flow-doc-chip">{{ doc }}</span>
-            <span v-if="i < activeStep.docs.length - 1" class="flow-doc-sep" aria-hidden="true">→</span>
-          </template>
+          </span>
         </div>
       </div>
       <div class="flow-detail-side">
@@ -245,6 +245,7 @@ function nodeState(idx: number): 'active' | 'upstream' | 'downstream' | 'idle' {
   font-weight: 700;
   letter-spacing: -0.02em;
   color: var(--vp-c-text-1);
+  text-wrap: balance;
 }
 
 .lychee-section-header p {
@@ -252,6 +253,7 @@ function nodeState(idx: number): 'active' | 'upstream' | 'downstream' | 'idle' {
   font-size: 15px;
   line-height: 1.65;
   color: var(--vp-c-text-2);
+  text-wrap: balance;
 }
 
 .flow-grid {
@@ -436,6 +438,13 @@ function nodeState(idx: number): 'active' | 'upstream' | 'downstream' | 'idle' {
   gap: 6px;
 }
 
+.flow-doc-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+}
+
 .flow-doc-chip {
   padding: 4px 10px;
   border-radius: 6px;
@@ -509,7 +518,7 @@ function nodeState(idx: number): 'active' | 'upstream' | 'downstream' | 'idle' {
 
 @media (max-width: 768px) {
   .lychee-section {
-    padding: 48px 16px 0;
+    padding: 48px 24px 0;
   }
 
   .lychee-section-header h2 {

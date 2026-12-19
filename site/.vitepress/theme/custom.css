@@ -91,7 +91,7 @@ body {
 
 /* 首页 Hero 视觉留白与排版秩序 */
 .VPHome {
-  padding-bottom: 72px;
+  padding-bottom: 0;
 }
 
 .VPHero .tagline {
@@ -126,7 +126,34 @@ body {
   }
 }
 
-/* 首页自定义区块在 VPHome 中与 Features 保持一致留白 */
+@media (max-width: 959px) {
+  .VPHero.has-image {
+    padding: calc(var(--vp-nav-height) + var(--vp-layout-top-height, 0px) + 32px) 24px 40px;
+  }
+
+  .VPHero.has-image .container {
+    gap: 28px;
+  }
+
+  .VPHero.has-image .main {
+    order: 1;
+  }
+
+  .VPHero.has-image .image {
+    order: 2;
+    margin: 0;
+  }
+
+  .VPHero.has-image .image-container {
+    width: 100%;
+    height: auto;
+    max-width: 560px;
+    margin: 0 auto;
+    transform: none;
+  }
+}
+
+/* 首页自定义区块在 VPHome 中与 Features 保持一致留白，并去掉文档 h2 默认顶线 */
 .VPHome .vp-doc {
   max-width: none;
   padding: 0;
@@ -134,6 +161,12 @@ body {
 
 .VPHome .vp-doc > div {
   margin: 0;
+}
+
+.VPHome .vp-doc h2 {
+  margin-top: 0;
+  padding-top: 0;
+  border-top: none;
 }
 
 /* 文档页标准单据流条 */
