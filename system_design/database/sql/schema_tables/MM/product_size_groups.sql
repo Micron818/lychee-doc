@@ -11,7 +11,7 @@ CREATE TABLE lychee_erp.product_size_groups
 	tenant_id bigint NOT NULL,
 	code varchar(20) NOT NULL,
 	name varchar(50) NULL,
-	status_option_id bigint NULL,
+	active_status varchar(20) NOT NULL DEFAULT 'ACTIVE',    -- ACTIVE, INACTIVE
 	created_at timestamp without time zone NULL,
 	updated_at timestamp without time zone NULL,
 	created_by bigint NULL,
@@ -26,15 +26,8 @@ ALTER TABLE lychee_erp.product_size_groups ADD CONSTRAINT pk_product_size_groups
 ALTER TABLE lychee_erp.product_size_groups ADD CONSTRAINT uk_product_size_groups_tenant_code UNIQUE (tenant_id,code)
 ;
 
-CREATE INDEX idx_product_size_groups_status_option ON lychee_erp.product_size_groups (status_option_id ASC)
-;
-
 ALTER TABLE lychee_erp.product_size_groups ADD CONSTRAINT fk_product_size_groups_tenant
 	FOREIGN KEY (tenant_id) REFERENCES lychee_erp.tenants (id) ON DELETE No Action ON UPDATE No Action
-;
-
-ALTER TABLE lychee_erp.product_size_groups ADD CONSTRAINT fk_product_size_groups_status_option
-	FOREIGN KEY (status_option_id) REFERENCES lychee_erp.option_values (id) ON DELETE No Action ON UPDATE No Action
 ;
 
 ALTER TABLE lychee_erp.product_size_groups ADD CONSTRAINT fk_product_size_groups_created_by
@@ -87,4 +80,8 @@ ALTER TABLE lychee_erp.product_size_group_items ADD CONSTRAINT fk_size_group_ite
 
 ALTER TABLE lychee_erp.product_size_group_items ADD CONSTRAINT fk_size_group_items_updated_by
 	FOREIGN KEY (updated_by) REFERENCES lychee_erp.users (id) ON DELETE No Action ON UPDATE No Action
+;
+
+COMMENT ON COLUMN lychee_erp.product_size_groups.active_status
+	IS 'ACTIVE, INACTIVE'
 ;

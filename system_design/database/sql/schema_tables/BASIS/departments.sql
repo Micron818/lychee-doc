@@ -13,7 +13,7 @@ CREATE TABLE lychee_erp.departments
 	parent_id bigint NULL,
 	manager_id bigint NULL,
 	description text NULL,
-	status_option_id bigint NULL,
+	active_status varchar(20) NOT NULL DEFAULT 'ACTIVE',    -- ACTIVE, INACTIVE
 	created_at timestamp without time zone NULL,
 	updated_at timestamp without time zone NULL,
 	created_by bigint NULL,
@@ -26,9 +26,6 @@ ALTER TABLE lychee_erp.departments ADD CONSTRAINT departments_pkey
 ;
 
 ALTER TABLE lychee_erp.departments ADD CONSTRAINT uk_departments_tenant_code UNIQUE (tenant_id,company_id,code)
-;
-
-CREATE INDEX idx_departments_status_option ON lychee_erp.departments (status_option_id ASC)
 ;
 
 CREATE INDEX idx_departments_company ON lychee_erp.departments (company_id ASC)
@@ -53,10 +50,6 @@ ALTER TABLE lychee_erp.departments ADD CONSTRAINT fk_departments_manager
 	FOREIGN KEY (manager_id) REFERENCES lychee_erp.users (id) ON DELETE Set Null ON UPDATE No Action
 ;
 
-ALTER TABLE lychee_erp.departments ADD CONSTRAINT fk_departments_status_option
-	FOREIGN KEY (status_option_id) REFERENCES lychee_erp.option_values (id) ON DELETE No Action ON UPDATE No Action
-;
-
 ALTER TABLE lychee_erp.departments ADD CONSTRAINT fk_departments_created_by
 	FOREIGN KEY (created_by) REFERENCES lychee_erp.users (id) ON DELETE No Action ON UPDATE No Action
 ;
@@ -65,4 +58,6 @@ ALTER TABLE lychee_erp.departments ADD CONSTRAINT fk_departments_updated_by
 	FOREIGN KEY (updated_by) REFERENCES lychee_erp.users (id) ON DELETE No Action ON UPDATE No Action
 ;
 
- 
+COMMENT ON COLUMN lychee_erp.departments.active_status
+	IS 'ACTIVE, INACTIVE'
+;

@@ -12,6 +12,7 @@ CREATE TABLE lychee_erp.factory_order_items
 	product_material_id bigint NOT NULL,
 	allocated_quantity numeric(18,6) NOT NULL   DEFAULT 0,
 	quantity numeric(18,6) NOT NULL   DEFAULT 0,
+	completed_quantity numeric(18,6) NOT NULL   DEFAULT 0,
 	due_date date NOT NULL,
 	remarks text NULL,
 	created_at timestamp without time zone NULL,

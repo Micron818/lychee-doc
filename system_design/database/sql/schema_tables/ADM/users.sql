@@ -16,7 +16,7 @@ CREATE TABLE lychee_erp.users
 	factory_id bigint NULL,
 	department_id bigint NULL,
 	position varchar(100) NULL,
-	status_option_id bigint NULL,
+	active_status varchar(20) NOT NULL DEFAULT 'ACTIVE',    -- ACTIVE, INACTIVE
 	created_at timestamp without time zone NULL,
 	updated_at timestamp without time zone NULL,
 	created_by bigint NULL,
@@ -40,9 +40,6 @@ CREATE INDEX IXFK_users_factories ON lychee_erp.users (factory_id ASC)
 CREATE INDEX idx_users_company ON lychee_erp.users (company_id ASC)
 ;
 
-CREATE INDEX idx_users_status_option ON lychee_erp.users (status_option_id ASC)
-;
-
 CREATE INDEX idx_users_tenant ON lychee_erp.users (tenant_id ASC)
 ;
 
@@ -61,10 +58,6 @@ ALTER TABLE lychee_erp.users ADD CONSTRAINT fk_users_tenant
 	FOREIGN KEY (tenant_id) REFERENCES lychee_erp.tenants (id) ON DELETE No Action ON UPDATE No Action
 ;
 
-ALTER TABLE lychee_erp.users ADD CONSTRAINT fk_users_status_option
-	FOREIGN KEY (status_option_id) REFERENCES lychee_erp.option_values (id) ON DELETE No Action ON UPDATE No Action
-;
-
 ALTER TABLE lychee_erp.users ADD CONSTRAINT fk_users_created_by
 	FOREIGN KEY (created_by) REFERENCES lychee_erp.users (id) ON DELETE No Action ON UPDATE No Action
 ;
@@ -77,4 +70,6 @@ ALTER TABLE lychee_erp.users ADD CONSTRAINT fk_users_company
 	FOREIGN KEY (company_id) REFERENCES lychee_erp.companies (id) ON DELETE No Action ON UPDATE No Action
 ;
 
- 
+COMMENT ON COLUMN lychee_erp.users.active_status
+	IS 'ACTIVE, INACTIVE'
+;
