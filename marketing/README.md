@@ -16,7 +16,17 @@
 | [`brochure/outline.md`](./brochure/outline.md) | **纸本印刷版**（A4 竖版 12P 对开画册）逐页大纲 | 已同步 V1.0 |
 | [`brochure/brochure.html`](./brochure/brochure.html) | **画册版**排版源（HTML/CSS `@page`）与导出成品 `Lychee-ERP-画册-A4-12P.pdf` | 已出稿 |
 | [`assets/`](./assets/) | 16 张高分 PNG 截图 + 抽象「数字化核心」矢量主图 `digital-core-hero.svg` | 已就绪 |
-| [`scripts/`](./scripts/) | `render-og-cover.html`、`export-materials.mjs`（复用 `lychee-pdf` Playwright 出图/出 PDF） | 可复现导出 |
+| [`scripts/`](./scripts/) | `capture-showcase.mjs`（演示环境 2x PNG）、`render-og-cover.html`、`export-materials.mjs`（复用 `lychee-pdf` Playwright 出图/出 PDF） | 可复现导出 |
+
+导出命令（在 `lychee-doc` 目录执行，需本机已安装 `lychee-pdf` 依赖与 Playwright Chromium）：
+
+```bash
+node marketing/scripts/capture-showcase.mjs --headed
+node marketing/scripts/export-materials.mjs
+node marketing/scripts/export-materials.mjs --preview
+```
+
+`capture-showcase.mjs` 按现有 16 张视角从 `footwear-demo` 重截 2x PNG 到 `assets/`。首次需 `--headed` 登录演示环境，会话保存在 `scripts/.auth/`。`--preview` 会把抽检页写到 `scripts/.preview/`。这两个目录都不入库。
 
 ## 核心工作流
 

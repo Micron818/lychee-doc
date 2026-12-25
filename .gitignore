@@ -1,1 +1,3 @@
 .deploy/**
+marketing/scripts/.preview/
+marketing/scripts/.auth/
