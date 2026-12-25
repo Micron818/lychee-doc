@@ -42,7 +42,7 @@ const steps: FlowStep[] = [
     short: 'SFO · SO · FO',
     summary: '承接客户预告订单与正式销售订单，拆解为可执行的内部工厂需求并保留完整客户 PO 与规格明细。',
     docs: ['预告订单(SFO)', '销售订单(SO)', '工厂订单(FO)'],
-    highlights: ['支持多维规格矩阵与产品样图 PDF 打印', '一键进入全链路溯源视图穿透上下游'],
+    highlights: ['支持多维规格矩阵与产品样图 PDF 打印', '全链路溯源支持 10 类单据双向穿透'],
     href: '/intro/#销货',
     hrefText: '了解销货链路',
     iconPath: 'M3 3v18h18M7 14l4-4 4 4 6-6M17 8h4v4',
