@@ -26,10 +26,10 @@ const steps: FlowStep[] = [
     id: 'master',
     index: '01',
     title: '主数据打底',
-    short: '组织 · 款色码 · BOM',
-    summary: '统一公司、工厂、客户、供应商与物料编码口径，支持鞋服行业尺码组、颜色、产品型号与多变体一键生成。',
-    docs: ['公司/工厂', '尺码组/颜色', '物料资料', 'BOM 管理', '科目确定'],
-    highlights: ['按款批量生成多色多码物料变体', '按款矩阵批量生成 BOM 版本'],
+    short: '组织 · 多维变体 · 多级 BOM',
+    summary: '统一公司、工厂、客商、物料与记账口径；支持向导式多属性变体批量建档（1～200 SKU）与深层多级 BOM（最高 100 层）。',
+    docs: ['公司/工厂', '多维属性', '物料资料', '多级 BOM', '科目确定'],
+    highlights: ['向导式批量生成 1～200 个 SKU 变体', 'BOM 矩阵单批 1～200 张 × 50 行，自动重算低阶码'],
     href: '/intro/#模块',
     hrefText: '查看模块能力',
     iconPath:
@@ -40,9 +40,9 @@ const steps: FlowStep[] = [
     index: '02',
     title: '接单与需求',
     short: 'SFO · SO · FO',
-    summary: '承接客户预告订单与正式销售订单，按工厂拆分排产需求并保留完整客户 PO 与尺码明细。',
+    summary: '承接客户预告订单与正式销售订单，拆解为可执行的内部工厂需求并保留完整客户 PO 与规格明细。',
     docs: ['预告订单(SFO)', '销售订单(SO)', '工厂订单(FO)'],
-    highlights: ['支持销售明细表尺码矩阵与产品样图打印', '一键进入订单全链路溯源视图'],
+    highlights: ['支持多维规格矩阵与产品样图 PDF 打印', '一键进入全链路溯源视图穿透上下游'],
     href: '/intro/#销货',
     hrefText: '了解销货链路',
     iconPath: 'M3 3v18h18M7 14l4-4 4 4 6-6M17 8h4v4',
@@ -50,11 +50,11 @@ const steps: FlowStep[] = [
   {
     id: 'mrp',
     index: '03',
-    title: 'MRP 算料',
-    short: '排程 · 净需求展开',
-    summary: '基于 BOM 与现存量、在途供给自动展开各级净需求，生成可追溯的采购建议与生产建议。',
-    docs: ['MRP 参数', 'MRP 排程', '物料需求计划(MRP)'],
-    highlights: ['建议采购与建议生产分类进入对应工作台', '每条建议可一键溯源至来源销售订单'],
+    title: 'MRP 运算',
+    short: '排程 · 净需求 · 快照解释',
+    summary: '按低阶码自顶向下精准平衡供需，自动扣除待出货占用并避免重复计供给，冻结供需时间轴与例外码快照。',
+    docs: ['MRP 参数', 'MRP 排程', '物料需求计划(MRP)', '快照与例外码'],
+    highlights: ['5 级参数继承与 LFL / FOQ / POQ 批量策略', '冻结数量桥与两档例外码，结论完整可解释'],
     href: '/intro/#计划生产',
     hrefText: '了解计划生产',
     iconPath:
@@ -63,11 +63,11 @@ const steps: FlowStep[] = [
   {
     id: 'execute',
     index: '04',
-    title: '采购 / 委外 / 生产',
-    short: 'PO · OSO · MO',
-    summary: '采购、委外加工与车间生产工单协同推进，清晰区分供方自备与厂供发料组件，跟踪进度与完工回货。',
+    title: '执行协同',
+    short: 'PO · OSO · MO · MOR',
+    summary: '协同推进采购、委外加工与多级半成品工单，区分供方自备与厂供发料组件，管控容差与完工进度。',
     docs: ['采购申请(PR)', '采购订单(PO)', '委外加工(OSO)', '计划/生产工单(PLO/MO)'],
-    highlights: ['委外加工单同屏管理成品尺码明细与发料组件', '支持工单产量回馈(MOR)与倒扣料异常处理'],
+    highlights: ['委外单同屏管理成品明细与发料组件', '用料冻结、倒扣料异常拦截与双模式进度报表'],
     href: '/intro/#采购与委外',
     hrefText: '了解采购与委外',
     iconPath:
@@ -77,10 +77,10 @@ const steps: FlowStep[] = [
     id: 'warehouse',
     index: '05',
     title: '仓储收发',
-    short: 'GR · SI · ST · PI',
-    summary: '覆盖采购/完工收货、领料退料、委外调拨与库存盘点，按仓库与批次实时记录每笔库存流水。',
+    short: 'GR · SI · ST · PI · DN',
+    summary: '按启用 MRP 的仓库与批次沉淀每一笔实物流水，覆盖收货、退货、领退料、调拨、盘点与期末关账。',
     docs: ['收货单(GR)', '领料(SI)/退料(SIR)', '调拨(ST)', '盘点(PI)', '交货单(DN)'],
-    highlights: ['线边仓、半成品仓、委外仓批次全程留痕', '倒扣料自动按批次分配并支持异常复核'],
+    highlights: ['线边仓、半成品仓、委外仓批次全程留痕', '倒扣料自动按批次分配，短缺归入异常清单复核'],
     href: '/intro/#库存与关账',
     hrefText: '了解库存协作',
     iconPath:
@@ -90,10 +90,10 @@ const steps: FlowStep[] = [
     id: 'finance',
     index: '06',
     title: '财务关账',
-    short: 'AR/AP · 成本 · 结账',
-    summary: '业务单据自动生成会计凭证，联动应收应付核销、GR/IR 余额分析、成本分摊与会计期间结账。',
-    docs: ['应收/应付发票', '收付款核销', 'GR/IR 余额', '成本分摊', '会计期间结账'],
-    highlights: ['业务与总账同源记账，减少月底人工对账', '固定资产、折旧与多维度成本分析闭环'],
+    short: 'AR/AP · 资产 · 成本 · 结账',
+    summary: '业务单据按规则自动过账凭证，贯穿三单匹配与价差/汇差核对、先资金后核销、固定资产与双关账。',
+    docs: ['应收/应付发票', '收付款核销', 'GR/IR 余额', '固定资产', '成本结算与结账'],
+    highlights: ['三单匹配自动拆分过账价差与汇兑差异', '库存与财务双关账控制，保障成本与账实清晰'],
     href: '/intro/#库存与关账',
     hrefText: '了解财务与关账',
     iconPath:
@@ -117,9 +117,9 @@ function nodeState(idx: number): 'active' | 'upstream' | 'downstream' | 'idle' {
 <template>
   <section class="lychee-section" :class="{ embedded }">
     <div v-if="!embedded" class="lychee-section-header">
-      <span class="lychee-eyebrow">端到端业务闭环</span>
-      <h2>从接单到关账，六步贯通制造全链路</h2>
-      <p>点击或悬停任意环节，查看对应单据流与上下游协同关系。</p>
+      <span class="lychee-eyebrow">数字化核心全景蓝图</span>
+      <h2>三层一体，六步贯通端到端业务闭环</h2>
+      <p>业务在闭环内高效流转，数据在同源账本中自动沉淀。点击或悬停任意环节，查看对应单据流与关键能力。</p>
     </div>
 
     <div class="flow-grid" role="tablist" aria-label="端到端业务闭环环节">
@@ -197,12 +197,14 @@ function nodeState(idx: number): 'active' | 'upstream' | 'downstream' | 'idle' {
     </div>
 
     <div v-if="embedded" class="flow-foundation">
-      <span class="foundation-label">底座支撑</span>
-      <span class="foundation-item">多公司 / 多工厂</span>
+      <span class="foundation-label">平台支撑底座</span>
+      <span class="foundation-item">多公司 / 多工厂 / 多租户</span>
+      <span class="foundation-item">HR/IT 职责分离</span>
+      <span class="foundation-item">公司/工厂/仓库三维资料权限</span>
       <span class="foundation-item">中 / 英 / 越界面</span>
-      <span class="foundation-item">角色菜单与权限</span>
       <span class="foundation-item">导入导出中心</span>
-      <span class="foundation-item">管理监测</span>
+      <span class="foundation-item">健康巡检与日进度</span>
+      <span class="foundation-item">关键状态操作记录</span>
       <span class="foundation-item">HTML5 PDF 单据引擎</span>
     </div>
   </section>
