@@ -39,9 +39,9 @@ flowchart LR
 | ADM | 用户、角色、菜单、权限 | — |
 | BASIS | 公司、工厂、部门 | — |
 | MM | 物料、工厂物料、单位 | 物料主数据 |
-| SD | 接单、交货 | SO、DN、客户 |
+| SD | 预告、接单、交货 | SFO、SO、DN、客户 |
 | SCM | 工作台转单、下单、委外 | PO、PR、OSO、物料供应商 |
-| WM | 收发存、盘点、库存结账 | GR、SI、ST、PI |
+| WM | 收发存、退货退料、盘点、库存结账 | GR、SI、ST、PI、PRT、CRT、SIR |
 | PP | BOM、MRP、工单、产量回馈 | BOM、FO、MRP、PLO、MO、MOR |
 | FI | 发票、收付款、凭证、成本、资产 | AR、AP、日记账、成本结算 |
 | RPT | 导出/导入作业跟踪与下载 | 导出中心、导入中心 |
@@ -55,7 +55,7 @@ flowchart LR
 ```mermaid
 flowchart TB
   MD[主数据：公司/工厂/物料/客商]
-  MD --> OTC[销货：SO - DN]
+  MD --> OTC[销货：SO - DN - 销售交货]
   MD --> PTP[采购：工作台 - PO - GR]
   MD --> MFG[计划生产：BOM - MRP - MO - MOR]
   OTC --> STK[库存与期间]

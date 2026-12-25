@@ -23,7 +23,7 @@
 | 编号 | 文档 | 说明 |
 |------|------|------|
 | OV-01 | [系统整体流程地图](./01-system-process-map.md) | 模块全景 + 主价值链总图 |
-| OV-02 | [销货闭环（概念）](./02-order-to-cash.md) | SO → DN → AR → 收付款 |
+| OV-02 | [销货闭环（概念）](./02-order-to-cash.md) | SO → DN → 销售交货 → AR → 收付款 |
 | OV-03 | [采购闭环（概念）](./03-procure-to-pay.md) | 工作台/手工 → PO → GR → AP；OSO 支线 |
 | OV-04 | [计划生产（概念）](./04-plan-to-produce.md) | BOM → MRP → MO → MOR |
 | OV-05 | [关账协作（概念）](./05-period-close-collaboration.md) | 库存期末 ↔ 成本 / 会计期间 |
