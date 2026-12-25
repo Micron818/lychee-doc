@@ -20,6 +20,7 @@ CREATE TABLE lychee_erp.deliveries
 	exchange_rate numeric(18,6) NOT NULL   DEFAULT 1,
 	total_amount numeric(18,2) NOT NULL   DEFAULT 0,
 	status varchar(20) NOT NULL,    -- DRAFT, RELEASED, DELIVERED, CANCELLED
+	invoice_status varchar(20) NOT NULL DEFAULT 'UNINVOICED',    -- UNINVOICED, PARTIALLY_INVOICED, FULLY_INVOICED
 	remarks text NULL,
 	created_at timestamp without time zone NULL,
 	updated_at timestamp without time zone NULL,
@@ -77,6 +78,10 @@ COMMENT ON COLUMN lychee_erp.deliveries.delivery_type
 
 COMMENT ON COLUMN lychee_erp.deliveries.status
 	IS 'DRAFT, RELEASED, DELIVERED, CANCELLED'
+;
+
+COMMENT ON COLUMN lychee_erp.deliveries.invoice_status
+	IS 'UNINVOICED, PARTIALLY_INVOICED, FULLY_INVOICED'
 ;
 
  

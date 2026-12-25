@@ -20,10 +20,11 @@ CREATE TABLE lychee_erp.materials
 	base_unit_id bigint NOT NULL,
 	purchase_unit_id bigint NULL,
 	sales_unit_id bigint NULL,
-	status_option_id bigint NULL,
+	active_status varchar(20) NOT NULL DEFAULT 'ACTIVE',    -- ACTIVE, INACTIVE
 	is_unlimited_over_receipt boolean NOT NULL   DEFAULT true,
 	over_receipt_tolerance numeric(18,6) NULL,
 	low_level_code integer NOT NULL DEFAULT 0,
+	is_fashion_variant boolean NOT NULL DEFAULT false,
 	created_at timestamp without time zone NULL,
 	updated_at timestamp without time zone NULL,
 	created_by bigint NULL,
@@ -38,18 +39,24 @@ ALTER TABLE lychee_erp.materials ADD CONSTRAINT materials_pkey
 ALTER TABLE lychee_erp.materials ADD CONSTRAINT uk_materials_tenant_code UNIQUE (tenant_id,code)
 ;
 
-CREATE UNIQUE INDEX uk_materials_tenant_variant_color
+CREATE UNIQUE INDEX uk_materials_tenant_fashion_variant_color
     ON lychee_erp.materials (tenant_id, product_model_id, color_id, product_size_id)
-    WHERE product_model_id IS NOT NULL
+    WHERE is_fashion_variant = true
+      AND product_model_id IS NOT NULL
       AND color_id IS NOT NULL
       AND product_size_id IS NOT NULL
 ;
 
-CREATE UNIQUE INDEX uk_materials_tenant_variant_nocolor
+CREATE UNIQUE INDEX uk_materials_tenant_fashion_variant_nocolor
     ON lychee_erp.materials (tenant_id, product_model_id, product_size_id)
-    WHERE product_model_id IS NOT NULL
+    WHERE is_fashion_variant = true
+      AND product_model_id IS NOT NULL
       AND color_id IS NULL
       AND product_size_id IS NOT NULL
+;
+
+CREATE INDEX idx_materials_fashion_variant
+    ON lychee_erp.materials (tenant_id ASC, is_fashion_variant ASC, product_model_id ASC)
 ;
 
 CREATE INDEX idx_materials_color ON lychee_erp.materials (color_id ASC)
@@ -59,9 +66,6 @@ CREATE INDEX idx_materials_product_model ON lychee_erp.materials (product_model_
 ;
 
 CREATE INDEX idx_materials_category ON lychee_erp.materials (material_category_id ASC)
-;
-
-CREATE INDEX idx_materials_status_option ON lychee_erp.materials (status_option_id ASC)
 ;
 
 CREATE INDEX idx_materials_base_unit ON lychee_erp.materials (base_unit_id ASC)
@@ -126,10 +130,6 @@ ALTER TABLE lychee_erp.materials ADD CONSTRAINT fk_materials_sales_unit
 	FOREIGN KEY (sales_unit_id) REFERENCES lychee_erp.material_units (id) ON DELETE No Action ON UPDATE No Action
 ;
 
-ALTER TABLE lychee_erp.materials ADD CONSTRAINT fk_materials_status_option
-	FOREIGN KEY (status_option_id) REFERENCES lychee_erp.option_values (id) ON DELETE No Action ON UPDATE No Action
-;
-
 ALTER TABLE lychee_erp.materials ADD CONSTRAINT fk_materials_created_by
 	FOREIGN KEY (created_by) REFERENCES lychee_erp.users (id) ON DELETE No Action ON UPDATE No Action
 ;
@@ -138,4 +138,10 @@ ALTER TABLE lychee_erp.materials ADD CONSTRAINT fk_materials_updated_by
 	FOREIGN KEY (updated_by) REFERENCES lychee_erp.users (id) ON DELETE No Action ON UPDATE No Action
 ;
 
- 
+COMMENT ON COLUMN lychee_erp.materials.active_status
+	IS 'ACTIVE, INACTIVE'
+;
+
+COMMENT ON COLUMN lychee_erp.materials.is_fashion_variant
+	IS '物化标记: 所属物料分类是否生效 FASHION_VARIANT 变体策略 (用于变体子系统索引与查询分流)'
+;

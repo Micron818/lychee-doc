@@ -1,0 +1,272 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <title>Lychee ERP OG Cover</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      width: 1200px;
+      height: 630px;
+      overflow: hidden;
+      font-family: 'PingFang SC', 'Noto Sans SC', 'Source Han Sans SC', 'Microsoft YaHei', 'Inter', sans-serif;
+      background: #f6f8fc;
+    }
+    .canvas {
+      position: relative;
+      width: 1200px;
+      height: 630px;
+      background:
+        radial-gradient(circle at 12% 38%, rgba(200, 30, 30, 0.06) 0%, rgba(200, 30, 30, 0) 36%),
+        radial-gradient(circle at 86% 24%, rgba(0, 86, 179, 0.10) 0%, rgba(0, 86, 179, 0) 40%),
+        radial-gradient(circle at 50% 108%, rgba(26, 115, 232, 0.10) 0%, rgba(26, 115, 232, 0) 42%),
+        linear-gradient(180deg, #fafcff 0%, #f1f5fb 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+    .top-bar {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 7px;
+      background: linear-gradient(90deg, #c81e1e 0%, #9b224f 35%, #0056b3 72%, #1a73e8 100%);
+    }
+    /* Subtle background circuit lines */
+    .bg-lines {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+    }
+    /* Floating architectural cards outside central 630x630 safe zone */
+    .card {
+      position: absolute;
+      background: rgba(255, 255, 255, 0.94);
+      border: 1px solid rgba(203, 213, 225, 0.72);
+      border-radius: 16px;
+      padding: 18px 20px;
+      box-shadow: 0 14px 34px rgba(15, 41, 74, 0.07);
+      width: 224px;
+    }
+    .card-label {
+      font-family: 'Inter', sans-serif;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: #64748b;
+      margin-bottom: 12px;
+      text-transform: uppercase;
+    }
+    .card-tl { left: 42px; top: 96px; border-left: 4px solid #c81e1e; }
+    .card-bl { left: 42px; bottom: 88px; }
+    .card-tr { right: 42px; top: 96px; }
+    .card-br { right: 42px; bottom: 88px; border-right: 4px solid #0056b3; }
+    .bar {
+      height: 9px;
+      border-radius: 99px;
+      background: #e2e8f0;
+      margin-bottom: 9px;
+    }
+    .bar.b-dark { background: #0056b3; width: 88%; }
+    .bar.b-red { background: #f3c6c6; width: 68%; }
+    .bar.b-light { background: #dbeafe; width: 92%; margin-bottom: 0; }
+    .grid-matrix {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 7px;
+    }
+    .cell {
+      height: 20px;
+      border-radius: 5px;
+      background: #dbeafe;
+    }
+    .cell.c2 { background: #93c5fd; }
+    .cell.c3 { background: #3b82f6; }
+    .cell.c4 { background: #fecaca; }
+    .cell.c5 { background: #eff6ff; border: 1px solid #bfdbfe; }
+    .cols {
+      display: flex;
+      align-items: flex-end;
+      gap: 11px;
+      height: 48px;
+      padding-top: 4px;
+    }
+    .col {
+      flex: 1;
+      border-radius: 5px 5px 3px 3px;
+      background: #bfdbfe;
+    }
+    .col.h1 { height: 22px; }
+    .col.h2 { height: 34px; background: #f3c6c6; }
+    .col.h3 { height: 44px; background: #0056b3; }
+    .col.h4 { height: 28px; background: #93c5fd; }
+    .col.h5 { height: 38px; background: #1a73e8; }
+
+    /* Center safe zone (x: 285..915, 630px wide) */
+    .center {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      max-width: 630px;
+      padding: 0 24px;
+    }
+    .logo-box {
+      width: 96px;
+      height: 96px;
+      border-radius: 24px;
+      background: #ffffff;
+      box-shadow: 0 18px 38px rgba(15, 41, 74, 0.11);
+      border: 1px solid rgba(226, 232, 240, 0.85);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 24px;
+    }
+    .brand-title {
+      font-family: 'Inter', 'PingFang SC', sans-serif;
+      font-size: 62px;
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      line-height: 1.08;
+      background: linear-gradient(90deg, #b91c1c 0%, #6d285c 42%, #0056b3 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 16px;
+    }
+    .headline {
+      font-size: 32px;
+      font-weight: 800;
+      color: #0f172a;
+      letter-spacing: 0.01em;
+      margin-bottom: 12px;
+    }
+    .subtitle {
+      font-size: 20px;
+      font-weight: 500;
+      color: #475569;
+      margin-bottom: 28px;
+      letter-spacing: 0.02em;
+    }
+    .pills {
+      display: grid;
+      grid-template-columns: repeat(3, auto);
+      justify-content: center;
+      gap: 10px 12px;
+      margin-bottom: 26px;
+    }
+    .pill {
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      color: #004494;
+      font-size: 14px;
+      font-weight: 600;
+      padding: 7px 16px;
+      border-radius: 999px;
+      box-shadow: 0 3px 10px rgba(15, 41, 74, 0.04);
+    }
+    .domain-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: #eaf1fb;
+      border: 1px solid #bfdbfe;
+      color: #0f294a;
+      font-family: 'Inter', sans-serif;
+      font-size: 15px;
+      font-weight: 600;
+      padding: 8px 20px;
+      border-radius: 999px;
+    }
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #0056b3;
+    }
+  </style>
+</head>
+<body>
+  <div class="canvas">
+    <div class="top-bar"></div>
+
+    <svg class="bg-lines" viewBox="0 0 1200 630" width="1200" height="630" fill="none">
+      <circle cx="600" cy="315" r="290" stroke="#0056b3" stroke-opacity="0.06" stroke-width="1.5" stroke-dasharray="6 8"/>
+      <path d="M0 300 H176 L210 334 H260" stroke="#c81e1e" stroke-opacity="0.22" stroke-width="1.8"/>
+      <circle cx="260" cy="334" r="4" fill="#c81e1e" fill-opacity="0.35"/>
+      <path d="M0 356 H140 L170 386 H228" stroke="#0056b3" stroke-opacity="0.18" stroke-width="1.6"/>
+      <circle cx="228" cy="386" r="3.5" fill="#0056b3" fill-opacity="0.32"/>
+
+      <path d="M1200 300 H1024 L990 334 H940" stroke="#0056b3" stroke-opacity="0.22" stroke-width="1.8"/>
+      <circle cx="940" cy="334" r="4" fill="#0056b3" fill-opacity="0.35"/>
+      <path d="M1200 356 H1060 L1030 386 H972" stroke="#1a73e8" stroke-opacity="0.18" stroke-width="1.6"/>
+      <circle cx="972" cy="386" r="3.5" fill="#1a73e8" fill-opacity="0.32"/>
+    </svg>
+
+    <div class="card card-tl">
+      <div class="card-label">Order Pegging · 10 Docs</div>
+      <div class="bar b-dark"></div>
+      <div class="bar b-red"></div>
+      <div class="bar b-light"></div>
+    </div>
+
+    <div class="card card-bl">
+      <div class="card-label">MRP Snapshot &amp; Bridge</div>
+      <div class="cols">
+        <div class="col h1"></div>
+        <div class="col h2"></div>
+        <div class="col h3"></div>
+        <div class="col h4"></div>
+        <div class="col h5"></div>
+      </div>
+    </div>
+
+    <div class="card card-tr">
+      <div class="card-label">Multi-Level BOM · 100L</div>
+      <div class="grid-matrix">
+        <div class="cell"></div>
+        <div class="cell c2"></div>
+        <div class="cell"></div>
+        <div class="cell c4"></div>
+        <div class="cell c2"></div>
+        <div class="cell c3"></div>
+        <div class="cell c2"></div>
+        <div class="cell c5"></div>
+      </div>
+    </div>
+
+    <div class="card card-br">
+      <div class="card-label">GL · GR/IR · Governance</div>
+      <div class="bar b-dark" style="width:94%"></div>
+      <div class="bar" style="width:74%"></div>
+      <div class="bar b-light" style="width:82%"></div>
+    </div>
+
+    <div class="center">
+      <div class="logo-box">
+        <img src="../../site/public/images/logo.svg" width="58" height="58" alt="Lychee ERP Logo" />
+      </div>
+      <div class="brand-title">Lychee ERP</div>
+      <div class="headline">构建您企业的数字化核心</div>
+      <div class="subtitle">连接组织、业务与财务的一体化系统</div>
+      <div class="pills">
+        <span class="pill">主数据与 BOM</span>
+        <span class="pill">全链路溯源</span>
+        <span class="pill">MRP 净算</span>
+        <span class="pill">工单与委外</span>
+        <span class="pill">业财一体</span>
+        <span class="pill">三维资料权限</span>
+      </div>
+      <div class="domain-pill">
+        <span class="dot"></span>
+        <span>lycheetech.com</span>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

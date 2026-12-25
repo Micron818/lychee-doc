@@ -80,7 +80,7 @@ onBeforeUnmount(() => {
             <span class="footer-brand-name">Lychee ERP</span>
           </div>
           <p class="footer-tagline">
-            面向制造企业的业财一体 ERP（销售 · 采购与委外 · 计划生产 · 仓储 · 财务）
+            构建您企业的数字化核心 — 连接组织、业务与财务的一体化系统
           </p>
         </div>
 

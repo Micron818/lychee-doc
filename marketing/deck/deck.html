@@ -1,0 +1,1209 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <title>Lychee ERP — 构建您企业的数字化核心（16:9 简报）</title>
+  <style>
+    @page {
+      size: 338.67mm 190.5mm;
+      margin: 0;
+    }
+    :root {
+      --blue: #0056b3;
+      --blue-dark: #004494;
+      --blue-bright: #1a73e8;
+      --red: #c81e1e;
+      --ink: #0f172a;
+      --body: #1f2937;
+      --muted: #64748b;
+      --line: #dbe4ef;
+      --soft: #f4f7fb;
+      --card: #ffffff;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      font-family: 'PingFang SC', 'Noto Sans SC', 'Source Han Sans SC', 'Microsoft YaHei', 'Inter', sans-serif;
+      color: var(--body);
+      background: #e5eaf0;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+    .slide {
+      width: 338.67mm;
+      height: 190.5mm;
+      position: relative;
+      overflow: hidden;
+      background: #ffffff;
+      page-break-after: always;
+      break-after: page;
+      padding: 15mm 18mm 13mm;
+      display: flex;
+      flex-direction: column;
+    }
+    .slide:last-child { page-break-after: auto; break-after: auto; }
+    .tabular { font-variant-numeric: tabular-nums; }
+    /* Header / Footer */
+    .slide-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 5mm;
+    }
+    .kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 2.5mm;
+      font-family: 'Inter', 'PingFang SC', sans-serif;
+      font-size: 9.5pt;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: var(--blue);
+      text-transform: uppercase;
+    }
+    .kicker::before {
+      content: '';
+      width: 6mm;
+      height: 1.1mm;
+      border-radius: 1mm;
+      background: var(--red);
+    }
+    .brand-mini {
+      display: flex;
+      align-items: center;
+      gap: 2mm;
+      font-family: 'Inter', sans-serif;
+      font-size: 9pt;
+      font-weight: 700;
+      color: #475569;
+    }
+    .slide h2 {
+      font-size: 24pt;
+      font-weight: 800;
+      color: var(--ink);
+      letter-spacing: -0.01em;
+      line-height: 1.2;
+      margin-bottom: 2.5mm;
+    }
+    .lead {
+      font-size: 12.5pt;
+      color: var(--muted);
+      line-height: 1.45;
+      margin-bottom: 6mm;
+    }
+    .slide-content {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      min-height: 0;
+      padding-bottom: 5mm;
+      overflow: hidden;
+    }
+    .slide-footer {
+      position: absolute;
+      left: 18mm;
+      right: 18mm;
+      bottom: 6.5mm;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 8.5pt;
+      color: #94a3b8;
+      border-top: 0.3mm solid #e2e8f0;
+      padding-top: 2mm;
+    }
+    .accent-bar {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 1.8mm;
+      background: linear-gradient(90deg, var(--red) 0%, #7c2d5e 30%, var(--blue) 70%, var(--blue-bright) 100%);
+    }
+    /* Cover */
+    .slide-cover {
+      background:
+        radial-gradient(circle at 80% 42%, rgba(26, 115, 232, 0.10) 0%, rgba(26, 115, 232, 0) 45%),
+        radial-gradient(circle at 10% 85%, rgba(200, 30, 30, 0.06) 0%, rgba(200, 30, 30, 0) 38%),
+        linear-gradient(135deg, #ffffff 0%, #f4f7fc 100%);
+      padding: 18mm 20mm 16mm;
+      flex-direction: row;
+      align-items: center;
+      gap: 10mm;
+    }
+    .cover-left {
+      flex: 0 0 128mm;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+    .cover-brand {
+      display: flex;
+      align-items: center;
+      gap: 3.5mm;
+      margin-bottom: 10mm;
+    }
+    .cover-brand-name {
+      font-family: 'Inter', sans-serif;
+      font-size: 16pt;
+      font-weight: 800;
+      color: var(--ink);
+    }
+    .cover-badge {
+      display: inline-flex;
+      align-self: flex-start;
+      padding: 1.5mm 4mm;
+      border-radius: 99px;
+      background: #eaf1fb;
+      border: 0.3mm solid #bfdbfe;
+      color: var(--blue-dark);
+      font-size: 9.5pt;
+      font-weight: 700;
+      margin-bottom: 5mm;
+    }
+    .cover-title {
+      font-size: 32pt;
+      font-weight: 800;
+      line-height: 1.18;
+      color: var(--ink);
+      margin-bottom: 4.5mm;
+    }
+    .cover-title .hl {
+      color: var(--blue);
+    }
+    .cover-sub {
+      font-size: 14.5pt;
+      color: #475569;
+      line-height: 1.5;
+      margin-bottom: 10mm;
+    }
+    .cover-meta {
+      display: flex;
+      align-items: center;
+      gap: 6mm;
+      font-size: 10pt;
+      color: #475569;
+      padding-top: 5mm;
+      border-top: 0.3mm solid #cbd5e1;
+    }
+    .cover-meta a { color: var(--blue); text-decoration: none; font-weight: 600; }
+    .cover-right {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .cover-right img {
+      width: 100%;
+      max-height: 142mm;
+      object-fit: contain;
+    }
+    /* Grid & Cards */
+    .grid-2x2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      grid-template-rows: 1fr 1fr;
+      gap: 5.5mm;
+      flex: 1;
+    }
+    .val-card {
+      background: var(--soft);
+      border: 0.3mm solid var(--line);
+      border-left: 1.4mm solid var(--blue);
+      border-radius: 3.5mm;
+      padding: 6mm 6.5mm;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .val-card.red { border-left-color: var(--red); }
+    .val-card.dark { border-left-color: var(--blue-dark); }
+    .val-card.bright { border-left-color: var(--blue-bright); }
+    .val-num {
+      font-family: 'Inter', sans-serif;
+      font-size: 9pt;
+      font-weight: 800;
+      color: var(--blue);
+      letter-spacing: 0.08em;
+      margin-bottom: 1.5mm;
+    }
+    .val-card.red .val-num { color: var(--red); }
+    .val-title {
+      font-size: 15.5pt;
+      font-weight: 800;
+      color: var(--ink);
+      margin-bottom: 2.5mm;
+    }
+    .val-pain {
+      font-size: 10pt;
+      color: #64748b;
+      margin-bottom: 2.5mm;
+      line-height: 1.45;
+    }
+    .val-gain {
+      font-size: 10.5pt;
+      color: var(--body);
+      line-height: 1.5;
+      padding-top: 2.5mm;
+      border-top: 0.3mm dashed #cbd5e1;
+    }
+    .val-gain strong { color: var(--blue-dark); }
+    /* Blueprint */
+    .bp-stack {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 4.5mm;
+      justify-content: center;
+    }
+    .bp-layer {
+      border-radius: 3.5mm;
+      padding: 5.5mm 7mm;
+      border: 0.3mm solid var(--line);
+    }
+    .bp-top {
+      background: linear-gradient(90deg, #eff6ff 0%, #f8fbff 100%);
+      border-color: #bfdbfe;
+    }
+    .bp-mid {
+      background: #ffffff;
+      border: 0.4mm solid #93c5fd;
+      box-shadow: 0 2mm 6mm rgba(0, 86, 179, 0.06);
+    }
+    .bp-bot {
+      background: var(--blue-dark);
+      color: #ffffff;
+      border-color: var(--blue-dark);
+    }
+    .bp-label {
+      font-size: 10pt;
+      font-weight: 800;
+      color: var(--blue);
+      margin-bottom: 3mm;
+      letter-spacing: 0.04em;
+    }
+    .bp-bot .bp-label { color: #bfdbfe; }
+    .bp-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 3mm;
+    }
+    .bp-pill {
+      background: #ffffff;
+      border: 0.3mm solid #cbd5e1;
+      border-radius: 2mm;
+      padding: 2mm 3.8mm;
+      font-size: 9.8pt;
+      font-weight: 600;
+      color: var(--ink);
+    }
+    .bp-bot .bp-pill {
+      background: rgba(255, 255, 255, 0.12);
+      border-color: rgba(255, 255, 255, 0.25);
+      color: #ffffff;
+    }
+    .bp-flow {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 3mm;
+    }
+    .bp-step {
+      background: var(--soft);
+      border: 0.3mm solid #dbe4ef;
+      border-top: 1.2mm solid var(--blue);
+      border-radius: 2.5mm;
+      padding: 3.5mm 3mm;
+      position: relative;
+    }
+    .bp-step.s-red { border-top-color: var(--red); }
+    .bp-step-num {
+      font-family: 'Inter', sans-serif;
+      font-size: 8.5pt;
+      font-weight: 800;
+      color: var(--blue);
+      margin-bottom: 1mm;
+    }
+    .bp-step-title {
+      font-size: 11.5pt;
+      font-weight: 800;
+      color: var(--ink);
+      margin-bottom: 1.5mm;
+    }
+    .bp-step-desc {
+      font-size: 8.5pt;
+      color: #475569;
+      line-height: 1.4;
+    }
+    /* Two-column capability slide */
+    .cap-layout {
+      display: grid;
+      grid-template-columns: 108mm 1fr;
+      gap: 8mm;
+      flex: 1;
+      min-height: 0;
+      align-items: center;
+    }
+    .cap-layout.wide-img {
+      grid-template-columns: 98mm 1fr;
+    }
+    .points {
+      display: flex;
+      flex-direction: column;
+      gap: 4.5mm;
+    }
+    .pt {
+      background: var(--soft);
+      border-left: 1.2mm solid var(--blue);
+      border-radius: 0 2.5mm 2.5mm 0;
+      padding: 4mm 4.8mm;
+    }
+    .pt.red { border-left-color: var(--red); }
+    .pt-title {
+      font-size: 12pt;
+      font-weight: 800;
+      color: var(--ink);
+      margin-bottom: 1.4mm;
+    }
+    .pt-body {
+      font-size: 9.8pt;
+      color: #334155;
+      line-height: 1.5;
+    }
+    .stat-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 3mm;
+      margin-top: 2mm;
+    }
+    .stat {
+      background: #ffffff;
+      border: 0.3mm solid #cbd5e1;
+      border-radius: 2.5mm;
+      padding: 3mm;
+      text-align: center;
+    }
+    .stat strong {
+      display: block;
+      font-family: 'Inter', sans-serif;
+      font-size: 14pt;
+      font-weight: 800;
+      color: var(--blue);
+      line-height: 1.15;
+    }
+    .stat span {
+      font-size: 8.2pt;
+      color: #64748b;
+    }
+    .img-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 3.5mm;
+      min-height: 0;
+      max-height: 118mm;
+      justify-content: center;
+    }
+    .img-stack > .shot-frame img {
+      max-height: 108mm;
+      object-fit: contain;
+      background: #ffffff;
+    }
+    .img-stack.two > .shot-frame img {
+      max-height: 49mm;
+      object-fit: contain;
+      background: #ffffff;
+    }
+    .img-stack.mix > .shot-frame img {
+      max-height: 58mm;
+      object-fit: contain;
+      background: #ffffff;
+    }
+    .img-stack.mix .img-grid-2 .shot-frame img {
+      max-height: 39mm;
+      object-fit: contain;
+      background: #ffffff;
+    }
+    .img-grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4mm;
+    }
+    .img-grid-3 {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 4.5mm;
+      flex: 1;
+      align-items: center;
+    }
+    .shot-frame {
+      background: #ffffff;
+      border: 0.3mm solid #cbd5e1;
+      border-radius: 2.8mm;
+      overflow: hidden;
+      box-shadow: 0 2.5mm 7mm rgba(15, 41, 74, 0.08);
+      display: flex;
+      flex-direction: column;
+    }
+    .shot-frame img {
+      width: 100%;
+      height: auto;
+      display: block;
+      object-fit: cover;
+    }
+    .shot-frame.contain img {
+      object-fit: contain;
+      background: #f8fafc;
+    }
+    .shot-cap {
+      font-size: 8pt;
+      font-weight: 600;
+      color: #475569;
+      background: #f8fafc;
+      padding: 1.6mm 3mm;
+      border-top: 0.25mm solid #e2e8f0;
+    }
+    /* Modules matrix */
+    .mod-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5mm;
+      flex: 1;
+    }
+    .mod-group {
+      background: var(--soft);
+      border: 0.3mm solid var(--line);
+      border-radius: 3.2mm;
+      padding: 4.5mm 5.5mm;
+      display: flex;
+      flex-direction: column;
+      gap: 3mm;
+    }
+    .mod-group-title {
+      font-size: 11pt;
+      font-weight: 800;
+      color: var(--blue-dark);
+      padding-bottom: 1.8mm;
+      border-bottom: 0.5mm solid #bfdbfe;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .mod-group.red .mod-group-title { color: var(--red); border-bottom-color: #fecaca; }
+    .mod-item {
+      background: #ffffff;
+      border: 0.3mm solid #e2e8f0;
+      border-radius: 2.2mm;
+      padding: 2.8mm 3.6mm;
+    }
+    .mod-item-head {
+      display: flex;
+      align-items: baseline;
+      gap: 2mm;
+      margin-bottom: 1mm;
+    }
+    .mod-code {
+      font-family: 'Inter', sans-serif;
+      font-size: 8.5pt;
+      font-weight: 800;
+      color: #ffffff;
+      background: var(--blue);
+      padding: 0.4mm 2mm;
+      border-radius: 1.2mm;
+    }
+    .mod-group.red .mod-code { background: var(--red); }
+    .mod-name {
+      font-size: 10.5pt;
+      font-weight: 800;
+      color: var(--ink);
+    }
+    .mod-desc {
+      font-size: 8.8pt;
+      color: #475569;
+      line-height: 1.42;
+    }
+    /* Governance */
+    .gov-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 5mm;
+      flex: 1;
+    }
+    .gov-card {
+      background: var(--soft);
+      border: 0.3mm solid var(--line);
+      border-top: 1.4mm solid var(--blue-dark);
+      border-radius: 3mm;
+      padding: 5.5mm;
+      display: flex;
+      flex-direction: column;
+      gap: 2.5mm;
+    }
+    .gov-card.red { border-top-color: var(--red); }
+    .gov-card.bright { border-top-color: var(--blue-bright); }
+    .gov-card h3 {
+      font-size: 13pt;
+      font-weight: 800;
+      color: var(--ink);
+    }
+    .gov-card p, .gov-card li {
+      font-size: 9.6pt;
+      color: #334155;
+      line-height: 1.5;
+    }
+    .gov-card ul { padding-left: 4.5mm; display: flex; flex-direction: column; gap: 2mm; }
+    .gov-banner {
+      margin-top: 4.5mm;
+      background: var(--blue-dark);
+      color: #ffffff;
+      border-radius: 3mm;
+      padding: 4mm 6mm;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 9.8pt;
+    }
+    .gov-banner strong { color: #fde68a; }
+    /* Closing slide */
+    .slide-end {
+      background:
+        radial-gradient(circle at 82% 24%, rgba(26, 115, 232, 0.25) 0%, rgba(26, 115, 232, 0) 45%),
+        linear-gradient(135deg, #003575 0%, #004494 55%, #0056b3 100%);
+      color: #ffffff;
+      padding: 18mm 20mm 16mm;
+      justify-content: center;
+    }
+    .end-wrap {
+      display: grid;
+      grid-template-columns: 1fr 82mm;
+      gap: 14mm;
+      align-items: center;
+    }
+    .end-logo {
+      display: flex;
+      align-items: center;
+      gap: 3mm;
+      margin-bottom: 8mm;
+    }
+    .end-logo span {
+      font-family: 'Inter', sans-serif;
+      font-size: 16pt;
+      font-weight: 800;
+    }
+    .slide-end .end-title {
+      font-size: 30pt;
+      font-weight: 800;
+      line-height: 1.2;
+      margin-bottom: 4mm;
+      color: #ffffff;
+    }
+    .end-sub {
+      font-size: 12.5pt;
+      color: #dbeafe;
+      line-height: 1.6;
+      margin-bottom: 8mm;
+    }
+    .end-links {
+      display: flex;
+      flex-direction: column;
+      gap: 3.5mm;
+    }
+    .end-link {
+      background: rgba(255, 255, 255, 0.11);
+      border: 0.3mm solid rgba(255, 255, 255, 0.22);
+      border-radius: 2.5mm;
+      padding: 3.5mm 5mm;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 10.5pt;
+    }
+    .end-link .lbl { color: #bfdbfe; font-size: 9pt; }
+    .end-link a, .end-link strong { color: #ffffff; text-decoration: none; font-weight: 700; }
+    .end-note {
+      margin-top: 3mm;
+      font-size: 8.6pt;
+      color: #cbd5e1;
+      line-height: 1.45;
+    }
+    .qr-card {
+      background: #ffffff;
+      color: var(--ink);
+      border-radius: 4mm;
+      padding: 6mm;
+      text-align: center;
+      box-shadow: 0 5mm 14mm rgba(0, 0, 0, 0.24);
+    }
+    .qr-card img {
+      width: 58mm;
+      height: auto;
+      display: block;
+      margin: 0 auto 3.5mm;
+      border-radius: 2mm;
+    }
+    .qr-card strong { display: block; font-size: 11.5pt; margin-bottom: 1mm; }
+    .qr-card span { font-size: 8.8pt; color: #64748b; }
+    .end-footer {
+      position: absolute;
+      left: 20mm;
+      right: 20mm;
+      bottom: 7mm;
+      display: flex;
+      justify-content: space-between;
+      font-size: 8.5pt;
+      color: #bfdbfe;
+      border-top: 0.25mm solid rgba(255, 255, 255, 0.22);
+      padding-top: 2mm;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- P1 封面 -->
+  <section class="slide slide-cover">
+    <div class="accent-bar"></div>
+    <div class="cover-left">
+      <div class="cover-brand">
+        <img src="../../site/public/images/logo.svg" width="38" height="38" alt="Lychee ERP" />
+        <span class="cover-brand-name">Lychee ERP</span>
+      </div>
+      <div class="cover-badge">系统核心价值 · 产品简报 V1.0</div>
+      <h1 class="cover-title">构建您企业的<br/><span class="hl">数字化核心</span></h1>
+      <p class="cover-sub">连接组织、业务与财务的一体化系统</p>
+      <div class="cover-meta">
+        <span><a href="https://lycheetech.com">lycheetech.com</a></span>
+        <span>·</span>
+        <span><a href="mailto:contact@lycheetech.com">contact@lycheetech.com</a></span>
+      </div>
+    </div>
+    <div class="cover-right">
+      <img src="../assets/digital-core-hero.svg" alt="Lychee ERP 数字化核心架构示意图" />
+    </div>
+  </section>
+
+  <!-- P2 四大经营价值 -->
+  <section class="slide">
+    <div class="accent-bar"></div>
+    <div class="slide-top">
+      <span class="kicker">01 · 挑战与核心价值</span>
+      <span class="brand-mini"><img src="../../site/public/images/logo.svg" width="16" height="16" alt="" />Lychee ERP</span>
+    </div>
+    <h2>资料准、库存省、报废少、效率高、数据安全可控</h2>
+    <p class="lead">以统一的数字化核心替代分散表格与人工拼凑，围绕四大经营维度建立可验证的定性改善闭环。</p>
+    <div class="slide-content">
+      <div class="grid-2x2">
+        <div class="val-card">
+          <div>
+            <div class="val-num">VALUE 01</div>
+            <div class="val-title">资料准确与决策依据</div>
+            <div class="val-pain">现状：基础资料分散、口径不一，库存与订单进度靠人工汇总拼凑。</div>
+          </div>
+          <div class="val-gain"><strong>数据可信、决策有据：</strong>统一主数据与记账口径，配合 MRP 冻结快照、工单齐套汇总、健康巡检与 GR/IR 余额分析。</div>
+        </div>
+        <div class="val-card red">
+          <div>
+            <div class="val-num">VALUE 02</div>
+            <div class="val-title">减库存降报废、增利润</div>
+            <div class="val-pain">现状：靠经验估料易多买积压，委外发料与车间损耗失控吞噬利润。</div>
+          </div>
+          <div class="val-gain"><strong>控耗减废、守住利润：</strong>MRP 自动扣除待出货占用与已追溯供给；6 位小数损耗率、冻结容差、倒扣料异常与良率/报废记录协同防耗。</div>
+        </div>
+        <div class="val-card bright">
+          <div>
+            <div class="val-num">VALUE 03</div>
+            <div class="val-title">增强生产与协同效率</div>
+            <div class="val-pain">现状：多层半成品靠手工展开易漏，开工才知缺料停线，进度靠反复追问。</div>
+          </div>
+          <div class="val-gain"><strong>计划敏捷、执行高效：</strong>最高 100 层半成品 BOM 与动态低阶码、跨层匹配追踪、OSO 同屏跟踪及双模式工单进度报表直出。</div>
+        </div>
+        <div class="val-card dark">
+          <div>
+            <div class="val-num">VALUE 04</div>
+            <div class="val-title">业财同源、安全与治理</div>
+            <div class="val-pain">现状：业财各记各账月底反复调账，跨组织越权看数与权限失控风险突出。</div>
+          </div>
+          <div class="val-gain"><strong>业财一体、安全可控：</strong>三单匹配与价差/汇差自动过账、固定资产与双关账；HR/IT 职责分离、防自提权与公司/工厂/仓库三维资料权限。</div>
+        </div>
+      </div>
+    </div>
+    <div class="slide-footer tabular">
+      <span>Lychee ERP — 构建您企业的数字化核心</span>
+      <span>02 / 12</span>
+    </div>
+  </section>
+
+  <!-- P3 全景蓝图 -->
+  <section class="slide">
+    <div class="accent-bar"></div>
+    <div class="slide-top">
+      <span class="kicker">02 · 数字化核心全景蓝图</span>
+      <span class="brand-mini"><img src="../../site/public/images/logo.svg" width="16" height="16" alt="" />Lychee ERP</span>
+    </div>
+    <h2>三层一体，打通六步端到端业务闭环</h2>
+    <p class="lead">业务在闭环内高效流转，数据在同源账本中自动沉淀，管理端随时回看数据健康状态与执行进度。</p>
+    <div class="slide-content">
+      <div class="bp-stack">
+        <div class="bp-layer bp-top">
+          <div class="bp-label">顶层 · 洞察与决策输出（资料准、看得清、出得准）</div>
+          <div class="bp-pills">
+            <span class="bp-pill">全链路溯源（10 类单据双向穿透）</span>
+            <span class="bp-pill">MRP 运算解释与冻结快照</span>
+            <span class="bp-pill">管理监测（健康巡检 / 生产日进度）</span>
+            <span class="bp-pill">双模式工单进度报表（齐套率/欠料项数）</span>
+            <span class="bp-pill">GR/IR 余额分析</span>
+            <span class="bp-pill">高清 PDF 单据导出</span>
+          </div>
+        </div>
+        <div class="bp-layer bp-mid">
+          <div class="bp-label">中层 · 六步端到端业务闭环（跑得通、控得住、对得上）</div>
+          <div class="bp-flow">
+            <div class="bp-step">
+              <div class="bp-step-num tabular">STEP 01</div>
+              <div class="bp-step-title">主数据打底</div>
+              <div class="bp-step-desc">公司/工厂/汇率 · 多维变体 · 多层 BOM · 科目确定</div>
+            </div>
+            <div class="bp-step">
+              <div class="bp-step-num tabular">STEP 02</div>
+              <div class="bp-step-title">接单与需求</div>
+              <div class="bp-step-desc">预告(SFO) · 销售订单(SO) · 工厂订单(FO)</div>
+            </div>
+            <div class="bp-step s-red">
+              <div class="bp-step-num tabular">STEP 03</div>
+              <div class="bp-step-title">MRP 运算</div>
+              <div class="bp-step-desc">5 级参数 · 排程 · 净算建议 · 快照与例外码</div>
+            </div>
+            <div class="bp-step">
+              <div class="bp-step-num tabular">STEP 04</div>
+              <div class="bp-step-title">执行协同</div>
+              <div class="bp-step-desc">PR / PO · 委外(OSO) · PLO / MO · 产量回馈(MOR)</div>
+            </div>
+            <div class="bp-step">
+              <div class="bp-step-num tabular">STEP 05</div>
+              <div class="bp-step-title">仓储收发</div>
+              <div class="bp-step-desc">GR · PRT/CRT · SI/SIR · 调拨 · 盘点 · 交货(DN)</div>
+            </div>
+            <div class="bp-step s-red">
+              <div class="bp-step-num tabular">STEP 06</div>
+              <div class="bp-step-title">财务关账</div>
+              <div class="bp-step-desc">发票核销 · 自动凭证 · 固定资产 · 成本结算 · 结账</div>
+            </div>
+          </div>
+        </div>
+        <div class="bp-layer bp-bot">
+          <div class="bp-label">底层 · 平台治理与支撑（管得住、延展强）</div>
+          <div class="bp-pills">
+            <span class="bp-pill">多公司 / 多工厂 / 多租户隔离</span>
+            <span class="bp-pill">HR / IT 职责分离与三大防自提权硬防线</span>
+            <span class="bp-pill">公司 / 工厂 / 仓库三维资料权限</span>
+            <span class="bp-pill">中 / 英 / 越三语切换</span>
+            <span class="bp-pill">导入 / 导出中心</span>
+            <span class="bp-pill">关键状态操作记录</span>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="slide-footer tabular">
+      <span>Lychee ERP — 构建您企业的数字化核心</span>
+      <span>03 / 12</span>
+    </div>
+  </section>
+
+  <!-- P4 核心能力① -->
+  <section class="slide">
+    <div class="accent-bar"></div>
+    <div class="slide-top">
+      <span class="kicker">03 · 核心能力①</span>
+      <span class="brand-mini"><img src="../../site/public/images/logo.svg" width="16" height="16" alt="" />Lychee ERP</span>
+    </div>
+    <h2>统一主数据与深层多级 BOM</h2>
+    <p class="lead">高复杂度规格建档不再繁琐，深层半成品嵌套结构轻松驾驭。</p>
+    <div class="slide-content">
+      <div class="cap-layout">
+        <div class="points">
+          <div class="pt">
+            <div class="pt-title">向导式多维变体生成 SKU</div>
+            <div class="pt-body">统一多组织与物料分类/单位换算；勾选规格、颜色、尺码、型号等属性组合，单次事务批量生成 1～200 个 SKU 变体与工厂物料档案。</div>
+          </div>
+          <div class="pt">
+            <div class="pt-title">BOM 矩阵批量建档与 4 种匹配模式</div>
+            <div class="pt-body">按产品型号矩阵批量预览与生成 BOM，自动跳过已存在版本；支持固定料、同色、同码、同色同码匹配与按码用量，单批最高写入 10,000 条明细。</div>
+          </div>
+          <div class="pt red">
+            <div class="pt-title">动态低阶码引擎与循环依赖检测</div>
+            <div class="pt-body">已审核有效 BOM 自动重算低阶码（LLC），底层动态展开并内置防环检测；最高支持 100 层嵌套下钻，损耗率保留 6 位小数精度。</div>
+          </div>
+          <div class="stat-row tabular">
+            <div class="stat"><strong>1～200</strong><span>单次 SKU 变体</span></div>
+            <div class="stat"><strong>200×50</strong><span>单批 BOM 矩阵</span></div>
+            <div class="stat"><strong>100 层</strong><span>最大下钻深度</span></div>
+          </div>
+        </div>
+        <div class="img-stack two">
+          <div class="shot-frame">
+            <img src="../assets/mm08-material-variants.png" alt="多维变体向导批量建档" />
+            <div class="shot-cap">多维变体向导批量建档（MM08 · 虚构示例数据）</div>
+          </div>
+          <div class="shot-frame">
+            <img src="../assets/pp01-bom-variants.png" alt="BOM 变体矩阵预览" />
+            <div class="shot-cap">BOM 变体矩阵预览与批量生成（PP01 · 虚构示例数据）</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="slide-footer tabular">
+      <span>Lychee ERP — 构建您企业的数字化核心</span>
+      <span>04 / 12</span>
+    </div>
+  </section>
+
+  <!-- P5 核心能力② -->
+  <section class="slide">
+    <div class="accent-bar"></div>
+    <div class="slide-top">
+      <span class="kicker">03 · 核心能力②</span>
+      <span class="brand-mini"><img src="../../site/public/images/logo.svg" width="16" height="16" alt="" />Lychee ERP</span>
+    </div>
+    <h2>全链路溯源与多级半成品匹配追踪</h2>
+    <p class="lead">10 类单据双向穿透，延期或变更时秒懂影响哪些客户订单与在途供给。</p>
+    <div class="slide-content">
+      <div class="cap-layout wide-img">
+        <div class="points">
+          <div class="pt">
+            <div class="pt-title">10 类单据双向穿透（图形 / 列表双视图）</div>
+            <div class="pt-body">基于独立供需边表（OrderPegging），贯通 SFO / SO / FO / MRP / PLO / MO / PR / PO / OSO / GR，支持查全链、上游需求或下游供给。</div>
+          </div>
+          <div class="pt">
+            <div class="pt-title">汇总、拆分与跨层半成品匹配追踪</div>
+            <div class="pt-body">原生支持 N:1 汇总、1:N 拆分与跨层挂钩；边账随转单、删除、冲销与反过账实时同步，直接驱动 MRP 去重与进度回写。</div>
+          </div>
+          <div class="pt red">
+            <div class="pt-title">联动三维资料权限过滤</div>
+            <div class="pt-body">全链浏览时节点详情仍受公司/工厂/仓库权限控制，范围外自动隐去单号、状态与订单数量，兼顾透明协作与数据保密。</div>
+          </div>
+        </div>
+        <div class="img-stack">
+          <div class="shot-frame">
+            <img src="../assets/sd03-sales-order-pegging.png" alt="全链路溯源分析图" />
+            <div class="shot-cap">销售订单全链路溯源图形视图（SD03 · 虚构示例数据）</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="slide-footer tabular">
+      <span>Lychee ERP — 构建您企业的数字化核心</span>
+      <span>05 / 12</span>
+    </div>
+  </section>
+
+  <!-- P6 核心能力③ -->
+  <section class="slide">
+    <div class="accent-bar"></div>
+    <div class="slide-top">
+      <span class="kicker">03 · 核心能力③</span>
+      <span class="brand-mini"><img src="../../site/public/images/logo.svg" width="16" height="16" alt="" />Lychee ERP</span>
+    </div>
+    <h2>MRP 运算引擎与供需可解释性</h2>
+    <p class="lead">既算得准、省库存，也能说清每一条建议的来龙去脉。</p>
+    <div class="slide-content">
+      <div class="cap-layout wide-img">
+        <div class="points">
+          <div class="pt">
+            <div class="pt-title">精确供需平衡，防漏料也防重复积压</div>
+            <div class="pt-body">自动扣除「销售订单已完工未出货」占用库存；已由工厂订单追溯覆盖的工单/委外数量仅计结余，避免重复采购与资金占用。</div>
+          </div>
+          <div class="pt">
+            <div class="pt-title">5 级参数继承与灵活批量策略</div>
+            <div class="pt-body">按「工厂+物料 → 物料 → 工厂 → 全局 → 系统默认」解析；支持逐批(LFL)、固定批量(FOQ)、期间批量(POQ)、提前期倒推与定时排程。</div>
+          </div>
+          <div class="pt red">
+            <div class="pt-title">冻结快照、建议数量桥与两档例外码</div>
+            <div class="pt-body">每次运算自动冻结物料快照、供需时间轴与 ACTION / INFO 例外码；即使后续数据变更，历史运算结论仍完整可回溯。</div>
+          </div>
+        </div>
+        <div class="img-stack">
+          <div class="shot-frame">
+            <img src="../assets/pp05-mrp-run-history.png" alt="MRP 运算历史与追踪" />
+            <div class="shot-cap">MRP 运算历史与供需追踪视图（PP05 · 虚构示例数据）</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="slide-footer tabular">
+      <span>Lychee ERP — 构建您企业的数字化核心</span>
+      <span>06 / 12</span>
+    </div>
+  </section>
+
+  <!-- P7 核心能力④ -->
+  <section class="slide">
+    <div class="accent-bar"></div>
+    <div class="slide-top">
+      <span class="kicker">03 · 核心能力④</span>
+      <span class="brand-mini"><img src="../../site/public/images/logo.svg" width="16" height="16" alt="" />Lychee ERP</span>
+    </div>
+    <h2>工单管控、内外协闭环与防错减废</h2>
+    <p class="lead">把用料、委外、损耗与进度都管在明处，从制度上减少浪费与停线。</p>
+    <div class="slide-content">
+      <div class="cap-layout">
+        <div class="points">
+          <div class="pt">
+            <div class="pt-title">用料冻结补行与 OSO 委外同屏跟踪</div>
+            <div class="pt-body">转单冻结工单独立用料清单（不回写 BOM）并支持手工补行；委外加工订单(OSO)同屏维护加工成品与发料组件，区分自备料与厂供料。</div>
+          </div>
+          <div class="pt red">
+            <div class="pt-title">倒扣料短缺集中处理与冻结容差拦截</div>
+            <div class="pt-body">发料仓短缺差额自动进入「倒扣料异常处理」清单；工单冻结少交/少发容差，结案前强制拦截在途报工与未清异常。</div>
+          </div>
+          <div class="pt">
+            <div class="pt-title">双模式工单进度报表（直达进度会）</div>
+            <div class="pt-body">并存扁平欠料清单与固定版式双 Sheet 进度报表，主表直观呈现齐套状态、齐套率与欠料项数，辅表自动列出组件需求明细。</div>
+          </div>
+        </div>
+        <div class="img-stack mix">
+          <div class="shot-frame">
+            <img src="../assets/scm05-outsource-order.png" alt="委外加工订单同屏明细" />
+            <div class="shot-cap">委外加工订单(OSO)成品与发料组件同屏管理（SCM05）</div>
+          </div>
+          <div class="img-grid-2">
+            <div class="shot-frame">
+              <img src="../assets/wm09-stock-tx-outsource.png" alt="委外仓调拨与倒冲流水" />
+              <div class="shot-cap">委外仓发料与倒冲流水（WM09）</div>
+            </div>
+            <div class="shot-frame">
+              <img src="../assets/pp08-mor-stock-allocation.png" alt="产量回馈与库存分配" />
+              <div class="shot-cap">产量回馈与库存分配（PP08）</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="slide-footer tabular">
+      <span>Lychee ERP — 构建您企业的数字化核心</span>
+      <span>07 / 12</span>
+    </div>
+  </section>
+
+  <!-- P8 核心能力⑤ -->
+  <section class="slide">
+    <div class="accent-bar"></div>
+    <div class="slide-top">
+      <span class="kicker">03 · 核心能力⑤</span>
+      <span class="brand-mini"><img src="../../site/public/images/logo.svg" width="16" height="16" alt="" />Lychee ERP</span>
+    </div>
+    <h2>业财一体与高效关账</h2>
+    <p class="lead">每一笔业务、每一项资产，都与总账同源对齐，告别月底反复对账调账。</p>
+    <div class="slide-content">
+      <div class="cap-layout">
+        <div class="points">
+          <div class="pt">
+            <div class="pt-title">采购三单匹配与价差 / 汇差自动入账</div>
+            <div class="pt-body">收货单(GR)一键转应付发票(AP)，过账自动冲销暂估并拆分价格差异与汇兑差异，配合 GR/IR 余额分析防重复开票与漏核。</div>
+          </div>
+          <div class="pt">
+            <div class="pt-title">先资金后核销、自动凭证与固定资产</div>
+            <div class="pt-body">规则驱动自动生成会计凭证；收付款支持先资金入池再灵活核销；固定资产覆盖建卡、资本化、批量折旧与处置全生命周期。</div>
+          </div>
+          <div class="pt red">
+            <div class="pt-title">库存与财务双重关账控制</div>
+            <div class="pt-body">内置成本核算策略、分摊与结算；库存期间重开受活跃成本计算约束，防止跨期补单导致账料不符与成本失真。</div>
+          </div>
+        </div>
+        <div class="img-stack two">
+          <div class="shot-frame">
+            <img src="../assets/fi3010-ar-invoice-je.png" alt="业务单据自动过账凭证" />
+            <div class="shot-cap">业务单据规则驱动自动过账凭证（FI3010）</div>
+          </div>
+          <div class="shot-frame">
+            <img src="../assets/fi3060-grir-balance.png" alt="GR/IR 余额分析" />
+            <div class="shot-cap">GR/IR 暂估余额实时追踪与核对（FI3060）</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="slide-footer tabular">
+      <span>Lychee ERP — 构建您企业的数字化核心</span>
+      <span>08 / 12</span>
+    </div>
+  </section>
+
+  <!-- P9 核心能力⑥ -->
+  <section class="slide">
+    <div class="accent-bar"></div>
+    <div class="slide-top">
+      <span class="kicker">03 · 核心能力⑥</span>
+      <span class="brand-mini"><img src="../../site/public/images/logo.svg" width="16" height="16" alt="" />Lychee ERP</span>
+    </div>
+    <h2>专业单据输出与多语言界面</h2>
+    <p class="lead">HTML5/Chromium 高清 PDF 引擎直出规范单据；界面原生支持中 / 英 / 越三语切换，关键单据支持双语排版。</p>
+    <div class="slide-content">
+      <div class="img-grid-3">
+        <div class="shot-frame contain">
+          <img src="../assets/sd04-delivery-note-pdf.png" alt="送货单 PDF 输出" style="max-height:112mm;" />
+          <div class="shot-cap">送货单 PDF 输出（SD04 · 矩阵表清晰直出）</div>
+        </div>
+        <div class="shot-frame contain">
+          <img src="../assets/scm05-outsource-order-pdf.png" alt="委外订购单 PDF 输出" style="max-height:112mm;" />
+          <div class="shot-cap">委外订购单 PDF 输出（SCM05 · 双语排版）</div>
+        </div>
+        <div class="shot-frame contain">
+          <img src="../assets/fi3050-receipt-pdf.png" alt="收款单据 PDF 输出" style="max-height:112mm;" />
+          <div class="shot-cap">收款单据 PDF 输出（FI3050 · 规范财务版式）</div>
+        </div>
+      </div>
+    </div>
+    <div class="slide-footer tabular">
+      <span>Lychee ERP — 构建您企业的数字化核心</span>
+      <span>09 / 12</span>
+    </div>
+  </section>
+
+  <!-- P10 九大模块 -->
+  <section class="slide">
+    <div class="accent-bar"></div>
+    <div class="slide-top">
+      <span class="kicker">04 · 九大模块能力全景</span>
+      <span class="brand-mini"><img src="../../site/public/images/logo.svg" width="16" height="16" alt="" />Lychee ERP</span>
+    </div>
+    <h2>覆盖企业经营核心职能，按岗位授权、按需使用</h2>
+    <p class="lead">四大分组九大核心模块，从基础资料到财务关账与平台治理无缝衔接。</p>
+    <div class="slide-content">
+      <div class="mod-grid">
+        <div class="mod-group">
+          <div class="mod-group-title"><span>基础与主数据</span><span class="tabular">2 模块</span></div>
+          <div class="mod-item">
+            <div class="mod-item-head"><span class="mod-code">BASIS</span><span class="mod-name">基础资料</span></div>
+            <div class="mod-desc">公司管理、工厂管理、部门管理、汇率维护，支撑多组织架构与多币种参数。</div>
+          </div>
+          <div class="mod-item">
+            <div class="mod-item-head"><span class="mod-code">MM</span><span class="mod-name">物料管理</span></div>
+            <div class="mod-desc">类别/分类、单位换算、尺码组/颜色/型号、物料资料、变体向导、工厂物料与容差配置。</div>
+          </div>
+        </div>
+        <div class="mod-group red">
+          <div class="mod-group-title"><span>财务与成本 / 平台与支撑</span><span class="tabular">3 模块</span></div>
+          <div class="mod-item">
+            <div class="mod-item-head"><span class="mod-code">FI</span><span class="mod-name">财务会计</span></div>
+            <div class="mod-desc">总账与日记账、三单匹配与价差/汇差、收付款核销、固定资产全生命周期、成本分摊结算、GR/IR 与关账。</div>
+          </div>
+          <div class="mod-item">
+            <div class="mod-item-head"><span class="mod-code">RPT</span><span class="mod-name">报表中心</span></div>
+            <div class="mod-desc">导入/导出中心、管理监测（健康巡检 / 生产日进度）、HTML5/Chromium 高清 PDF 引擎。</div>
+          </div>
+          <div class="mod-item">
+            <div class="mod-item-head"><span class="mod-code">ADM</span><span class="mod-name">系统管理</span></div>
+            <div class="mod-desc">用户/角色/菜单/权限、授权时效与防自提权、三维资料权限范围、租户与系统选项。</div>
+          </div>
+        </div>
+        <div class="mod-group" style="grid-column: 1 / -1;">
+          <div class="mod-group-title"><span>核心业务链</span><span class="tabular">4 模块</span></div>
+          <div style="display:grid; grid-template-columns: repeat(4, 1fr); gap: 3.5mm;">
+            <div class="mod-item">
+              <div class="mod-item-head"><span class="mod-code">SD</span><span class="mod-name">销售管理</span></div>
+              <div class="mod-desc">客户资料、预告(SFO)、销售订单(SO)、交货单(DN)、全链路溯源、明细表与请款单据打印。</div>
+            </div>
+            <div class="mod-item">
+              <div class="mod-item-head"><span class="mod-code">SCM</span><span class="mod-name">采购管理</span></div>
+              <div class="mod-desc">供应商与物料供应商、请购(PR)、采购订单(PO)、委外加工订单(OSO 同屏成品与组件)。</div>
+            </div>
+            <div class="mod-item">
+              <div class="mod-item-head"><span class="mod-code">PP</span><span class="mod-name">生产计划</span></div>
+              <div class="mod-desc">BOM 矩阵与低阶码、FO、MRP 参数/排程/快照、PLO/MO、双模式进度导出、MOR 与倒扣异常。</div>
+            </div>
+            <div class="mod-item">
+              <div class="mod-item-head"><span class="mod-code">WM</span><span class="mod-name">仓储管理</span></div>
+              <div class="mod-desc">仓库管理(参与 MRP)、GR、PRT/CRT、领退料(SI/SIR)、调拨(ST)、现存量/流水、盘点(PI)、期末结账。</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="slide-footer tabular">
+      <span>Lychee ERP — 构建您企业的数字化核心</span>
+      <span>10 / 12</span>
+    </div>
+  </section>
+
+  <!-- P11 安全治理 -->
+  <section class="slide">
+    <div class="accent-bar"></div>
+    <div class="slide-top">
+      <span class="kicker">05 · 资料安全、平台治理与支撑</span>
+      <span class="brand-mini"><img src="../../site/public/images/logo.svg" width="16" height="16" alt="" />Lychee ERP</span>
+    </div>
+    <h2>防越权、防自提权、可巡检、可留痕</h2>
+    <p class="lead">将安全内控与运维能力内置于平台底层，支撑企业数字化核心长期稳定运行。</p>
+    <div class="slide-content">
+      <div class="gov-grid">
+        <div class="gov-card red">
+          <h3>HR / IT 职责分离与防自提权</h3>
+          <ul>
+            <li>预置 <strong>SYS_HR_ADMIN</strong>（仅账号与角色指派，零业务权限）与空置交付的 <strong>SYS_IT_ADMIN</strong>，外部不绑定客户超管。</li>
+            <li>三大防自提权硬防线：禁止给自己改角色、禁止改自身或受保护角色权限、仅可授出自身已拥有的权限。</li>
+            <li>角色授权支持<strong>有效期</strong>，到期自动失效，阻断特权蔓延。</li>
+          </ul>
+        </div>
+        <div class="gov-card">
+          <h3>三维资料权限与租户隔离</h3>
+          <ul>
+            <li>按<strong>公司 / 工厂 / 仓库</strong>三维精细限定可访问范围（全部或指定清单）。</li>
+            <li>由后端查询与接口层自动拦截，越权访问直接拒绝，而非前端隐藏按钮。</li>
+            <li>租户级数据隔离，精细覆盖菜单可见及新建/修改/审核/过账/冲销/作废/导入导出等动作码。</li>
+          </ul>
+        </div>
+        <div class="gov-card bright">
+          <h3>巡检、导入导出与操作记录</h3>
+          <ul>
+            <li><strong>管理监测</strong>：物料变体健康巡检 + 生产日进度（良率 / 返工 / 报废 / 计划完成率）。</li>
+            <li><strong>导入/导出中心</strong>：异步大文件处理、逐行错误报告、有时效签名下载。</li>
+            <li><strong>操作记录</strong>：主要单据自动留存确认/审核/过账/冲销/结案等关键动作、操作人与秒级时间。</li>
+          </ul>
+        </div>
+      </div>
+      <div class="gov-banner">
+        <span><strong>研发理念与承诺：</strong>遵循规范企业级 ERP 工程标准，业财同源、内控严谨、数据可溯。</span>
+        <span>严谨架构 · 持续打磨 · 长期同行</span>
+      </div>
+    </div>
+    <div class="slide-footer tabular">
+      <span>Lychee ERP — 构建您企业的数字化核心</span>
+      <span>11 / 12</span>
+    </div>
+  </section>
+
+  <!-- P12 封底 -->
+  <section class="slide slide-end">
+    <div class="end-wrap">
+      <div>
+        <div class="end-logo">
+          <img src="../../site/public/images/logo-dark.svg" width="38" height="38" alt="Lychee ERP" />
+          <span>Lychee ERP</span>
+        </div>
+        <h2 class="end-title">开启企业数字化核心之旅</h2>
+        <p class="end-sub">严谨架构 · 持续打磨 · 长期同行<br/>欢迎在线体验完整业务闭环，或扫码预约沟通演示。</p>
+        <div class="end-links">
+          <div class="end-link">
+            <span class="lbl">在线演示环境</span>
+            <a href="https://footwear-demo.lycheetech.com">footwear-demo.lycheetech.com</a>
+          </div>
+          <div class="end-link">
+            <span class="lbl">产品官网</span>
+            <a href="https://lycheetech.com">lycheetech.com</a>
+          </div>
+          <div class="end-link">
+            <span class="lbl">联系邮箱</span>
+            <a href="mailto:contact@lycheetech.com">contact@lycheetech.com</a>
+          </div>
+        </div>
+        <p class="end-note">说明：在线演示环境预置虚构鞋业示例数据（多维变体、销售订单、MRP、委外加工、库存分配与财务核销），仅用于体验完整业务闭环，与任何真实企业数据无关。</p>
+      </div>
+      <div class="qr-card">
+        <img src="../../site/public/images/wechat-qr.png" alt="微信扫码联系" />
+        <strong>微信扫码联系 / 预约演示</strong>
+        <span>欢迎交流业务需求与演示安排</span>
+      </div>
+    </div>
+    <div class="end-footer tabular">
+      <span>Lychee ERP — 连接组织、业务与财务的一体化系统</span>
+      <span>12 / 12</span>
+    </div>
+  </section>
+
+</body>
+</html>

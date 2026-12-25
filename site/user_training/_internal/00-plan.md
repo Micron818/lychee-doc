@@ -2,8 +2,8 @@
 
 > 本文件不随主站发布。公开入口是 [`index.md`](../index.md)。  
 > 编写日期：2026-08-01  
-> 修订：2026-08-28  
-> 状态：**骨架与剧本按现行菜单整体整理**；采购主路径已改为订单页工作台（vi 待同步）
+> 修订：2026-12-25  
+> 状态：**骨架与剧本按现行菜单整体整理**；过期剧本已按现行界面回改（vi 待同步）
 > 语言策略：**仅维护中文（zh）与越南文（vi）两套**；先完成中文，再同步越南文  
 > 功能范围：以系统界面当前中文菜单名为准
 
@@ -71,14 +71,14 @@ pnpm dev
 | 编号 | 文档 | 场景 |
 |------|------|------|
 | PB-01 | [主数据就绪](../zh/03-process-playbooks/PB-01-master-data-ready.md) | 公司/工厂/物料/客户/供应商就绪 |
-| PB-02 | [销售出货](../zh/03-process-playbooks/PB-02-sales-to-delivery.md) | SO → DN |
+| PB-02 | [销售出货](../zh/03-process-playbooks/PB-02-sales-to-delivery.md) | SO → DN → 销售交货领料 |
 | PB-03 | [采购入库与应付](../zh/03-process-playbooks/PB-03-procure-to-pay.md) | 工作台 / 手工 → PO → GR → AP |
 | PB-04 | [计划到生产回馈](../zh/03-process-playbooks/PB-04-mrp-to-production.md) | BOM → FO → MRP → PLO → MO → MOR |
 | PB-05 | [库存与财务关账](../zh/03-process-playbooks/PB-05-period-close.md) | 库存期末 ↔ 成本结算 / 会计期间 |
 | PB-06 | [导出与打印](../zh/03-process-playbooks/PB-06-export-and-print.md) | 供应商 Excel、订购单打印 / PDF、导出中心 |
 | PB-07 | [导入中心](../zh/03-process-playbooks/PB-07-import-center.md) | 模板下载 → 上传 → 导入中心跟踪 / 错误报告 |
-| PB-08 | [委外闭环](../zh/03-process-playbooks/PB-08-outsource-loop.md) | OSO → 发料 → GR →（AP） |
-| PB-09 | [库存盘点](../zh/03-process-playbooks/PB-09-physical-inventory.md) | PI 录入 → 差异处理 → 再关账 |
+| PB-08 | [委外闭环](../zh/03-process-playbooks/PB-08-outsource-loop.md) | OSO → 委外调拨 → 委外收货 →（AP） |
+| PB-09 | [库存盘点](../zh/03-process-playbooks/PB-09-physical-inventory.md) | 生成明细 → 实盘 → 完成盘点 → 过账 |
 | PB-10 | [销货到收款](../zh/03-process-playbooks/PB-10-order-to-cash.md) | DN → AR → 收付款 |
 
 ## 中文文档索引
@@ -136,7 +136,11 @@ pnpm dev
 
 | 剧本 | 研发文档 |
 |------|----------|
+| PB-02 销售出货 | 交货单下达后由库存领料「销售交货」出库；预告订单见 `system_design/develop-plan/20260904-sales-forecast/` |
+| PB-04 计划到生产回馈 | `lychee-doc/system_design/develop-plan/20260623-工單/设计.md`、`20260918-plo-workbench/`、`20261212-库存领料/设计.md` |
 | PB-05 库存与财务关账 | `lychee-doc/system_design/develop-plan/20260817-财务/01.控制库存与财务的关帐控制.md` |
+| PB-08 委外闭环 | `lychee-doc/system_design/develop-plan/20260618-委外加工/` |
+| PB-09 库存盘点 | `lychee-doc/system_design/develop-plan/20261206-盘点作业按钮/设计.md` |
 
 ## 资产
 
@@ -149,4 +153,5 @@ pnpm dev
 3. 开课后：第 0 节用 **OV-01** 建全景；专篇 OV-02～05 作预习/串讲；分班跟练对应 PB。  
 4. 中文试讲一轮后冻结术语表，启动 `vi/` 同步（含 `vi/00-overview/` 镜像）。  
 5. 此后若系统新增功能，再以新剧本追加，并更新本索引与 OV 总图（若影响主价值链）；菜单名变更以系统界面为准回改正文。  
-6. **2026-08-28**：采购主路径改为采购订单页工作台（MRP 待转 / 请购待转 / 手工新增），已回改 OV-03、PB-03、采购与生产角色手册及 SCM/PP 速查；**vi 待同步**。
+6. **2026-08-28**：采购主路径改为采购订单页工作台（MRP 待转 / 请购待转 / 手工新增），已回改 OV-03、PB-03、采购与生产角色手册及 SCM/PP 速查；**vi 待同步**。  
+7. **2026-12-25**：按现行界面回改过期剧本与配套页——PB-02 补销售交货领料与 SFO；PB-03 补收货导入与「从收货单生成」；PB-04 补核准/下达/过账/异常处理；PB-08 发料改为委外调拨；PB-09 改为生成明细与底栏作业；PB-10 补「从交货单生成」。同步 OV、角色手册、速查缺项菜单与术语表。仍只服务开课训练，不做在岗按页帮助。**vi 待同步**。

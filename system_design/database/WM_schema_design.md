@@ -1,5 +1,7 @@
 # WM (Warehouse Management) 模組資料庫設計文件
 
+> 欄位以現行資料庫為準。路徑相對於本檔所在目錄 `system_design/database/`。
+
 ## 1. 模組概述
 WM 模組負責管理企業的庫存與物流作業。核心功能包含 **倉庫定義 (Warehouses)** 以及各類型的 **庫存異動 (Stock Transactions)**。
 在 Lychee ERP 的架構中，庫存異動分散於各業務模組觸發（如 SCM 收貨、PP 完工入庫、SD 出貨），而 WM 模組本身則負責處理 **內部領用 (Internal Issues)**、**退料 (Issue Return)**、**調撥 (Transfer)** 與 **盤點 (Stocktaking)** 等庫存專屬作業。
@@ -16,6 +18,8 @@ WM 模組負責管理企業的庫存與物流作業。核心功能包含 **倉�
 *   **退料入庫 (Issue Return)**: 由 `stock_issue_returns` 觸發。僅沖回內部領料，不是客戶退貨或採購退貨。
 *   **採購退貨出庫 (Purchase Return)**: 由 `purchase_returns` 觸發。僅沖回已過帳採購收貨，不是領料退料或客戶退貨。
 *   **客戶退貨入庫 (Customer Return)**: 由 `customer_returns` 觸發。僅沖回已過帳 `SALES_DELIVERY` 領料，不是收貨、不是退料、不是採購退貨。
+*   **調撥 (Transfer)**: 由 `stock_transfers` 觸發。`INTERNAL` 為倉間調撥；`OUTSOURCE` 為委外相關移倉。
+*   **盤點 (Physical Inventory)**: 由 `physical_inventories` 觸發。過帳後寫入 `ADJUSTMENT` 流水。
 *   **庫存帳**: `stock_on_hand` 記錄當下餘額；`stock_transactions` 記錄每一筆異動軌跡。
 
 ## 3. 資料表清單與設計備忘
@@ -23,8 +27,11 @@ WM 模組負責管理企業的庫存與物流作業。核心功能包含 **倉�
 ### 3.1 倉庫主檔 (warehouses)
 *   **用途**: 定義庫存存放的物理位置。
 *   **關鍵欄位**:
-    *   `code`: 倉庫代號（如: RW01-原料倉, FG01-成品倉）。
-    *   `active_status`: 標記倉庫是否可進行異動。
+    *   `code`: 倉庫代號（如: RW01-原料倉, FG01-成品倉）。`(tenant_id, code)` 唯一。
+    *   `factory_id`: 所屬工廠。
+    *   `warehouse_type`: `RAW_MATERIAL` / `WIP` / `FINISHED_GOODS` / `TRANSIT` / `SCRAP` / `OUTSOURCE`。
+    *   `supplier_id`: 委外倉可指向供應商，其他類型可空。
+    *   `active_status`: `ACTIVE` / `INACTIVE`。標記倉庫是否可進行異動。
     *   `is_mrp_relevant`: 該倉現存量是否計入 MRP。只影響 MRP 期初庫存，不改變收發；停用倉不計入。
 
 ### 3.2 收貨單 (goods_receipts / items)
@@ -100,6 +107,44 @@ WM 模組負責管理企業的庫存與物流作業。核心功能包含 **倉�
     *   `reason_code`: 自由文本，不掛 option。
 *   **數量**: 可退單據量 = `min(未退單據量, issued − invoiced − 其他草稿)`。`issued` 已淨減 POSTED 退貨，不要再減領料行已退。最後一筆退完該領料行時 `base = unreturnedBase`。
 *   **流水帳規則**: 過帳寫入 `CUSTOMER_RETURN`（入庫，僅庫存物料）；沖銷沿用同類型、進出方向對調。原領料存在草稿或已過帳客戶退貨、或所涉交貨行 `invoiced_quantity > 0` 時禁止沖銷該領料。
+
+### 3.4.3 調撥單 (stock_transfers / items)
+*   **用途**: 同一工廠內倉庫之間的移倉。過帳寫入成對的 `STOCK_TRANSFER` 流水（出庫 / 入庫）。
+*   **主表關鍵欄位**:
+    *   `code`: 單號，`(tenant_id, code)` 唯一。
+    *   `factory_id` / `transfer_date`。
+    *   `transfer_type`: `INTERNAL`（內部調撥）、`OUTSOURCE`（委外相關移倉）。
+    *   `status`: `DRAFT` / `POSTED` / `REVERSED`。
+    *   `approved_by` / `approved_at`: 過帳人。
+*   **明細關鍵欄位**:
+    *   `from_warehouse_id` / `to_warehouse_id`: 來源倉與目的倉。
+    *   `batch_no`: 無批號時預設空字串 `''`。
+    *   雙單位：`transaction_unit_id` / `transaction_quantity`、`base_unit_id` / `base_quantity`。
+    *   `source_doc_type`: `OUTSOURCE_ORDER_COMPONENT` 或 `OTHER`。
+    *   `source_doc_id` / `source_doc_item_id`: 來源單據追溯。
+*   **唯一約束**: 明細 `(tenant_id, stock_transfer_id, item_no)`；另有業務唯一鍵涵蓋物料、進出倉、批號、來源與交易單位。
+
+### 3.4.4 盤點單 (physical_inventories / items)
+*   **用途**: 倉庫實地盤點。完成盤點後過帳，差異寫入 `ADJUSTMENT`。
+*   **主表關鍵欄位**:
+    *   `inventory_no`: 單號，`(tenant_id, inventory_no)` 唯一。
+    *   `inventory_period_id`: 所屬庫存期間。
+    *   `factory_id` / `warehouse_id` / `plan_date`。
+    *   `inventory_type`: `FULL`（全面盤點）、`CYCLE`（循環盤點）。
+    *   `status`: `PLANNED` / `COUNTED` / `POSTED` / `REVERSED`。
+    *   `block_transactions`: 盤點期間是否凍結該倉異動。
+    *   `counted_by` / `snapshot_at`: 盤點人與帳面快照時間。
+    *   `cycle_count_criteria`: 循環盤點條件（`jsonb`）。
+    *   `approved_by` / `approved_at`: 過帳人。
+*   **明細關鍵欄位**:
+    *   `book_quantity`: 帳面數量。
+    *   `counted_quantity`: 實盤數量。
+    *   `difference_quantity`: 差異。
+    *   `dynamic_transaction_quantity`: 快照後至過帳前的動態異動量。
+    *   `posted_difference_quantity`: 實際過帳差異。
+    *   `stock_type`: `UNRESTRICTED` / `INSPECTION` / `BLOCKED`。
+    *   `location_code` / `reason_code`。
+*   **唯一約束**: `(tenant_id, physical_inventory_id, item_no)`；`(tenant_id, physical_inventory_id, material_id, batch_no, stock_type)`。
 
 ### 3.5 庫存帳務體系 (Stock Ledger)
 為了滿足即時查詢與歷史報表需求，採用三層式架構：
@@ -181,18 +226,22 @@ WM 模組負責管理企業的庫存與物流作業。核心功能包含 **倉�
 
 | 表格名稱 | SQL 定義檔路徑 | 說明 |
 | :--- | :--- | :--- |
-| **warehouses** | `docs/database/sql/schema_tables/WM/warehouses.sql` | 倉庫主檔 |
-| **goods_receipts** | `docs/database/sql/schema_tables/WM/goods_receipts.sql` | 收貨單表頭 |
-| **goods_receipt_items** | `docs/database/sql/schema_tables/WM/goods_receipt_items.sql` | 收貨單明細 |
-| **stock_issues** | `docs/database/sql/schema_tables/WM/stock_issues.sql` | 領料單表頭 |
-| **stock_issue_items** | `docs/database/sql/schema_tables/WM/stock_issue_items.sql` | 領料單明細 |
-| **stock_issue_returns** | `docs/database/sql/schema_tables/WM/stock_issue_returns.sql` | 退料單表頭 |
-| **stock_issue_return_items** | `docs/database/sql/schema_tables/WM/stock_issue_return_items.sql` | 退料單明細 |
-| **purchase_returns** | `docs/database/sql/schema_tables/WM/purchase_returns.sql` | 採購退貨表頭 |
-| **purchase_return_items** | `docs/database/sql/schema_tables/WM/purchase_return_items.sql` | 採購退貨明細 |
-| **customer_returns** | `docs/database/sql/schema_tables/WM/customer_returns.sql` | 客戶退貨表頭 |
-| **customer_return_items** | `docs/database/sql/schema_tables/WM/customer_return_items.sql` | 客戶退貨明細 |
-| **stock_on_hand** | `docs/database/sql/schema_tables/WM/stock_on_hand.sql` | 即時庫存量 |
-| **stock_transactions** | `docs/database/sql/schema_tables/WM/stock_transactions.sql` | 庫存異動流水帳 |
-| **inventory_periods** | `docs/database/sql/schema_tables/WM/inventory_periods.sql` | 庫存期間 |
-| **inventory_balances** | `docs/database/sql/schema_tables/WM/inventory_balances.sql` | 進耗存結餘表 |
+| **warehouses** | `sql/schema_tables/WM/warehouses.sql` | 倉庫主檔 |
+| **goods_receipts** | `sql/schema_tables/WM/goods_receipts.sql` | 收貨單表頭 |
+| **goods_receipt_items** | `sql/schema_tables/WM/goods_receipt_items.sql` | 收貨單明細 |
+| **stock_issues** | `sql/schema_tables/WM/stock_issues.sql` | 領料單表頭 |
+| **stock_issue_items** | `sql/schema_tables/WM/stock_issue_items.sql` | 領料單明細 |
+| **stock_issue_returns** | `sql/schema_tables/WM/stock_issue_returns.sql` | 退料單表頭 |
+| **stock_issue_return_items** | `sql/schema_tables/WM/stock_issue_return_items.sql` | 退料單明細 |
+| **purchase_returns** | `sql/schema_tables/WM/purchase_returns.sql` | 採購退貨表頭 |
+| **purchase_return_items** | `sql/schema_tables/WM/purchase_return_items.sql` | 採購退貨明細 |
+| **customer_returns** | `sql/schema_tables/WM/customer_returns.sql` | 客戶退貨表頭 |
+| **customer_return_items** | `sql/schema_tables/WM/customer_return_items.sql` | 客戶退貨明細 |
+| **stock_transfers** | `sql/schema_tables/WM/stock_transfers.sql` | 調撥單表頭 |
+| **stock_transfer_items** | `sql/schema_tables/WM/stock_transfer_items.sql` | 調撥單明細 |
+| **physical_inventories** | `sql/schema_tables/WM/physical_inventories.sql` | 盤點單表頭 |
+| **physical_inventory_items** | `sql/schema_tables/WM/physical_inventory_items.sql` | 盤點單明細 |
+| **stock_on_hand** | `sql/schema_tables/WM/stock_on_hand.sql` | 即時庫存量 |
+| **stock_transactions** | `sql/schema_tables/WM/stock_transactions.sql` | 庫存異動流水帳 |
+| **inventory_periods** | `sql/schema_tables/WM/inventory_periods.sql` | 庫存期間 |
+| **inventory_balances** | `sql/schema_tables/WM/inventory_balances.sql` | 進耗存結餘表 |

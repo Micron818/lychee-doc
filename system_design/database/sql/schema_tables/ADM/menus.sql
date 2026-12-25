@@ -13,7 +13,7 @@ CREATE TABLE lychee_erp.menus
 	icon varchar(100) NULL,
 	sort_order integer NULL   DEFAULT 0,
 	is_visible boolean NULL   DEFAULT true,
-	status_option_id bigint NULL,
+	active_status varchar(20) NOT NULL DEFAULT 'ACTIVE',    -- ACTIVE, INACTIVE
 	created_at timestamp without time zone NULL,
 	updated_at timestamp without time zone NULL,
 	created_by bigint NULL,
@@ -33,19 +33,12 @@ ALTER TABLE lychee_erp.menus ADD CONSTRAINT uk_menu_tenant_code UNIQUE (tenant_i
 CREATE INDEX idx_menus_parent ON lychee_erp.menus (parent_id ASC)
 ;
 
-CREATE INDEX idx_menus_status_option ON lychee_erp.menus (status_option_id ASC)
-;
-
 ALTER TABLE lychee_erp.menus ADD CONSTRAINT fk_menus_tenant
 	FOREIGN KEY (tenant_id) REFERENCES lychee_erp.tenants (id) ON DELETE No Action ON UPDATE No Action
 ;
 
 ALTER TABLE lychee_erp.menus ADD CONSTRAINT fk_menus_parent
 	FOREIGN KEY (parent_id) REFERENCES lychee_erp.menus (id) ON DELETE No Action ON UPDATE No Action
-;
-
-ALTER TABLE lychee_erp.menus ADD CONSTRAINT fk_menus_status_option
-	FOREIGN KEY (status_option_id) REFERENCES lychee_erp.option_values (id) ON DELETE No Action ON UPDATE No Action
 ;
 
 ALTER TABLE lychee_erp.menus ADD CONSTRAINT fk_menus_created_by
@@ -56,4 +49,6 @@ ALTER TABLE lychee_erp.menus ADD CONSTRAINT fk_menus_updated_by
 	FOREIGN KEY (updated_by) REFERENCES lychee_erp.users (id) ON DELETE No Action ON UPDATE No Action
 ;
 
- 
+COMMENT ON COLUMN lychee_erp.menus.active_status
+	IS 'ACTIVE, INACTIVE'
+;

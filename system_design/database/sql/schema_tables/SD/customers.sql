@@ -8,7 +8,7 @@ CREATE TABLE lychee_erp.customers
 	id bigserial NOT NULL,
 	tenant_id bigint NOT NULL,
 	code varchar(50) NOT NULL,
-	name varchar(100) NOT NULL,
+	name varchar(200) NOT NULL,
 	short_name varchar(50) NULL,
 	tax_id varchar(50) NULL,
 	email varchar(100) NULL,
@@ -24,7 +24,7 @@ CREATE TABLE lychee_erp.customers
 	tax_class_id bigint NULL,
 	customer_type_option_id bigint NULL,
 	sales_person_id bigint NULL,
-	status_option_id bigint NULL,
+	active_status varchar(20) NOT NULL DEFAULT 'ACTIVE',    -- ACTIVE, INACTIVE
 	remarks text NULL,
 	created_at timestamp without time zone NULL,
 	updated_at timestamp without time zone NULL,
@@ -41,9 +41,6 @@ ALTER TABLE lychee_erp.customers ADD CONSTRAINT uk_customers_tenant_code UNIQUE 
 ;
 
 CREATE INDEX idx_customers_sales_person ON lychee_erp.customers (sales_person_id ASC)
-;
-
-CREATE INDEX idx_customers_status_option ON lychee_erp.customers (status_option_id ASC)
 ;
 
 CREATE INDEX idx_customers_type_option ON lychee_erp.customers (customer_type_option_id ASC)
@@ -65,10 +62,6 @@ ALTER TABLE lychee_erp.customers ADD CONSTRAINT fk_customers_sales_person
 	FOREIGN KEY (sales_person_id) REFERENCES lychee_erp.users (id) ON DELETE No Action ON UPDATE No Action
 ;
 
-ALTER TABLE lychee_erp.customers ADD CONSTRAINT fk_customers_status_option
-	FOREIGN KEY (status_option_id) REFERENCES lychee_erp.option_values (id) ON DELETE No Action ON UPDATE No Action
-;
-
 ALTER TABLE lychee_erp.customers ADD CONSTRAINT fk_customers_created_by
 	FOREIGN KEY (created_by) REFERENCES lychee_erp.users (id) ON DELETE No Action ON UPDATE No Action
 ;
@@ -81,4 +74,6 @@ ALTER TABLE lychee_erp.customers ADD CONSTRAINT fk_customers_tax_class
 	FOREIGN KEY (tax_class_id) REFERENCES lychee_erp.tax_classes (id) ON DELETE No Action ON UPDATE No Action
 ;
 
- 
+COMMENT ON COLUMN lychee_erp.customers.active_status
+	IS 'ACTIVE, INACTIVE'
+;

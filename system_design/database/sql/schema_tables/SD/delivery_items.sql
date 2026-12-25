@@ -25,6 +25,9 @@ CREATE TABLE lychee_erp.delivery_items
 	subtotal_amount numeric(18,2) NOT NULL   DEFAULT 0,
 	tax_amount numeric(18,2) NOT NULL   DEFAULT 0,
 	total_amount numeric(18,2) NOT NULL   DEFAULT 0,
+	issued_quantity numeric(18,6) NOT NULL   DEFAULT 0,
+	invoiced_quantity numeric(18,6) NOT NULL   DEFAULT 0,
+	invoice_status varchar(20) NOT NULL DEFAULT 'UNINVOICED',    -- UNINVOICED, PARTIALLY_INVOICED, FULLY_INVOICED
 	returned_quantity numeric(18,6) NOT NULL   DEFAULT 0,
 	status varchar(20) NOT NULL,
 	remarks text NULL,
@@ -54,6 +57,9 @@ CREATE INDEX idx_delivery_items_source ON lychee_erp.delivery_items (source_doc_
 CREATE INDEX idx_delivery_items ON lychee_erp.delivery_items (tenant_id ASC,delivery_id ASC,material_id ASC)
 ;
 
+CREATE INDEX ix_delivery_items_tax_code ON lychee_erp.delivery_items (tax_code_id ASC)
+;
+
 ALTER TABLE lychee_erp.delivery_items ADD CONSTRAINT fk_delivery_items_material
 	FOREIGN KEY (material_id) REFERENCES lychee_erp.materials (id) ON DELETE No Action ON UPDATE No Action
 ;
@@ -80,6 +86,18 @@ ALTER TABLE lychee_erp.delivery_items ADD CONSTRAINT fk_delivery_items_tax_code
 
 COMMENT ON COLUMN lychee_erp.delivery_items.source_doc_type
 	IS 'SALES_ORDER, RETURN_PO, TRANSFER_ORDER, OTHER'
+;
+
+COMMENT ON COLUMN lychee_erp.delivery_items.issued_quantity
+	IS 'Posted stock issue quantity in transaction unit'
+;
+
+COMMENT ON COLUMN lychee_erp.delivery_items.invoiced_quantity
+	IS 'Quantity already invoiced in transaction unit'
+;
+
+COMMENT ON COLUMN lychee_erp.delivery_items.invoice_status
+	IS 'UNINVOICED, PARTIALLY_INVOICED, FULLY_INVOICED'
 ;
 
 COMMENT ON COLUMN lychee_erp.delivery_items.returned_quantity

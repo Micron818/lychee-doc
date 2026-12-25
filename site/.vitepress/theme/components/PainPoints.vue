@@ -8,22 +8,28 @@ interface CompareItem {
 
 const items: CompareItem[] = [
   {
-    label: '算料与计划',
-    before: 'Excel 手工算料易漏料、难溯源',
-    after: 'MRP 一键展开净需求，直达来源订单',
-    detail: '自动衔接 BOM、现存量与在途单据，区分采购建议与生产建议并支持全链溯源图。',
+    label: '资料准确与决策依据',
+    before: '基础资料分散、口径不一，进度靠人工拼凑',
+    after: '单一主数据与冻结快照，数据可信、决策有据',
+    detail: '统一编码、容差与账务口径，配合 MRP 快照、工单齐套汇总、健康巡检与 GR/IR 余额分析，为经营决策提供可靠依据。',
   },
   {
-    label: '委外与仓储',
-    before: '委外发料糊涂账，批次扣料难核对',
-    after: '发料、倒冲消耗与回货全链路留痕',
-    detail: '委外仓、线边仓与半成品仓实时沉淀流水，倒扣料自动按批次分配并支持异常处理。',
+    label: '减库存降报废、增利润',
+    before: '靠经验估料易积压，损耗与报废吞噬利润',
+    after: '精准净算控库存，容差与预警堵住隐性损耗',
+    detail: 'MRP 自动扣除待出货占用与已追溯供给；6 位小数损耗率、冻结容差、倒扣料异常清单与良率/报废记录协同控耗。',
   },
   {
-    label: '业财与关账',
-    before: '月底库存与财务对不上，反复手工调账',
-    after: '业务单据直连凭证与会计期间关账',
-    detail: '应收应付、收付款核销、GR/IR 余额分析与成本分摊同源联动，加快期末结账。',
+    label: '增强生产与协同效率',
+    before: '手工展多层半成品易漏，开工才知缺料停线',
+    after: '深层下钻自动算料，跨层追踪与齐套报表直出',
+    detail: '最高 100 层半成品 BOM 与动态低阶码自动展开；10 类单据双向穿透追踪自产与委外进度，双模式报表直达协调会。',
+  },
+  {
+    label: '业财同源、安全与治理',
+    before: '业务财务各记各账，越权与自提权风险突出',
+    after: '自动凭证与双关账，HR/IT 分离与三维权限护航',
+    detail: '三单匹配自动拆分价差/汇差、固定资产全生命周期与成本结算；多租户隔离、防自提权硬防线及中/英/越三语协作。',
   },
 ]
 </script>
@@ -31,9 +37,9 @@ const items: CompareItem[] = [
 <template>
   <section class="lychee-section">
     <div class="lychee-section-header">
-      <span class="lychee-eyebrow">核心价值对比</span>
-      <h2>解决制造企业最常见的三类协作痛点</h2>
-      <p>告别跨表格人工传递与月底对账拉锯，让业务与财务围绕同一套单据协作。</p>
+      <span class="lychee-eyebrow">挑战与核心价值</span>
+      <h2>四大经营价值，守护数据可信与利润提升</h2>
+      <p>告别数据失真、盲目备料与月底调账拉锯，让组织、业务与财务围绕同一套数字化核心协同。</p>
     </div>
 
     <div class="pain-grid">
@@ -127,7 +133,7 @@ const items: CompareItem[] = [
 
 .pain-grid {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 18px;
 }
 

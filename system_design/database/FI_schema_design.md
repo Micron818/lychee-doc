@@ -1,5 +1,7 @@
 # FI (Financial Accounting) 模組資料庫設計文件
 
+> 欄位以現行資料庫與 `sql/schema_tables/FI` 為準。路徑相對於本檔所在目錄 `system_design/database/`。
+
 ## 1. 模組概述
 
 FI 模組負責管理企業的財務會計核心，包含總帳 (General Ledger)、會計期間管理、會計分錄 (Journal Entry)、應收/應付子帳 (AR/AP)、收付款、固定資產 (Fixed Assets) 與成本計算 (Costing)。此模組接收來自各業務模組 (SCM, SD, MM, WM) 的交易資訊，產出財務報表。
@@ -200,7 +202,9 @@ cost_calculations ── cost_calculation_items
     *   `credit_date` / `external_credit_note_no`: 貸項日期與供應商貸項號（提交前須替換草稿占位符）。
     *   夥伴 / 幣別 / 匯率：從原票快照，貸項日不重估。
     *   `invoice_status`: 與 AP 相同的 `FiDocumentStatus`；VOID 僅允許 `POSTED → VOIDED`。
-    *   `applied_amount` / `refundable_amount`：過帳時拆分的衝未付與待退款；`refunded_amount` / `refund_remaining_amount` / `refund_status` 由供應商退款回寫。
+    *   `applied_amount` / `refundable_amount`：過帳時拆分的衝未付與待退款。
+    *   `applied_base_amount` / `refundable_base_amount`：上述金額的本幣快照。
+    *   `refunded_amount` / `refund_remaining_amount` / `refund_status`：由供應商退款回寫。`refund_status` 預設 `NOT_REQUIRED`。
     *   `journal_entry_id`: `source_doc_type = AP_CREDIT_MEMO`。
 *   **明細 `ap_credit_memo_lines`**: 來源為原 AP 行；只改數量 / 票面稅額 / 備註。已成卡行禁止納入。唯一约束 `(tenant_id, credit_memo_id, line_no)`、`(tenant_id, credit_memo_id, original_ap_invoice_line_id)`。
 *   **唯一约束**:
@@ -246,7 +250,9 @@ cost_calculations ── cost_calculation_items
     *   `credit_date` / `tax_credit_note_no`: 貸項日期與稅務貸項號（提交前須替換草稿占位符）。
     *   夥伴 / 幣別 / 匯率：從原票快照，貸項日不重估。
     *   `invoice_status`: 與 AR 相同的 `FiDocumentStatus`；VOID 僅允許 `POSTED → VOIDED`。
-    *   `applied_amount` / `refundable_amount`：過帳時拆分的衝未收與待退款；`refunded_amount` / `refund_remaining_amount` / `refund_status` 預留給客戶退款回寫。
+    *   `applied_amount` / `refundable_amount`：過帳時拆分的衝未收與待退款。
+    *   `applied_base_amount` / `refundable_base_amount`：上述金額的本幣快照。
+    *   `refunded_amount` / `refund_remaining_amount` / `refund_status`：由客戶退款回寫。
     *   `journal_entry_id`: `source_doc_type = AR_CREDIT_MEMO`。
 *   **明細 `ar_credit_memo_lines`**: 來源為原 AR 行；只改數量 / 票面稅額 / 備註。最後一筆貸完該 AR 行時金額取剩餘。唯一约束 `(tenant_id, credit_memo_id, line_no)`、`(tenant_id, credit_memo_id, original_ar_invoice_line_id)`。
 *   **唯一约束**:
@@ -325,7 +331,8 @@ cost_calculations ── cost_calculation_items
     *   `company_id`: 歸屬公司。
     *   `asset_category_id`: 關聯資產類別，決定預設折舊方法與會計科目。
     *   `acquisition_date` / `start_depreciation_date`: 取得日與開始折舊日。
-    *   `original_value` / `salvage_value`: 取得成本與殘值。
+    *   `original_value` / `salvage_value`: 取得成本與殘值（本位幣）。
+    *   `acquisition_currency_id` / `acquisition_exchange_rate` / `acquisition_amount_txn`: 取得交易原幣、匯率與原幣金額。
     *   `current_value` / `accumulated_depreciation`: 帳面價值與累計折舊（由應用層與折舊 run 同步維護）。
     *   `depreciation_method` / `useful_life_months`: 卡片級覆寫；NULL 表示沿用 `asset_categories` 預設。
     *   `location` / `department_id` / `custodian_id`: 存放地點、歸屬部門與保管人。
@@ -370,6 +377,7 @@ cost_calculations ── cost_calculation_items
     *   `opening_qty` / `receipt_qty` / `issue_qty` / `closing_qty`: 數量明細（與 WM 庫存異動對帳）。
     *   `opening_stock_value` / `receipt_value` / `issue_value` / `closing_stock_value`: 金額明細。
     *   `calculated_unit_cost`: 本期計算出的單位成本。
+    *   `standard_unit_cost`: `startRun` 凍結的標準單價快照。
     *   `material_cost` / `labor_cost` / `overhead_cost`: 料/工/費結構。
     *   `variance_amount`: 標準成本與實際成本差異。
 *   **唯一约束**: `(cost_calculation_id, material_id)`。
@@ -400,9 +408,48 @@ cost_calculations ── cost_calculation_items
     *   `variance_settlement`: 首版 `FULL_TO_PL`。
     *   `oh_absorption_basis`: 首版 `LABOR_HOURS`。
     *   `require_posted_cost_run_on_close`: 關帳前是否強制已過帳 Cost Run。
-    *   `require_standard_cost_on_stock_post`: 日常庫存過帳是否強制有效標準成本並拋評價分錄；`false` 為數量記帳（見 [08.1-未上线成本时库存过账.md](../chartExp/财务/08.1-未上线成本时库存过账.md)）。預設 `true`。
+    *   `require_standard_cost_on_stock_post`: 日常庫存過帳是否強制有效標準成本並拋評價分錄；`false` 為數量記帳（見 [08.1-未上线成本时库存过账.md](../develop-plan/20260817-财务/08.1-未上线成本时库存过账.md)）。預設 `true`。
 
-### 3.20 費用分攤 (cost_allocations)
+### 3.20 評估類 (valuation_classes)
+*   **用途**: 會計科目判定維度，獨立於物料類型。tenant 級主檔。
+*   **關鍵欄位**:
+    *   `code` / `name`。
+    *   `is_inventoried`: 執行期存貨判定 SSOT。是否參與庫存數量、倉庫必填、GR/IR 暫估。須與 `material_types.is_inventoried` 同值才可映射。
+    *   `is_active`。
+*   **唯一約束**: `(tenant_id, code)`。
+
+### 3.21 科目判定 (fi_account_determination)
+*   **用途**: 公司 + 過帳鍵 + 評估類 → 總帳科目。
+*   **關鍵欄位**:
+    *   `company_id`: 可空，空表示租戶級預設。
+    *   `posting_key`: 過帳鍵，見第 2 節採購側／銷售側清單。
+    *   `valuation_class_id`: 可空。公司級、評估類為空的列用於 `MISC_RECEIPT` 等不依評估類的鍵。
+    *   `gl_account_id` / `is_active`。
+*   **唯一約束**: `(tenant_id, COALESCE(company_id, 0), posting_key, COALESCE(valuation_class_id, 0))`。
+
+### 3.22 稅分類 (tax_classes)
+*   **用途**: 物料或往來的稅務身份，供判定矩陣匹配。
+*   **關鍵欄位**: `code` / `name`、`class_scope`（`MATERIAL` / `PARTNER`）、`is_active`。
+*   **唯一約束**: `(tenant_id, code)`。
+
+### 3.23 稅碼與稅率 (tax_codes / tax_code_rates)
+*   **tax_codes**:
+    *   `country_code` / `direction` / `tax_type`。
+    *   `is_deductible`: 進項是否可抵扣。不可抵扣時必須有 `input_gl_account_id`。
+    *   `input_gl_account_id` / `output_gl_account_id`: 稅碼覆蓋科目；空則回退 `INPUT_TAX` / `OUTPUT_TAX`。
+    *   `is_active`。
+    *   唯一約束 `(tenant_id, code)`。
+*   **tax_code_rates**: 稅碼的生效稅率區間。`rate` 為 0～100；`valid_from` 必填，`valid_to` 可空且不得早於起日。開單取單據日有效稅率寫入行上快照。
+
+### 3.24 稅務判定 (tax_determinations)
+*   **用途**: 依國家、公司、方向、往來稅分類、物料稅分類判定稅碼。
+*   **關鍵欄位**:
+    *   `country_code` / `company_id`（可空） / `tax_direction`。
+    *   `partner_tax_class_id` / `material_tax_class_id`（可空）。
+    *   `tax_code_id` / `is_active`。
+*   **唯一約束**: `(tenant_id, country_code, COALESCE(company_id, 0), tax_direction, COALESCE(partner_tax_class_id, 0), COALESCE(material_tax_class_id, 0))`。
+
+### 3.25 費用分攤 (cost_allocations)
 
 *   **用途**: 記錄某次 Cost Run 中部門間的費用分攤 (Allocation)。
 *   **關鍵欄位**:
@@ -413,6 +460,7 @@ cost_calculations ── cost_calculation_items
     *   `target_department_id`: 費用接收部門（必填）。
     *   `gl_account_id`: 被分攤的費用科目。
     *   `amount`: 分攤金額。
+    *   `cost_element`: `LABOR` / `OVERHEAD`，預設 `OVERHEAD`。
     *   `allocation_basis`: 分攤基礎 (`HEADCOUNT`, `FLOOR_AREA`, `MACHINE_HOURS`)。
     *   `basis_quantity` / `allocation_ratio`: 分攤基數與比例。
 
@@ -523,41 +571,41 @@ FI 模組中下列欄位以 `varchar` 儲存，由應用層常數或 CHECK 約�
 
 | 資料表 | SQL 檔案路徑 |
 | :--- | :--- |
-| gl_accounts | `docs/database/sql/schema_tables/FI/gl_accounts.sql` |
-| fiscal_periods | `docs/database/sql/schema_tables/FI/fiscal_periods.sql` |
-| fi_payment_terms | `docs/database/sql/schema_tables/FI/fi_payment_terms.sql` |
-| fi_payment_term_lines | `docs/database/sql/schema_tables/FI/fi_payment_term_lines.sql` |
-| business_partners | `docs/database/sql/schema_tables/FI/business_partners.sql` |
-| company_bank_accounts | `docs/database/sql/schema_tables/FI/company_bank_accounts.sql` |
-| partner_bank_accounts | `docs/database/sql/schema_tables/FI/partner_bank_accounts.sql` |
-| journal_entries | `docs/database/sql/schema_tables/FI/journal_entries.sql` |
-| journal_entry_lines | `docs/database/sql/schema_tables/FI/journal_entry_lines.sql` |
-| ap_invoices | `docs/database/sql/schema_tables/FI/ap_invoices.sql` |
-| ap_credit_memos | `docs/database/sql/schema_tables/FI/ap_credit_memos.sql` |
-| ap_credit_memo_lines | `docs/database/sql/schema_tables/FI/ap_credit_memo_lines.sql` |
-| ap_invoice_schedules | `docs/database/sql/schema_tables/FI/ap_invoice_schedules.sql` |
-| ap_invoice_lines | `docs/database/sql/schema_tables/FI/ap_invoice_lines.sql` |
-| ar_invoices | `docs/database/sql/schema_tables/FI/ar_invoices.sql` |
-| ar_credit_memos | `docs/database/sql/schema_tables/FI/ar_credit_memos.sql` |
-| ar_credit_memo_lines | `docs/database/sql/schema_tables/FI/ar_credit_memo_lines.sql` |
-| ar_invoice_schedules | `docs/database/sql/schema_tables/FI/ar_invoice_schedules.sql` |
-| ar_invoice_lines | `docs/database/sql/schema_tables/FI/ar_invoice_lines.sql` |
-| payments | `docs/database/sql/schema_tables/FI/payments.sql` |
-| payment_lines | `docs/database/sql/schema_tables/FI/payment_lines.sql` |
-| asset_categories | `docs/database/sql/schema_tables/FI/asset_categories.sql` |
-| valuation_classes | `docs/database/sql/schema_tables/FI/valuation_classes.sql` |
-| tax_classes | `docs/database/sql/schema_tables/FI/tax_classes.sql` |
-| tax_codes | `docs/database/sql/schema_tables/FI/tax_codes.sql` |
-| tax_code_rates | `docs/database/sql/schema_tables/FI/tax_code_rates.sql` |
-| tax_determinations | `docs/database/sql/schema_tables/FI/tax_determinations.sql` |
-| fi_account_determination | `docs/database/sql/schema_tables/FI/fi_account_determination.sql` |
-| fixed_assets | `docs/database/sql/schema_tables/FI/fixed_assets.sql` |
-| asset_depreciations | `docs/database/sql/schema_tables/FI/asset_depreciations.sql` |
-| cost_calculations | `docs/database/sql/schema_tables/FI/cost_calculations.sql` |
-| cost_calculation_items | `docs/database/sql/schema_tables/FI/cost_calculation_items.sql` |
-| material_costs | `docs/database/sql/schema_tables/FI/material_costs.sql` |
-| fi_costing_policies | `docs/database/sql/schema_tables/FI/fi_costing_policies.sql` |
-| cost_allocations | `docs/database/sql/schema_tables/FI/cost_allocations.sql` |
+| gl_accounts | `sql/schema_tables/FI/gl_accounts.sql` |
+| fiscal_periods | `sql/schema_tables/FI/fiscal_periods.sql` |
+| fi_payment_terms | `sql/schema_tables/FI/fi_payment_terms.sql` |
+| fi_payment_term_lines | `sql/schema_tables/FI/fi_payment_term_lines.sql` |
+| business_partners | `sql/schema_tables/FI/business_partners.sql` |
+| company_bank_accounts | `sql/schema_tables/FI/company_bank_accounts.sql` |
+| partner_bank_accounts | `sql/schema_tables/FI/partner_bank_accounts.sql` |
+| journal_entries | `sql/schema_tables/FI/journal_entries.sql` |
+| journal_entry_lines | `sql/schema_tables/FI/journal_entry_lines.sql` |
+| ap_invoices | `sql/schema_tables/FI/ap_invoices.sql` |
+| ap_credit_memos | `sql/schema_tables/FI/ap_credit_memos.sql` |
+| ap_credit_memo_lines | `sql/schema_tables/FI/ap_credit_memo_lines.sql` |
+| ap_invoice_schedules | `sql/schema_tables/FI/ap_invoice_schedules.sql` |
+| ap_invoice_lines | `sql/schema_tables/FI/ap_invoice_lines.sql` |
+| ar_invoices | `sql/schema_tables/FI/ar_invoices.sql` |
+| ar_credit_memos | `sql/schema_tables/FI/ar_credit_memos.sql` |
+| ar_credit_memo_lines | `sql/schema_tables/FI/ar_credit_memo_lines.sql` |
+| ar_invoice_schedules | `sql/schema_tables/FI/ar_invoice_schedules.sql` |
+| ar_invoice_lines | `sql/schema_tables/FI/ar_invoice_lines.sql` |
+| payments | `sql/schema_tables/FI/payments.sql` |
+| payment_lines | `sql/schema_tables/FI/payment_lines.sql` |
+| asset_categories | `sql/schema_tables/FI/asset_categories.sql` |
+| valuation_classes | `sql/schema_tables/FI/valuation_classes.sql` |
+| tax_classes | `sql/schema_tables/FI/tax_classes.sql` |
+| tax_codes | `sql/schema_tables/FI/tax_codes.sql` |
+| tax_code_rates | `sql/schema_tables/FI/tax_code_rates.sql` |
+| tax_determinations | `sql/schema_tables/FI/tax_determinations.sql` |
+| fi_account_determination | `sql/schema_tables/FI/fi_account_determination.sql` |
+| fixed_assets | `sql/schema_tables/FI/fixed_assets.sql` |
+| asset_depreciations | `sql/schema_tables/FI/asset_depreciations.sql` |
+| cost_calculations | `sql/schema_tables/FI/cost_calculations.sql` |
+| cost_calculation_items | `sql/schema_tables/FI/cost_calculation_items.sql` |
+| material_costs | `sql/schema_tables/FI/material_costs.sql` |
+| fi_costing_policies | `sql/schema_tables/FI/fi_costing_policies.sql` |
+| cost_allocations | `sql/schema_tables/FI/cost_allocations.sql` |
 
 ## 6. SQL 部署順序
 
@@ -618,11 +666,11 @@ FI 模組中下列欄位以 `varchar` 儲存，由應用層常數或 CHECK 約�
 
 *   WM 以 `inventory_periods`（按 `factory_id`）控管庫存關帳；FI 以 `fiscal_periods`（按 `company_id`）控管財務關帳。
 *   `cost_calculations.inventory_period_id` 可選關聯 WM 期間（追溯）。當 `inventory_periods` 重開時，系統按公司+會計期檢查是否仍有 `DRAFT`/`FINALIZED`/`POSTED` 的 Cost Run；有則拒絕重開，須財務先執行 `invalidate` 後方可 WM 重開，再強制重新跑成本結算後才能 FI 關帳。
-*   詳細防呆流程見 `docs/chartExp/财务/01.控制库存与财务的关帐控制.md`。
+*   詳細防呆流程見 `system_design/develop-plan/20260817-财务/01.控制库存与财务的关帐控制.md`。
 
 ## 8. AP 作業流程備忘
 
-典型應付流程（詳見 `docs/chartExp/财务/03.实际作业流程发票-付款.md`）：
+典型應付流程（詳見 `system_design/develop-plan/20260817-财务/03.实际作业流程发票-付款.md`）：
 
 1. 收貨 → 2. 建立 AP 發票 (`ap_invoices` + `ap_invoice_lines`，過帳：借 費用/庫存，貸 應付帳款)
 2. → 3. 付款審批 → 4. 建立付款單 (`payments`)

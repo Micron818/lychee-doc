@@ -18,7 +18,7 @@ CREATE TABLE lychee_erp.companies
 	level integer NULL   DEFAULT 1,
 	manager varchar(100) NULL,
 	description text NULL,
-	status_option_id bigint NULL,
+	active_status varchar(20) NOT NULL DEFAULT 'ACTIVE',    -- ACTIVE, INACTIVE
 	local_currency_id bigint NOT NULL,
 	default_payment_term_id bigint NULL,
 	country_code varchar(2) NOT NULL DEFAULT 'VN',
@@ -38,9 +38,6 @@ ALTER TABLE lychee_erp.companies ADD CONSTRAINT companies_pkey
 ALTER TABLE lychee_erp.companies ADD CONSTRAINT uk_company_tenant_code UNIQUE (tenant_id,code)
 ;
 
-CREATE INDEX idx_companies_status_option ON lychee_erp.companies (status_option_id ASC)
-;
-
 CREATE INDEX idx_companies_local_currency ON lychee_erp.companies (local_currency_id ASC)
 ;
 
@@ -53,10 +50,6 @@ ALTER TABLE lychee_erp.companies ADD CONSTRAINT fk_companies_tenant
 
 ALTER TABLE lychee_erp.companies ADD CONSTRAINT fk_companies_parent
 	FOREIGN KEY (parent_id) REFERENCES lychee_erp.companies (id) ON DELETE No Action ON UPDATE No Action
-;
-
-ALTER TABLE lychee_erp.companies ADD CONSTRAINT fk_companies_status_option
-	FOREIGN KEY (status_option_id) REFERENCES lychee_erp.option_values (id) ON DELETE No Action ON UPDATE No Action
 ;
 
 ALTER TABLE lychee_erp.companies ADD CONSTRAINT fk_companies_local_currency
@@ -91,4 +84,6 @@ COMMENT ON COLUMN lychee_erp.companies.source_locale
 	IS 'Source language of name and address: en, zh_CN, vi'
 ;
 
- 
+COMMENT ON COLUMN lychee_erp.companies.active_status
+	IS 'ACTIVE, INACTIVE'
+;

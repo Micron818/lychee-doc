@@ -21,7 +21,7 @@
 5. 无来源的临时采购：在「采购单」页签「新增」手工单，再手键明细。  
 6. 打印 PO 或下载 PDF 发给供应商（须已核准、无草稿水印）。  
 7. 跟进收货进度（协同仓储 GR）；异常交期与数量变更。不打算下的草稿及时删除，以免占用下一轮 MRP。  
-8. 委外场景维护 `委外加工订单(OSO)`（发料/收货协同仓储与生产）→ [PB-08](../03-process-playbooks/PB-08-outsource-loop.md)。  
+8. 委外场景维护 `委外加工订单(OSO)` 并「发布」；仓储用「委外调拨」发料、用「委外收货」收回 → [PB-08](../03-process-playbooks/PB-08-outsource-loop.md)。  
 
 跟练：[PB-03](../03-process-playbooks/PB-03-procure-to-pay.md)、[PB-06](../03-process-playbooks/PB-06-export-and-print.md)、[PB-08](../03-process-playbooks/PB-08-outsource-loop.md)。
 

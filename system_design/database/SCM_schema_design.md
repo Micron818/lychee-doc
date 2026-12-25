@@ -1,7 +1,7 @@
 # SCM (Supply Chain Management) 模組資料庫設計文件
 
 > 欄位與路徑以 `sql/schema_tables` 及現行程式為準。  
-> 原物料採購流程改造見 [chartExp/Purchase](../chartExp/Purchase/README.md)（目標流程 `02`、schema `03`、開發入口 `04`）。
+> 原物料採購流程改造見 [20260825-purchase](../develop-plan/20260825-purchase/README.md)（目標流程 `02`、schema `03`、開發入口 `04`）。
 
 ## 1. 模組概述
 
@@ -61,7 +61,7 @@ Source List + 簡版採購信息記錄。**不要**把預設供應商塞進 `mat
 *   業務鍵: `(tenant_id, factory_id, material_id, supplier_id)` 唯一。
 *   同一 `(tenant, factory, material)` 最多一個 `is_default = true`（部分唯一索引）。
 *   **關鍵欄位**: `is_default`、`purchase_unit_id`（必填報價單位快照）、`currency_option_id`（末次價報價幣快照，保存後不隨供應商主檔變更）、`min_order_quantity`、`lead_time_days`（展示參考；MRP 提前期仍讀 `mrp_parameters`）、`last_price`（按本行採購單位、本行幣別；僅當快照幣 = 供應商當前交易幣時才作為轉單默認價，否則 0，不做匯率換算）、`valid_from` / `valid_to`。PO 主檔開單幣仍取 `suppliers.currency_option_id`。
-*   DDL 與解析規則見 [Purchase/03-schema設計.md](../chartExp/Purchase/03-schema设计.md)。
+*   DDL 與解析規則見 [03-schema设计.md](../develop-plan/20260825-purchase/03-schema设计.md)。
 
 ### 3.3 請購單 (`purchase_requisitions` / `purchase_requisition_items`)
 
@@ -120,7 +120,7 @@ P2P 的到貨過帳在 WM：`goods_receipts` / `goods_receipt_items`。
 
 | 值 | 含義 |
 |----|------|
-| `DRAFT` | 草稿，可改。**PR 草稿不進 MRP 供給**；**PO 草稿進供給**（見 Purchase/02 §6.1） |
+| `DRAFT` | 草稿，可改。**PR 草稿不進 MRP 供給**；**PO 草稿進供給**（見 [02-目标流程.md](../develop-plan/20260825-purchase/02-目标流程.md) §6.1） |
 | `APPROVED` | 已核准 |
 | `PARTIAL` | 部分轉單 / 部分收貨或發票 |
 | `COMPLETED` | 數量已滿足 |
@@ -134,7 +134,7 @@ P2P 的到貨過帳在 WM：`goods_receipts` / `goods_receipt_items`。
 
 ## 5. 檔案路徑對照表
 
-路徑相對於本檔所在目錄 `system_design/backend/database/`。
+路徑相對於本檔所在目錄 `system_design/database/`。
 
 | 表格名稱 | SQL 定義檔 | 說明 |
 | :--- | :--- | :--- |
@@ -149,4 +149,4 @@ P2P 的到貨過帳在 WM：`goods_receipts` / `goods_receipt_items`。
 | **outsource_order_components** | `sql/schema_tables/SCM/outsource_order_components.sql` | 委外發料組件 |
 | **goods_receipts** | `sql/schema_tables/WM/goods_receipts.sql` | 收貨表頭（WM） |
 | **goods_receipt_items** | `sql/schema_tables/WM/goods_receipt_items.sql` | 收貨明細（WM） |
-| **order_peggings** | 共通表（非 SCM 目錄） | 供需溯源 |
+| **order_peggings** | `sql/schema_tables/BASIS/order_peggings.sql` | 供需溯源（BASIS） |

@@ -161,14 +161,14 @@ export default withMermaid({
       const isIntro = pageData.relativePath === 'intro/index.md'
 
       const title = isHome
-        ? 'Lychee ERP — 面向鞋服及离散制造的业财一体 ERP'
+        ? 'Lychee ERP — 构建您企业的数字化核心'
         : `${pageData.title} | Lychee ERP`
       const description =
         pageData.description ||
         (isHome
-          ? '打通销售、采购与委外、计划生产、仓储与财务关账，支持款色码变体与全链路溯源。'
+          ? '连接组织、业务与财务的一体化系统。打通销售、采购与委外、计划生产、仓储与财务关账，支持深层多级 BOM、全链路溯源与企业级权限治理。'
           : isIntro
-            ? '了解 Lychee ERP 九大核心模块、销货/采购委外/计划生产/库存关账全流程及在线鞋业演示环境。'
+            ? '了解 Lychee ERP 四大经营价值、六步业务闭环、六大核心能力、九大模块、平台安全治理及在线示例环境。'
             : siteDescription())
 
       // 与 01-架构与部署.md 一致：未开启 cleanUrls，目录首页以 / 结尾
@@ -260,7 +260,7 @@ export default withMermaid({
       ...(siteMode === 'help'
         ? {
             footer: {
-              message: '面向制造企业的业财一体 ERP（销售 · 采购与委外 · 计划生产 · 仓储 · 财务）',
+              message: '构建您企业的数字化核心 — 连接组织、业务与财务的一体化系统',
               copyright: 'Copyright © 2026 LycheeTech',
             },
           }

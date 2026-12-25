@@ -1,0 +1,169 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 540" width="800" height="540" fill="none" role="img" aria-label="Lychee ERP 数字化核心">
+  <defs>
+    <radialGradient id="coreGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#1a73e8" stop-opacity="0.22"/>
+      <stop offset="55%" stop-color="#0056b3" stop-opacity="0.08"/>
+      <stop offset="100%" stop-color="#0056b3" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="accentGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#c81e1e" stop-opacity="0.14"/>
+      <stop offset="100%" stop-color="#c81e1e" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="ringGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0056b3" stop-opacity="0.55"/>
+      <stop offset="50%" stop-color="#1a73e8" stop-opacity="0.25"/>
+      <stop offset="100%" stop-color="#c81e1e" stop-opacity="0.35"/>
+    </linearGradient>
+    <linearGradient id="hubBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="100%" stop-color="#f0f5fc"/>
+    </linearGradient>
+    <filter id="cardShadow" x="-16%" y="-16%" width="132%" height="140%">
+      <feDropShadow dx="0" dy="8" stdDeviation="12" flood-color="#0f294a" flood-opacity="0.09"/>
+    </filter>
+    <filter id="hubShadow" x="-22%" y="-22%" width="144%" height="148%">
+      <feDropShadow dx="0" dy="14" stdDeviation="20" flood-color="#004494" flood-opacity="0.16"/>
+    </filter>
+  </defs>
+
+  <!-- Ambient glows -->
+  <circle cx="400" cy="270" r="245" fill="url(#coreGlow)"/>
+  <circle cx="295" cy="195" r="110" fill="url(#accentGlow)"/>
+
+  <!-- Subtle architectural grid dots -->
+  <g fill="#0056b3" opacity="0.12">
+    <circle cx="100" cy="90" r="2"/><circle cx="140" cy="90" r="2"/><circle cx="660" cy="90" r="2"/><circle cx="700" cy="90" r="2"/>
+    <circle cx="100" cy="450" r="2"/><circle cx="140" cy="450" r="2"/><circle cx="660" cy="450" r="2"/><circle cx="700" cy="450" r="2"/>
+    <circle cx="60" cy="270" r="2"/><circle cx="740" cy="270" r="2"/>
+  </g>
+
+  <!-- Concentric orbits -->
+  <circle cx="400" cy="270" r="218" stroke="#cbd5e1" stroke-width="1.2" stroke-dasharray="5 7"/>
+  <circle cx="400" cy="270" r="158" stroke="url(#ringGrad)" stroke-width="1.8"/>
+  <circle cx="400" cy="270" r="106" stroke="#0056b3" stroke-opacity="0.18" stroke-width="1.4" stroke-dasharray="4 4"/>
+
+  <!-- Circuit connector spokes -->
+  <g stroke="#1a73e8" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" opacity="0.55">
+    <!-- Top-Left: 主数据 -->
+    <path d="M332 222 L270 174 L218 174"/>
+    <circle cx="218" cy="174" r="3.5" fill="#1a73e8"/>
+    <!-- Top-Right: 接单需求 -->
+    <path d="M468 222 L530 174 L582 174"/>
+    <circle cx="582" cy="174" r="3.5" fill="#1a73e8"/>
+    <!-- Middle-Left: 财务关账 -->
+    <path d="M312 270 L206 270"/>
+    <circle cx="206" cy="270" r="3.5" fill="#0056b3"/>
+    <!-- Middle-Right: MRP 运算 -->
+    <path d="M488 270 L594 270"/>
+    <circle cx="594" cy="270" r="3.5" fill="#0056b3"/>
+    <!-- Bottom-Left: 仓储收发 -->
+    <path d="M332 318 L270 366 L218 366"/>
+    <circle cx="218" cy="366" r="3.5" fill="#c81e1e"/>
+    <!-- Bottom-Right: 执行协同 -->
+    <path d="M468 318 L530 366 L582 366"/>
+    <circle cx="582" cy="366" r="3.5" fill="#1a73e8"/>
+  </g>
+
+  <!-- Data flow directional nodes on middle ring -->
+  <g fill="#0056b3">
+    <circle cx="400" cy="112" r="4"/>
+    <circle cx="537" cy="191" r="4"/>
+    <circle cx="537" cy="349" r="4"/>
+    <circle cx="400" cy="428" r="4" fill="#c81e1e"/>
+    <circle cx="263" cy="349" r="4"/>
+    <circle cx="263" cy="191" r="4"/>
+  </g>
+
+  <!-- Top insight bar node -->
+  <g filter="url(#cardShadow)">
+    <rect x="272" y="34" width="256" height="46" rx="23" fill="#ffffff" stroke="#dbeafe" stroke-width="1.2"/>
+    <circle cx="298" cy="57" r="6" fill="#0056b3" opacity="0.16"/>
+    <circle cx="298" cy="57" r="3" fill="#0056b3"/>
+    <text x="410" y="62" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei','Inter',sans-serif" font-size="13.5" font-weight="600" fill="#1f2937">洞察决策 · 溯源 / 快照 / 巡检</text>
+  </g>
+  <line x1="400" y1="80" x2="400" y2="180" stroke="#0056b3" stroke-opacity="0.35" stroke-width="1.4" stroke-dasharray="3 4"/>
+
+  <!-- Bottom platform governance bar -->
+  <g filter="url(#cardShadow)">
+    <rect x="234" y="460" width="332" height="46" rx="23" fill="#004494"/>
+    <circle cx="262" cy="483" r="4" fill="#f05252"/>
+    <text x="408" y="488" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei','Inter',sans-serif" font-size="13.5" font-weight="600" fill="#ffffff">HR/IT 职责分离 · 三维资料权限 · 三语</text>
+  </g>
+  <line x1="400" y1="360" x2="400" y2="460" stroke="#004494" stroke-opacity="0.35" stroke-width="1.4" stroke-dasharray="3 4"/>
+
+  <!-- 6 Module Nodes -->
+  <!-- 01 主数据 -->
+  <g filter="url(#cardShadow)">
+    <rect x="52" y="142" width="166" height="64" rx="14" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.2"/>
+    <rect x="52" y="142" width="5" height="64" rx="2.5" fill="#0056b3"/>
+    <text x="72" y="168" font-family="'Inter',sans-serif" font-size="10.5" font-weight="700" fill="#0056b3" letter-spacing="0.06em">01 · BASIS / MM</text>
+    <text x="72" y="191" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="15" font-weight="700" fill="#1f2937">主数据与多层 BOM</text>
+  </g>
+
+  <!-- 02 接单需求 -->
+  <g filter="url(#cardShadow)">
+    <rect x="582" y="142" width="166" height="64" rx="14" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.2"/>
+    <rect x="743" y="142" width="5" height="64" rx="2.5" fill="#1a73e8"/>
+    <text x="602" y="168" font-family="'Inter',sans-serif" font-size="10.5" font-weight="700" fill="#1a73e8" letter-spacing="0.06em">02 · SD</text>
+    <text x="602" y="191" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="15" font-weight="700" fill="#1f2937">接单与需求拆解</text>
+  </g>
+
+  <!-- 03 MRP 运算 -->
+  <g filter="url(#cardShadow)">
+    <rect x="594" y="238" width="166" height="64" rx="14" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.2"/>
+    <rect x="755" y="238" width="5" height="64" rx="2.5" fill="#0056b3"/>
+    <text x="614" y="264" font-family="'Inter',sans-serif" font-size="10.5" font-weight="700" fill="#0056b3" letter-spacing="0.06em">03 · PP / MRP</text>
+    <text x="614" y="287" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="15" font-weight="700" fill="#1f2937">MRP 净算引擎</text>
+  </g>
+
+  <!-- 04 执行协同 -->
+  <g filter="url(#cardShadow)">
+    <rect x="582" y="334" width="166" height="64" rx="14" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.2"/>
+    <rect x="743" y="334" width="5" height="64" rx="2.5" fill="#1a73e8"/>
+    <text x="602" y="360" font-family="'Inter',sans-serif" font-size="10.5" font-weight="700" fill="#1a73e8" letter-spacing="0.06em">04 · SCM / MO / OSO</text>
+    <text x="602" y="383" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="15" font-weight="700" fill="#1f2937">内外协执行协同</text>
+  </g>
+
+  <!-- 05 仓储收发 -->
+  <g filter="url(#cardShadow)">
+    <rect x="52" y="334" width="166" height="64" rx="14" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.2"/>
+    <rect x="52" y="334" width="5" height="64" rx="2.5" fill="#c81e1e"/>
+    <text x="72" y="360" font-family="'Inter',sans-serif" font-size="10.5" font-weight="700" fill="#c81e1e" letter-spacing="0.06em">05 · WM</text>
+    <text x="72" y="383" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="15" font-weight="700" fill="#1f2937">仓储收发与倒扣</text>
+  </g>
+
+  <!-- 06 财务关账 -->
+  <g filter="url(#cardShadow)">
+    <rect x="40" y="238" width="166" height="64" rx="14" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.2"/>
+    <rect x="40" y="238" width="5" height="64" rx="2.5" fill="#004494"/>
+    <text x="60" y="264" font-family="'Inter',sans-serif" font-size="10.5" font-weight="700" fill="#004494" letter-spacing="0.06em">06 · FI</text>
+    <text x="60" y="287" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="15" font-weight="700" fill="#1f2937">业财一体与关账</text>
+  </g>
+
+  <!-- Central Digital Core Hub -->
+  <g filter="url(#hubShadow)">
+    <circle cx="400" cy="270" r="88" fill="url(#hubBg)" stroke="#dbeafe" stroke-width="2"/>
+    <circle cx="400" cy="270" r="76" fill="none" stroke="url(#ringGrad)" stroke-width="2.5"/>
+  </g>
+
+  <!-- Centered Lychee ERP Emblem (scaled from logo.svg) -->
+  <g transform="translate(366, 210) scale(1.7)">
+    <g transform="translate(0 0.55)">
+      <path d="M20 8C16.2 7.8 12.6 5.4 11.8 2.4C15.4 2.1 18.8 4.2 20 8Z" fill="#15803d"/>
+      <path d="M20.2 8C21.3 4.8 23.6 2.8 26.5 2.4C26.4 5.2 23.6 7.4 20.2 8Z" fill="#16a34a"/>
+      <path d="M20.4 8.5C18.1 14.3 15.8 17.6 15.8 22.6C15.8 27.6 17.8 31.1 18.5 36.8C11.1 36.2 5.4 30.1 5.4 22.6C5.4 14.7 12.1 8.5 20.4 8.5Z" fill="#c81e1e"/>
+      <path d="M9.6 15.8L12.6 17.5L12.6 21L9.6 22.7" stroke="#991b1b" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" opacity="0.55"/>
+      <path d="M9.2 24.5L12.2 26.2L11.8 29.8" stroke="#991b1b" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" opacity="0.55"/>
+      <path d="M23.2 8.8C20.9 14.6 18.6 17.9 18.6 22.6C18.6 27.3 20.6 30.8 21.3 36.7C28.8 35.9 34.6 29.9 34.6 22.6C34.6 15.4 29.6 9.7 23.2 8.8Z" fill="#0056b3"/>
+      <path d="M20.2 16.5H25.2V13.8" stroke="#ffffff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle cx="25.2" cy="13.2" r="1.7" fill="#ffffff"/>
+      <path d="M19.2 22.6H28.8" stroke="#ffffff" stroke-width="1.9" stroke-linecap="round"/>
+      <circle cx="29.4" cy="22.6" r="1.7" fill="#ffffff"/>
+      <path d="M20.4 28.6H25.4V31.1" stroke="#ffffff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle cx="25.4" cy="31.7" r="1.7" fill="#ffffff"/>
+    </g>
+  </g>
+
+  <text x="400" y="304" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="16" font-weight="800" fill="#0f172a" letter-spacing="0.06em">数字化核心</text>
+  <text x="400" y="324" text-anchor="middle" font-family="'Inter',sans-serif" font-size="10.5" font-weight="600" fill="#0056b3" letter-spacing="0.12em">DIGITAL CORE</text>
+</svg>

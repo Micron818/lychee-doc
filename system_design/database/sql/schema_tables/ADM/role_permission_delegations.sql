@@ -13,7 +13,7 @@ CREATE TABLE lychee_erp.role_permission_delegations
 	start_date timestamp without time zone NOT NULL,
 	end_date timestamp without time zone NOT NULL,
 	reason text NULL,
-	status_option_id bigint NULL,
+	active_status varchar(20) NOT NULL DEFAULT 'ACTIVE',    -- ACTIVE, INACTIVE
 	created_at timestamp without time zone NULL   DEFAULT CURRENT_TIMESTAMP,
 	updated_at timestamp without time zone NULL   DEFAULT CURRENT_TIMESTAMP,
 	created_by bigint NULL,
@@ -37,9 +37,6 @@ CREATE INDEX idx_role_permission_delegations_role_permission ON lychee_erp.role_
 CREATE INDEX idx_role_permission_delegations_delegator ON lychee_erp.role_permission_delegations (delegator_id ASC)
 ;
 
-CREATE INDEX idx_role_permission_delegations_status_option ON lychee_erp.role_permission_delegations (status_option_id ASC)
-;
-
 ALTER TABLE lychee_erp.role_permission_delegations ADD CONSTRAINT fk_role_permission_delegations_tenant
 	FOREIGN KEY (tenant_id) REFERENCES lychee_erp.tenants (id) ON DELETE No Action ON UPDATE No Action
 ;
@@ -56,10 +53,6 @@ ALTER TABLE lychee_erp.role_permission_delegations ADD CONSTRAINT fk_role_permis
 	FOREIGN KEY (role_permission_id) REFERENCES lychee_erp.role_permissions (id) ON DELETE No Action ON UPDATE No Action
 ;
 
-ALTER TABLE lychee_erp.role_permission_delegations ADD CONSTRAINT fk_role_permission_delegations_status_option
-	FOREIGN KEY (status_option_id) REFERENCES lychee_erp.option_values (id) ON DELETE No Action ON UPDATE No Action
-;
-
 ALTER TABLE lychee_erp.role_permission_delegations ADD CONSTRAINT fk_role_permission_delegations_created_by
 	FOREIGN KEY (created_by) REFERENCES lychee_erp.users (id) ON DELETE No Action ON UPDATE No Action
 ;
@@ -68,4 +61,6 @@ ALTER TABLE lychee_erp.role_permission_delegations ADD CONSTRAINT fk_role_permis
 	FOREIGN KEY (updated_by) REFERENCES lychee_erp.users (id) ON DELETE No Action ON UPDATE No Action
 ;
 
- 
+COMMENT ON COLUMN lychee_erp.role_permission_delegations.active_status
+	IS 'ACTIVE, INACTIVE'
+;

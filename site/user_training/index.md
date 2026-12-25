@@ -28,14 +28,14 @@
 | 文档 | 场景 |
 |------|------|
 | [主数据就绪](./zh/03-process-playbooks/PB-01-master-data-ready.md) | 公司、工厂、物料、客户与供应商 |
-| [销售出货](./zh/03-process-playbooks/PB-02-sales-to-delivery.md) | 销售订单到出货 |
+| [销售出货](./zh/03-process-playbooks/PB-02-sales-to-delivery.md) | 销售订单、交货单到销售交货领料 |
 | [采购入库与应付](./zh/03-process-playbooks/PB-03-procure-to-pay.md) | 下单、收货到应付 |
 | [计划到生产回馈](./zh/03-process-playbooks/PB-04-mrp-to-production.md) | 用料清单、需求计划、工单与产量回馈 |
 | [库存与财务关账](./zh/03-process-playbooks/PB-05-period-close.md) | 库存期末与成本、会计期间 |
 | [导出与打印](./zh/03-process-playbooks/PB-06-export-and-print.md) | 供应商 Excel、订购单打印、导出中心 |
 | [导入中心](./zh/03-process-playbooks/PB-07-import-center.md) | 下载模板、上传、跟踪导入结果 |
-| [委外闭环](./zh/03-process-playbooks/PB-08-outsource-loop.md) | 委外下单、发料、回货 |
-| [库存盘点](./zh/03-process-playbooks/PB-09-physical-inventory.md) | 实盘、差异、再关账 |
+| [委外闭环](./zh/03-process-playbooks/PB-08-outsource-loop.md) | 委外下单、调拨发料、回货 |
+| [库存盘点](./zh/03-process-playbooks/PB-09-physical-inventory.md) | 生成明细、实盘、过账、再关账 |
 | [销货到收款](./zh/03-process-playbooks/PB-10-order-to-cash.md) | 出货、开票到收款 |
 
 ## 其他

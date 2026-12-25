@@ -6,15 +6,19 @@
 
 | 缩写 | 中文 | 越南文 | 说明 |
 |------|------|--------|------|
+| SFO | 预告订单 | | Sales Forecast。计划需求；不能交货、不能开票 |
 | SO | 销售订单 | | Sales Order |
 | DN | 交货单 | | 系统作业单据（Outbound Delivery）。打印件标题为 **送货单**（英文 Delivery Note） |
 | FO | 工厂订单 | | Factory Order |
 | PR | 采购申请 | | 仅内部手工请购；原物料不经 PR |
 | PO | 采购订单 | | 三种诞生方式：MRP / 采购申请 / 手工 |
 | OSO | 委外加工订单 | | Outsource Order（界面用 OSO，非 OO） |
-| GR | 收货单 | | Goods Receipt |
-| SI | 库存领料 | | Stock Issue |
-| ST | 库存调拨 | | Stock Transfer |
+| GR | 收货单 | | Goods Receipt。类型含采购收货、委外收货、杂项收货 |
+| PRT | 采购退货 | | Purchase Return。从已过账采购收货退回 |
+| CRT | 客户退货 | | Customer Return。从已过账销售交货领料退回 |
+| SI | 库存领料 | | Stock Issue。含生产领料、销售交货等类型 |
+| SIR | 退料单 | | Stock Issue Return。从原领料退回 |
+| ST | 库存调拨 | | Stock Transfer。委外发料用「委外调拨」 |
 | PI | 库存盘点 | | Physical Inventory |
 | BOM | 物料清单 | | Bill of Materials |
 | MRP | 物料需求计划 | | Material Requirements Planning |
