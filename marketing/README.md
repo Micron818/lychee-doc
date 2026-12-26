@@ -13,6 +13,7 @@
 | [`03-系统核心价值.md`](./03-系统核心价值.md) | **第一阶段核心产出**：中文系统核心价值 **V1.0 定稿**（挑战与价值 / 全景蓝图 / 六大能力 / 九大模块 / 平台治理与资料安全） | 已定稿 |
 | [`deck/outline.md`](./deck/outline.md) | **简报版**（16:9，12 页）逐页大纲 | 已同步 V1.0 |
 | [`deck/deck.html`](./deck/deck.html) | **简报版**排版源（HTML/CSS `@page`）与导出成品 `Lychee-ERP-简报-16x9.pdf` | 已出稿 |
+| [`video/`](./video/) | **简报配套视频**（Remotion 16:9 工程，复用 `assets/`，支持音频驱动切页与 TTS 配音脚本） | 已搭建 |
 | [`brochure/outline.md`](./brochure/outline.md) | **纸本印刷版**（A4 竖版 12P 对开画册）逐页大纲 | 已同步 V1.0 |
 | [`brochure/brochure.html`](./brochure/brochure.html) | **画册版**排版源（HTML/CSS `@page`）与导出成品 `Lychee-ERP-画册-A4-12P.pdf` | 已出稿 |
 | [`assets/`](./assets/) | 16 张高分 PNG 截图 + 抽象「数字化核心」矢量主图 `digital-core-hero.svg` | 已就绪 |

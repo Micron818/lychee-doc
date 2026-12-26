@@ -1,0 +1,31 @@
+{
+  "name": "lychee-deck-video",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Lychee ERP 16:9 简报配套宣传视频（Remotion 可维护工程）",
+  "scripts": {
+    "sync-assets": "node scripts/sync-assets.mjs",
+    "tts": "node scripts/generate-tts.mjs",
+    "prestudio": "node scripts/sync-assets.mjs",
+    "studio": "remotion studio",
+    "prebuild": "node scripts/sync-assets.mjs",
+    "build": "remotion bundle",
+    "prerender": "node scripts/sync-assets.mjs",
+    "render": "remotion render LycheeDeckVideo out/lychee-erp-deck-1080p.mp4",
+    "render:preview": "remotion render LycheeDeckVideo out/lychee-erp-preview.mp4 --scale=0.5 --crf=28",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@remotion/cli": "^4.0.280",
+    "@remotion/transitions": "^4.0.280",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "remotion": "^4.0.280"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "@types/react": "^18.3.1",
+    "@types/react-dom": "^18.3.1",
+    "typescript": "^5.7.0"
+  }
+}
