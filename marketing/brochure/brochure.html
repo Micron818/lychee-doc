@@ -158,20 +158,28 @@
       padding: 1.5mm 4mm; border-radius: 99px;
     }
     .cover-hero {
-      margin: 6mm 0;
+      margin: 2mm 0;
       text-align: center;
     }
     .cover-hero img {
       width: 100%;
-      max-height: 118mm;
+      max-height: 126mm;
       object-fit: contain;
     }
+    .cover-eyebrow {
+      font-family: 'Inter', 'PingFang SC', sans-serif;
+      font-size: 13pt;
+      font-weight: 700;
+      color: #475569;
+      letter-spacing: 0.03em;
+      margin-bottom: 2mm;
+    }
     .cover-bottom h1 {
-      font-size: 27pt;
+      font-size: 29pt;
       font-weight: 800;
-      line-height: 1.24;
+      line-height: 1.22;
       color: var(--ink);
-      margin-bottom: 3mm;
+      margin-bottom: 3.5mm;
     }
     .cover-bottom h1 span { color: var(--blue); }
     .cover-bottom .sub {
@@ -183,6 +191,11 @@
       display: flex; justify-content: space-between; align-items: center;
       padding-top: 4mm; border-top: 0.4mm solid #cbd5e1;
       font-size: 9.2pt; color: #475569;
+    }
+    .cover-meta a {
+      color: var(--blue-dark);
+      text-decoration: none;
+      font-weight: 600;
     }
 
     /* TOC P2 */
@@ -339,11 +352,12 @@
       <img src="../assets/digital-core-hero.svg" alt="数字化核心" />
     </div>
     <div class="cover-bottom">
-      <h1>Lychee ERP —<br/>构建您企业的<span>数字化核心</span></h1>
+      <div class="cover-eyebrow">Lychee ERP —</div>
+      <h1>构建您企业的<span>数字化核心</span></h1>
       <p class="sub">连接组织、业务与财务的一体化系统</p>
       <div class="cover-meta tabular">
-        <span>lycheetech.com</span>
-        <span>contact@lycheetech.com</span>
+        <a href="https://lycheetech.com">lycheetech.com</a>
+        <a href="mailto:contact@lycheetech.com">contact@lycheetech.com</a>
       </div>
     </div>
   </section>
