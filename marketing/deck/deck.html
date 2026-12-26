@@ -252,12 +252,12 @@
       flex: 1;
       display: flex;
       flex-direction: column;
-      gap: 4.5mm;
+      gap: 3.5mm;
       justify-content: center;
     }
     .bp-layer {
       border-radius: 3.5mm;
-      padding: 5.5mm 7mm;
+      padding: 4.2mm 6mm;
       border: 0.3mm solid var(--line);
     }
     .bp-top {
@@ -275,26 +275,30 @@
       border-color: var(--blue-dark);
     }
     .bp-label {
-      font-size: 10pt;
+      font-size: 9.8pt;
       font-weight: 800;
       color: var(--blue);
-      margin-bottom: 3mm;
+      margin-bottom: 2.5mm;
       letter-spacing: 0.04em;
     }
     .bp-bot .bp-label { color: #bfdbfe; }
     .bp-pills {
       display: flex;
-      flex-wrap: wrap;
-      gap: 3mm;
+      flex-wrap: nowrap;
+      justify-content: space-between;
+      gap: 2.5mm;
     }
     .bp-pill {
+      flex: 1 1 auto;
+      text-align: center;
       background: #ffffff;
       border: 0.3mm solid #cbd5e1;
       border-radius: 2mm;
-      padding: 2mm 3.8mm;
-      font-size: 9.8pt;
+      padding: 1.8mm 2.8mm;
+      font-size: 9.1pt;
       font-weight: 600;
       color: var(--ink);
+      white-space: nowrap;
     }
     .bp-bot .bp-pill {
       background: rgba(255, 255, 255, 0.12);
@@ -464,23 +468,22 @@
     .mod-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 5mm;
-      flex: 1;
+      gap: 3.5mm;
     }
     .mod-group {
       background: var(--soft);
       border: 0.3mm solid var(--line);
-      border-radius: 3.2mm;
-      padding: 4.5mm 5.5mm;
+      border-radius: 3mm;
+      padding: 3.2mm 4.5mm;
       display: flex;
       flex-direction: column;
-      gap: 3mm;
+      gap: 2mm;
     }
     .mod-group-title {
-      font-size: 11pt;
+      font-size: 10.5pt;
       font-weight: 800;
       color: var(--blue-dark);
-      padding-bottom: 1.8mm;
+      padding-bottom: 1.3mm;
       border-bottom: 0.5mm solid #bfdbfe;
       display: flex;
       align-items: center;
@@ -490,8 +493,8 @@
     .mod-item {
       background: #ffffff;
       border: 0.3mm solid #e2e8f0;
-      border-radius: 2.2mm;
-      padding: 2.8mm 3.6mm;
+      border-radius: 2mm;
+      padding: 2.1mm 3.2mm;
     }
     .mod-item-head {
       display: flex;
@@ -601,27 +604,56 @@
       margin-bottom: 8mm;
     }
     .end-links {
-      display: flex;
-      flex-direction: column;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
       gap: 3.5mm;
+      max-width: 162mm;
     }
     .end-link {
-      background: rgba(255, 255, 255, 0.11);
+      background: rgba(255, 255, 255, 0.10);
       border: 0.3mm solid rgba(255, 255, 255, 0.22);
-      border-radius: 2.5mm;
-      padding: 3.5mm 5mm;
+      border-radius: 3mm;
+      padding: 3.6mm 4.8mm;
       display: flex;
-      align-items: center;
-      justify-content: space-between;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 1.2mm;
       font-size: 10.5pt;
     }
-    .end-link .lbl { color: #bfdbfe; font-size: 9pt; }
-    .end-link a, .end-link strong { color: #ffffff; text-decoration: none; font-weight: 700; }
+    .end-link.primary {
+      grid-column: 1 / -1;
+      background: rgba(255, 255, 255, 0.16);
+      border-color: rgba(255, 255, 255, 0.36);
+      border-left: 1.3mm solid #fde68a;
+      padding: 4mm 5mm;
+    }
+    .end-link .lbl {
+      color: #bfdbfe;
+      font-size: 8.6pt;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+    }
+    .end-link.primary .lbl { color: #fde68a; }
+    .end-link a, .end-link strong {
+      color: #ffffff;
+      text-decoration: none;
+      font-weight: 700;
+      font-family: 'Inter', 'PingFang SC', sans-serif;
+      font-size: 11.2pt;
+    }
+    .end-link.primary a { font-size: 12.2pt; }
+    .end-link-note {
+      font-size: 8pt;
+      color: #dbeafe;
+      line-height: 1.45;
+      margin-top: 0.5mm;
+    }
     .end-note {
-      margin-top: 3mm;
+      margin-top: 3.5mm;
       font-size: 8.6pt;
       color: #cbd5e1;
       line-height: 1.45;
+      max-width: 162mm;
     }
     .qr-card {
       background: #ffffff;
@@ -743,10 +775,10 @@
         <div class="bp-layer bp-top">
           <div class="bp-label">顶层 · 洞察与决策输出（资料准、看得清、出得准）</div>
           <div class="bp-pills">
-            <span class="bp-pill">全链路溯源（10 类单据双向穿透）</span>
-            <span class="bp-pill">MRP 运算解释与冻结快照</span>
-            <span class="bp-pill">管理监测（健康巡检 / 生产日进度）</span>
-            <span class="bp-pill">双模式工单进度报表（齐套率/欠料项数）</span>
+            <span class="bp-pill">全链路溯源（10 类单据）</span>
+            <span class="bp-pill">MRP 解释与冻结快照</span>
+            <span class="bp-pill">健康巡检 / 生产日进度</span>
+            <span class="bp-pill">双模式工单进度报表</span>
             <span class="bp-pill">GR/IR 余额分析</span>
             <span class="bp-pill">高清 PDF 单据导出</span>
           </div>
@@ -789,11 +821,11 @@
         <div class="bp-layer bp-bot">
           <div class="bp-label">底层 · 平台治理与支撑（管得住、延展强）</div>
           <div class="bp-pills">
-            <span class="bp-pill">多公司 / 多工厂 / 多租户隔离</span>
-            <span class="bp-pill">HR / IT 职责分离与三大防自提权硬防线</span>
-            <span class="bp-pill">公司 / 工厂 / 仓库三维资料权限</span>
-            <span class="bp-pill">中 / 英 / 越三语切换</span>
-            <span class="bp-pill">导入 / 导出中心</span>
+            <span class="bp-pill">多公司/多工厂</span>
+            <span class="bp-pill">HR/IT 职责分离与防自提权</span>
+            <span class="bp-pill">公司/工厂/仓库三维资料权限</span>
+            <span class="bp-pill">中/英/越三语切换</span>
+            <span class="bp-pill">导入/导出中心</span>
             <span class="bp-pill">关键状态操作记录</span>
           </div>
         </div>
@@ -1031,7 +1063,7 @@
       <span class="brand-mini"><img src="../../site/public/images/logo.svg" width="16" height="16" alt="" />Lychee ERP</span>
     </div>
     <h2>专业单据输出与多语言界面</h2>
-    <p class="lead">HTML5/Chromium 高清 PDF 引擎直出规范单据；界面原生支持中 / 英 / 越三语切换，关键单据支持双语排版。</p>
+    <p class="lead">高清 PDF 单据引擎直出规范单据；界面原生支持中 / 英 / 越三语切换，关键单据支持双语排版。</p>
     <div class="slide-content">
       <div class="img-grid-3">
         <div class="shot-frame contain">
@@ -1084,11 +1116,11 @@
           </div>
           <div class="mod-item">
             <div class="mod-item-head"><span class="mod-code">RPT</span><span class="mod-name">报表中心</span></div>
-            <div class="mod-desc">导入/导出中心、管理监测（健康巡检 / 生产日进度）、HTML5/Chromium 高清 PDF 引擎。</div>
+            <div class="mod-desc">导入/导出中心、管理监测（健康巡检 / 生产日进度）、高清 PDF 单据引擎。</div>
           </div>
           <div class="mod-item">
             <div class="mod-item-head"><span class="mod-code">ADM</span><span class="mod-name">系统管理</span></div>
-            <div class="mod-desc">用户/角色/菜单/权限、授权时效与防自提权、三维资料权限范围、租户与系统选项。</div>
+            <div class="mod-desc">用户/角色/菜单/权限、授权时效与防自提权、三维资料权限范围、系统选项。</div>
           </div>
         </div>
         <div class="mod-group" style="grid-column: 1 / -1;">
@@ -1140,11 +1172,11 @@
           </ul>
         </div>
         <div class="gov-card">
-          <h3>三维资料权限与租户隔离</h3>
+          <h3>三维资料权限与动作校验</h3>
           <ul>
             <li>按<strong>公司 / 工厂 / 仓库</strong>三维精细限定可访问范围（全部或指定清单）。</li>
             <li>由后端查询与接口层自动拦截，越权访问直接拒绝，而非前端隐藏按钮。</li>
-            <li>租户级数据隔离，精细覆盖菜单可见及新建/修改/审核/过账/冲销/作废/导入导出等动作码。</li>
+            <li>系统接口默认要求显式校验，精细覆盖菜单可见及新建/修改/审核/过账/冲销/作废/导入导出等动作码。</li>
           </ul>
         </div>
         <div class="gov-card bright">
@@ -1178,9 +1210,10 @@
         <h2 class="end-title">开启企业数字化核心之旅</h2>
         <p class="end-sub">严谨架构 · 持续打磨 · 长期同行<br/>欢迎在线体验完整业务闭环，或扫码预约沟通演示。</p>
         <div class="end-links">
-          <div class="end-link">
-            <span class="lbl">在线演示环境</span>
-            <a href="https://footwear-demo.lycheetech.com">footwear-demo.lycheetech.com</a>
+          <div class="end-link primary">
+            <span class="lbl">在线演示环境（主体验入口）</span>
+            <a href="https://footwear-demo.lycheetech.com">footwear-demo.lycheetech.com ↗</a>
+            <span class="end-link-note">预置虚构鞋业示例数据（多维变体、销售订单、MRP、委外加工、库存分配与财务核销），仅用于体验完整业务闭环，与任何真实企业数据无关。</span>
           </div>
           <div class="end-link">
             <span class="lbl">产品官网</span>
@@ -1191,7 +1224,6 @@
             <a href="mailto:contact@lycheetech.com">contact@lycheetech.com</a>
           </div>
         </div>
-        <p class="end-note">说明：在线演示环境预置虚构鞋业示例数据（多维变体、销售订单、MRP、委外加工、库存分配与财务核销），仅用于体验完整业务闭环，与任何真实企业数据无关。</p>
       </div>
       <div class="qr-card">
         <img src="../../site/public/images/wechat-qr.png" alt="微信扫码联系" />
