@@ -66,7 +66,7 @@
 
 同一个浏览器同时打开正式站和测试站时，两边共用这一台 Keycloak 的会话。前端 `monitorSession` 发现会话被登出后会跳转登录。在测试站退出，正式站已打开的页面会跟着跳到登录页，未保存的表单会丢失。本篇仍用一个 client `lychee-erp-web`。以后若要按 `azp` 隔开两台站的 token，可在同一 realm 另建 public client，backend 已按 `KEYCLOAK_CLIENT_ID` 校验 `azp`，本篇不改。
 
-从测试站打开个人中心时，账号页在正式 issuer 上，并带上测试站的 `appHome`。`kimhiephoa` 是存量 realm，Account theme 须已是 `lychee`，页眉返回链接才回到 `appHome`。仍是默认主题时，链接回到正式站。Keycloak 的 `+` 只从带路径的合法重定向推导登出回跳，盖不住站点根路径，所以登出回跳要显式写上正式站和测试站的根地址。
+从测试站打开个人中心时，账号页在正式 issuer 上，并带上测试站的 `appHome`。`kimhiephoa` 是存量 realm，Account theme 须已是 `lychee`，页眉返回链接才回到 `appHome`。仍是默认主题时，链接回到正式站。Login theme 也须是 `lychee`，测试站跳到正式 issuer 的登录页时，浏览器图标才是荔枝图标。Keycloak 的 `+` 只从带路径的合法重定向推导登出回跳，盖不住站点根路径，所以登出回跳要显式写上正式站和测试站的根地址。
 
 脚本不核对此处的 `STACK_ID` 与 `ISSUER_HOST`。`ISSUER_HOST` 写成另一台 Keycloak 时，配置仍会生成。登录要那台 Keycloak 的 client 已登记本机 Host 的回调，并且该主机的 DNS 指向正在运行的 Keycloak。
 
@@ -219,6 +219,7 @@ mem_limit: ${PDF_MEM_LIMIT:-1536m}
 ## 7. 实施清单
 
 - [x] 正式 realm `kimhiephoa` 的 client `lychee-erp-web` 登记测试站的回调、登出和 Web Origin。登出回跳显式包含 `https://khh.lycheetech.com` 与 `https://khh-test.lycheetech.com`，不用 `+` 代替根路径。Account theme 确认为 `lychee`。以后每加一个要登录该 realm 的 Host，只在这台 Keycloak 的 client 上登记对应三项，并核对登出回跳是该 Host 的根地址。
+- [ ] 正式 realm `kimhiephoa` 与 `demo` 的 Login theme 改为 `lychee`。主题文件随 infra 发布到含 `keycloak` 的栈后，登录页浏览器图标才换成荔枝图标。
 - [x] `.env.example` 增加 `COMPOSE_PROFILES` 与 `COMPOSE_FILE` 的说明。`COMPOSE_PROFILES` 键必须存在，值可以为空，不允许空白字符，名字只能是 `keycloak`、`pdf`。`COMPOSE_FILE` 固定为 `docker-compose.yml:docker-compose.issuer.yml`。列出可选的 `KEYCLOAK_MEM_LIMIT`、`BACKEND_MEM_LIMIT`、`FRONTEND_MEM_LIMIT`、`NGINX_MEM_LIMIT`、`PDF_MEM_LIMIT`。不增加 `ISSUER_MODE`，不写配对表。`khh-test` 的 `.env` 写成 §3。`khh-prod`、`demo` 按 §1 与 §6 写 `COMPOSE_PROFILES`。
 - [x] `.gitignore` 增加 `deploy/docker-compose.issuer.yml`。
 - [x] `read-env.sh` 提供 `COMPOSE_PROFILES` 的解析，按 §3 拒绝空白、未知名字和重复。`render-stack-config.sh`、`deploy-service.sh`、`restore_from_oss.sh`、`backup_to_oss.sh` 都调用它。
