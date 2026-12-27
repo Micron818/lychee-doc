@@ -7,3 +7,5 @@ marketing/video/build/
 marketing/video/public/assets/
 marketing/video/public/audio/
 marketing/video/.remotion/
+marketing/video/.env
+

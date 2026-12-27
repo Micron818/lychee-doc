@@ -17,29 +17,48 @@ pnpm render             # 导出 1080p 正式 MP4 到 out/lychee-erp-deck-1080p.
 
 ## 生成配音与字幕（可选）
 
+本机参数写在 `.env`（不入库）。先复制模板再填写：
+
+```bash
+cp .env.example .env
+```
+
+`pnpm tts` 会读取 `.env`。命令行里临时设置的同名变量优先于文件。带空格或括号的值必须加引号，例如 `MINIMAX_VOICE_ID="Chinese (Mandarin)_Reliable_Executive"`。
+
 ### 方式 1：Edge TTS（免费、快速试看）
 
 ```bash
 pip install edge-tts
-TTS_PROVIDER=edge EDGE_VOICE=zh-CN-YunxiNeural pnpm tts
+# .env 中设置 TTS_PROVIDER=edge
+pnpm tts
 pnpm render
 ```
 
 ### 方式 2：MiniMax 语音（推荐中文商务正式版）
 
-```bash
-# 国内开放平台 (platform.minimaxi.com)
-TTS_PROVIDER=minimax MINIMAX_API_KEY=<your-key> MINIMAX_VOICE_ID=male-qn-jingying pnpm tts
+在 `.env` 中填写：
 
-# 国际开放平台 (platform.minimax.io) 需显式指定域名
-TTS_PROVIDER=minimax MINIMAX_ENDPOINT=https://api.minimax.io/v1/t2a_v2 MINIMAX_API_KEY=<your-key> MINIMAX_VOICE_ID=male-qn-jingying pnpm tts
+```bash
+TTS_PROVIDER=minimax
+MINIMAX_ENDPOINT=https://api.minimax.cn/v1/t2a_v2
+MINIMAX_API_KEY=<your-key>
+MINIMAX_MODEL=speech-2.8-hd
+MINIMAX_VOICE_ID="Chinese (Mandarin)_Reliable_Executive"
+```
+
+国际开放平台把 `MINIMAX_ENDPOINT` 换成 `https://api.minimax.io/v1/t2a_v2`。然后：
+
+```bash
+pnpm tts
 pnpm render
 ```
 
 ### 方式 3：ElevenLabs（推荐英/越/多语言版本）
 
+在 `.env` 中设置 `TTS_PROVIDER=elevenlabs`、`ELEVENLABS_API_KEY` 与 `ELEVENLABS_VOICE_ID`，然后：
+
 ```bash
-TTS_PROVIDER=elevenlabs ELEVENLABS_API_KEY=<your-key> ELEVENLABS_VOICE_ID=<voice-id> pnpm tts
+pnpm tts
 pnpm render
 ```
 
@@ -47,6 +66,8 @@ pnpm render
 - `public/audio/p01.mp3` ～ `p12.mp3`
 - `src/data/audio-manifest.json`（驱动 Remotion 自动匹配每页时长）
 - `out/captions.srt`（外挂字幕文件，可直接上传 B 站 / YouTube / 微信视频号）
+
+启动日志会打印当前 `provider`、音色和模型，不会打印 API Key。
 
 ## 扩展与维护
 

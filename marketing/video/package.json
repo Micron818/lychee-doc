@@ -5,7 +5,7 @@
   "description": "Lychee ERP 16:9 简报配套宣传视频（Remotion 可维护工程）",
   "scripts": {
     "sync-assets": "node scripts/sync-assets.mjs",
-    "tts": "node scripts/generate-tts.mjs",
+    "tts": "node --env-file-if-exists=.env scripts/generate-tts.mjs",
     "prestudio": "node scripts/sync-assets.mjs",
     "studio": "remotion studio",
     "prebuild": "node scripts/sync-assets.mjs",

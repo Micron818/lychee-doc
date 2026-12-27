@@ -7,10 +7,11 @@
  *   3. elevenlabs：需要 ELEVENLABS_API_KEY 与 ELEVENLABS_VOICE_ID
  *
  * 用法：
- *   node scripts/generate-tts.mjs
- *   TTS_PROVIDER=edge EDGE_VOICE=zh-CN-YunxiNeural node scripts/generate-tts.mjs
- *   TTS_PROVIDER=minimax MINIMAX_API_KEY=xxx node scripts/generate-tts.mjs
- *   TTS_PROVIDER=elevenlabs ELEVENLABS_API_KEY=xxx ELEVENLABS_VOICE_ID=xxx node scripts/generate-tts.mjs
+ *   复制 .env.example 为 .env 并填写本机参数后执行 pnpm tts
+ *   命令行环境变量优先于 .env
+ *   TTS_PROVIDER=edge EDGE_VOICE=zh-CN-YunxiNeural pnpm tts
+ *   TTS_PROVIDER=minimax pnpm tts
+ *   TTS_PROVIDER=elevenlabs pnpm tts
  */
 import { execFileSync } from 'node:child_process';
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
@@ -23,6 +24,11 @@ const narrationPath = path.join(videoRoot, 'src', 'data', 'narration.ts');
 const manifestPath = path.join(videoRoot, 'src', 'data', 'audio-manifest.json');
 const audioDir = path.join(videoRoot, 'public', 'audio');
 const outDir = path.join(videoRoot, 'out');
+const envPath = path.join(videoRoot, '.env');
+
+if (existsSync(envPath)) {
+  process.loadEnvFile(envPath);
+}
 
 mkdirSync(audioDir, { recursive: true });
 mkdirSync(outDir, { recursive: true });
@@ -165,7 +171,7 @@ async function synthesizeMiniMax(text, outPath) {
       code === 1004
         ? '\n提示：1004 通常是国内站/国际站域名不匹配或 Key 无效。' +
           '\n- 国际站 (platform.minimax.io) 请加：MINIMAX_ENDPOINT=https://api.minimax.io/v1/t2a_v2' +
-          '\n- 国内站 (platform.minimaxi.com) 请用：MINIMAX_ENDPOINT=https://api.minimaxi.com/v1/t2a_v2'
+          '\n- 国内站 (platform.minimaxi.com) 请用：MINIMAX_ENDPOINT=https://api.minimaxi.cn/v1/t2a_v2'
         : '';
     throw new Error(
       `MiniMax TTS error (${code}): ${msg}` +
@@ -206,6 +212,29 @@ async function synthesizeElevenLabs(text, outPath) {
   writeFileSync(outPath, Buffer.from(await res.arrayBuffer()));
 }
 
+function logProviderConfig(provider) {
+  if (provider === 'minimax') {
+    const endpoint = (process.env.MINIMAX_ENDPOINT || 'https://api.minimaxi.com/v1/t2a_v2').trim();
+    const model = process.env.MINIMAX_MODEL || 'speech-02-hd';
+    const voiceId = process.env.MINIMAX_VOICE_ID || 'male-qn-jingying';
+    console.log(`  endpoint=${endpoint}`);
+    console.log(`  model=${model}`);
+    console.log(`  voice_id=${voiceId}`);
+    return;
+  }
+  if (provider === 'elevenlabs') {
+    const modelId = process.env.ELEVENLABS_MODEL_ID || 'eleven_multilingual_v2';
+    const voiceId = process.env.ELEVENLABS_VOICE_ID || '';
+    console.log(`  model=${modelId}`);
+    console.log(`  voice_id=${voiceId || '(missing)'}`);
+    return;
+  }
+  const voice = process.env.EDGE_VOICE || 'zh-CN-YunxiNeural';
+  const rate = process.env.EDGE_RATE || '+0%';
+  console.log(`  voice=${voice}`);
+  console.log(`  rate=${rate}`);
+}
+
 function formatSrtTime(sec) {
   const ms = Math.round(sec * 1000);
   const h = String(Math.floor(ms / 3600000)).padStart(2, '0');
@@ -225,6 +254,10 @@ async function run() {
   let timelineSec = 0;
 
   console.log(`Generating TTS for ${entries.length} slides using provider="${provider}"...`);
+  if (existsSync(envPath)) {
+    console.log(`  loaded ${envPath}`);
+  }
+  logProviderConfig(provider);
 
   for (let i = 0; i < entries.length; i++) {
     const { id, script } = entries[i];
