@@ -28,7 +28,11 @@ pnpm render
 ### 方式 2：MiniMax 语音（推荐中文商务正式版）
 
 ```bash
+# 国内开放平台 (platform.minimaxi.com)
 TTS_PROVIDER=minimax MINIMAX_API_KEY=<your-key> MINIMAX_VOICE_ID=male-qn-jingying pnpm tts
+
+# 国际开放平台 (platform.minimax.io) 需显式指定域名
+TTS_PROVIDER=minimax MINIMAX_ENDPOINT=https://api.minimax.io/v1/t2a_v2 MINIMAX_API_KEY=<your-key> MINIMAX_VOICE_ID=male-qn-jingying pnpm tts
 pnpm render
 ```
 

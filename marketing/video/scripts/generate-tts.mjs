@@ -129,11 +129,16 @@ async function synthesizeEdge(text, outPath) {
 }
 
 async function synthesizeMiniMax(text, outPath) {
-  const apiKey = process.env.MINIMAX_API_KEY;
+  const rawKey = (process.env.MINIMAX_API_KEY || '').trim();
+  const apiKey = rawKey.replace(/^Bearer\s+/i, '').trim();
   if (!apiKey) throw new Error('MINIMAX_API_KEY is required for TTS_PROVIDER=minimax');
   const voiceId = process.env.MINIMAX_VOICE_ID || 'male-qn-jingying';
   const model = process.env.MINIMAX_MODEL || 'speech-02-hd';
-  const endpoint = process.env.MINIMAX_ENDPOINT || 'https://api.minimaxi.com/v1/t2a_v2';
+  const baseEndpoint = (process.env.MINIMAX_ENDPOINT || 'https://api.minimaxi.com/v1/t2a_v2').trim();
+  const groupId = (process.env.MINIMAX_GROUP_ID || '').trim();
+  const endpoint = groupId
+    ? `${baseEndpoint}${baseEndpoint.includes('?') ? '&' : '?'}GroupId=${encodeURIComponent(groupId)}`
+    : baseEndpoint;
 
   const res = await fetch(endpoint, {
     method: 'POST',
@@ -153,6 +158,21 @@ async function synthesizeMiniMax(text, outPath) {
     throw new Error(`MiniMax TTS failed (${res.status}): ${await res.text()}`);
   }
   const data = await res.json();
+  if (data?.base_resp && data.base_resp.status_code !== 0) {
+    const code = data.base_resp.status_code;
+    const msg = data.base_resp.status_msg || '';
+    const hint =
+      code === 1004
+        ? '\n提示：1004 通常是国内站/国际站域名不匹配或 Key 无效。' +
+          '\n- 国际站 (platform.minimax.io) 请加：MINIMAX_ENDPOINT=https://api.minimax.io/v1/t2a_v2' +
+          '\n- 国内站 (platform.minimaxi.com) 请用：MINIMAX_ENDPOINT=https://api.minimaxi.com/v1/t2a_v2'
+        : '';
+    throw new Error(
+      `MiniMax TTS error (${code}): ${msg}` +
+        `\n[诊断] endpoint=${baseEndpoint} | keyLength=${apiKey.length} | keyPrefix=${apiKey.slice(0, 6)}... | hasGroupId=${Boolean(groupId)}` +
+        hint,
+    );
+  }
   const hexAudio = data?.data?.audio;
   if (!hexAudio) {
     throw new Error(`MiniMax TTS returned no audio payload: ${JSON.stringify(data)}`);
