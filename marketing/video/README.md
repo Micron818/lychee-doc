@@ -4,6 +4,7 @@
 
 - **单一素材源**：运行 `studio` / `build` / `render` 时会自动执行 `scripts/sync-assets.mjs`，从 `../assets/` 与 `../../site/public/images/` 同步图片与 SVG 到 `public/assets/`（不入库）。
 - **音频驱动切页**：`src/data/narration.ts` 集中维护 12 页口播文案与字幕；运行 `scripts/generate-tts.mjs` 生成 `public/audio/p01.mp3`～`p12.mp3` 后，会自动写入实测时长到 `src/data/audio-manifest.json`，Remotion 按每页音频真实长度自动切页并挂载音轨。未生成音频时按默认时长顺畅预览/渲染。
+- **讲解跟随高亮**：同文件里的 `beats` 按口播短句分配该页时长，讲到哪一块就突出对应卡片或截图，其余区块略微压暗。
 
 ## 常用命令（在 `marketing/video` 目录执行）
 
@@ -74,6 +75,6 @@ pnpm render
 
 ## 扩展与维护
 
-- **改文案 / 字幕**：编辑 `src/data/narration.ts`，重跑 `pnpm tts` 即可。
+- **改文案 / 字幕 / 讲解高亮**：编辑 `src/data/narration.ts` 的 `script` 与 `beats`，重跑 `pnpm tts` 即可。`beats[].cue` 应能在口播稿里按顺序对上。
 - **单页调整画面**：在 `src/scenes/PXX*.tsx` 修改，可在 Studio 左侧 `Slides/` 文件夹里单独预览该页。
 - **更新产品截图**：只需重跑上层的 `node marketing/scripts/capture-showcase.mjs`，再 `pnpm render` 即可自动同步最新截图。

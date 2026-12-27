@@ -1,5 +1,6 @@
 import type React from 'react';
 import { SlideFrame } from '../components/SlideFrame';
+import { FocusWrap } from '../components/FocusHighlight';
 import { PopCard } from '../components/MotionPrimitives';
 import { COLORS, FONT_DISPLAY } from '../theme';
 
@@ -57,67 +58,69 @@ export const P02Values: React.FC = () => (
     >
       {VALUES.map((item, idx) => (
         <PopCard key={item.num} delay={10 + idx * 14} style={{ display: 'flex' }}>
-          <div
-            style={{
-              flex: 1,
-              background: COLORS.soft,
-              border: `1.5px solid ${COLORS.line}`,
-              borderLeft: `7px solid ${item.accent}`,
-              borderRadius: 18,
-              padding: '30px 34px',
-              display: 'flex',
-              flexDirection: 'column',
-              justifyContent: 'center',
-              gap: 22,
-              boxShadow: '0 8px 24px rgba(15, 41, 74, 0.04)',
-            }}
-          >
-            <div>
-              <div
-                style={{
-                  fontFamily: FONT_DISPLAY,
-                  fontSize: 16,
-                  fontWeight: 800,
-                  color: item.accent,
-                  letterSpacing: '0.09em',
-                  marginBottom: 8,
-                }}
-              >
-                {item.num}
-              </div>
-              <div
-                style={{
-                  fontSize: 29,
-                  fontWeight: 800,
-                  color: COLORS.ink,
-                  marginBottom: 12,
-                }}
-              >
-                {item.title}
-              </div>
-              <div
-                style={{
-                  fontSize: 19.5,
-                  color: COLORS.muted,
-                  lineHeight: 1.5,
-                }}
-              >
-                {item.pain}
-              </div>
-            </div>
+          <FocusWrap slideId="p02" target={`v${idx}`} style={{ display: 'flex', flex: 1 }}>
             <div
               style={{
-                fontSize: 20.5,
-                color: COLORS.body,
-                lineHeight: 1.56,
-                paddingTop: 18,
-                borderTop: '1.5px dashed #cbd5e1',
+                flex: 1,
+                background: COLORS.soft,
+                border: `1.5px solid ${COLORS.line}`,
+                borderLeft: `7px solid ${item.accent}`,
+                borderRadius: 18,
+                padding: '30px 34px',
+                display: 'flex',
+                flexDirection: 'column',
+                justifyContent: 'center',
+                gap: 22,
+                boxShadow: '0 8px 24px rgba(15, 41, 74, 0.04)',
               }}
             >
-              <strong style={{ color: COLORS.blueDark }}>{item.gainTitle}</strong>
-              {item.gain}
+              <div>
+                <div
+                  style={{
+                    fontFamily: FONT_DISPLAY,
+                    fontSize: 16,
+                    fontWeight: 800,
+                    color: item.accent,
+                    letterSpacing: '0.09em',
+                    marginBottom: 8,
+                  }}
+                >
+                  {item.num}
+                </div>
+                <div
+                  style={{
+                    fontSize: 29,
+                    fontWeight: 800,
+                    color: COLORS.ink,
+                    marginBottom: 12,
+                  }}
+                >
+                  {item.title}
+                </div>
+                <div
+                  style={{
+                    fontSize: 19.5,
+                    color: COLORS.muted,
+                    lineHeight: 1.5,
+                  }}
+                >
+                  {item.pain}
+                </div>
+              </div>
+              <div
+                style={{
+                  fontSize: 20.5,
+                  color: COLORS.body,
+                  lineHeight: 1.56,
+                  paddingTop: 18,
+                  borderTop: '1.5px dashed #cbd5e1',
+                }}
+              >
+                <strong style={{ color: COLORS.blueDark }}>{item.gainTitle}</strong>
+                {item.gain}
+              </div>
             </div>
-          </div>
+          </FocusWrap>
         </PopCard>
       ))}
     </div>

@@ -82,6 +82,8 @@ interface ShotFrameProps {
   /** 聚焦点（CSS transformOrigin），例如 '50% 42%' */
   focusOrigin?: string;
   contain?: boolean;
+  /** 0 = 讲解未点到，1 = 当前讲解重点 */
+  emphasis?: number;
   style?: React.CSSProperties;
   imgStyle?: React.CSSProperties;
 }
@@ -94,6 +96,7 @@ export const ShotFrame: React.FC<ShotFrameProps> = ({
   zoomTo = 1.045,
   focusOrigin = '50% 45%',
   contain = true,
+  emphasis = 1,
   style,
   imgStyle,
 }) => {
@@ -106,22 +109,26 @@ export const ShotFrame: React.FC<ShotFrameProps> = ({
     easing: Easing.out(Easing.cubic),
   });
   const y = interpolate(enter, [0, 1], [26, 0]);
-  const zoom = interpolate(frame, [delay, durationInFrames], [1, zoomTo], {
+  const zoom = interpolate(frame, [delay, durationInFrames], [1, zoomTo + emphasis * 0.02], {
     extrapolateLeft: 'clamp',
     extrapolateRight: 'clamp',
     easing: Easing.inOut(Easing.sin),
   });
+  const dim = interpolate(emphasis, [0, 1], [0.5, 1]);
 
   return (
     <div
       style={{
-        opacity: enter,
-        transform: `translate3d(0, ${y}px, 0)`,
+        opacity: enter * dim,
+        transform: `translate3d(0, ${y}px, 0) scale(${interpolate(emphasis, [0, 1], [0.985, 1.01])})`,
         background: '#ffffff',
-        border: '1.5px solid #cbd5e1',
+        border: `1.5px solid ${emphasis > 0.7 ? '#93c5fd' : '#cbd5e1'}`,
         borderRadius: 16,
         overflow: 'hidden',
-        boxShadow: '0 18px 46px rgba(15, 41, 74, 0.12)',
+        boxShadow:
+          emphasis > 0.7
+            ? '0 18px 46px rgba(0, 86, 179, 0.18)'
+            : '0 18px 46px rgba(15, 41, 74, 0.12)',
         display: 'flex',
         flexDirection: 'column',
         ...style,
@@ -174,6 +181,7 @@ interface PointCardProps {
   body: string;
   accent?: 'blue' | 'red';
   delay?: number;
+  emphasis?: number;
   style?: React.CSSProperties;
 }
 
@@ -182,18 +190,26 @@ export const PointCard: React.FC<PointCardProps> = ({
   body,
   accent = 'blue',
   delay = 8,
+  emphasis = 1,
   style,
 }) => {
   const borderColor = accent === 'red' ? COLORS.red : COLORS.blue;
+  const dim = interpolate(emphasis, [0, 1], [0.48, 1]);
   return (
     <FadeUp delay={delay} distance={20}>
       <div
         style={{
-          background: COLORS.soft,
+          background: emphasis > 0.7 ? '#ffffff' : COLORS.soft,
           borderLeft: `6px solid ${borderColor}`,
           borderRadius: '0 14px 14px 0',
           padding: '22px 26px',
-          boxShadow: '0 4px 16px rgba(15, 23, 42, 0.03)',
+          boxShadow:
+            emphasis > 0.7
+              ? '0 10px 28px rgba(0, 86, 179, 0.12)'
+              : '0 4px 16px rgba(15, 23, 42, 0.03)',
+          opacity: dim,
+          transform: `scale(${interpolate(emphasis, [0, 1], [0.985, 1.012])})`,
+          transformOrigin: 'left center',
           ...style,
         }}
       >
@@ -226,18 +242,21 @@ interface StatChipProps {
   value: string;
   label: string;
   delay?: number;
+  emphasis?: number;
 }
 
-export const StatChip: React.FC<StatChipProps> = ({ value, label, delay = 28 }) => (
+export const StatChip: React.FC<StatChipProps> = ({ value, label, delay = 28, emphasis = 1 }) => (
   <PopCard delay={delay} style={{ flex: 1 }}>
     <div
       style={{
         background: '#ffffff',
-        border: `1.5px solid ${COLORS.border}`,
+        border: `1.5px solid ${emphasis > 0.7 ? COLORS.blue : COLORS.border}`,
         borderRadius: 14,
         padding: '16px 12px',
         textAlign: 'center',
-        boxShadow: '0 6px 18px rgba(15, 41, 74, 0.05)',
+        boxShadow: emphasis > 0.7 ? '0 10px 24px rgba(0, 86, 179, 0.14)' : '0 6px 18px rgba(15, 41, 74, 0.05)',
+        opacity: interpolate(emphasis, [0, 1], [0.48, 1]),
+        transform: `scale(${interpolate(emphasis, [0, 1], [0.98, 1.03])})`,
       }}
     >
       <div

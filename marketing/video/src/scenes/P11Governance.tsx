@@ -1,5 +1,6 @@
 import type React from 'react';
 import { SlideFrame } from '../components/SlideFrame';
+import { FocusWrap } from '../components/FocusHighlight';
 import { FadeUp, PopCard } from '../components/MotionPrimitives';
 import { COLORS } from '../theme';
 
@@ -44,50 +45,52 @@ export const P11Governance: React.FC = () => (
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: 28, flex: 1 }}>
         {CARDS.map((card, idx) => (
           <PopCard key={card.title} delay={12 + idx * 14} style={{ display: 'flex' }}>
-            <div
-              style={{
-                flex: 1,
-                background: COLORS.soft,
-                border: `1.5px solid ${COLORS.line}`,
-                borderTop: `7px solid ${card.accent}`,
-                borderRadius: 16,
-                padding: '32px 30px',
-                display: 'flex',
-                flexDirection: 'column',
-                gap: 18,
-              }}
-            >
-              <h3
+            <FocusWrap slideId="p11" target={`p${idx}`} style={{ display: 'flex', flex: 1 }}>
+              <div
                 style={{
-                  fontSize: 26,
-                  fontWeight: 800,
-                  color: COLORS.ink,
-                  margin: 0,
-                  lineHeight: 1.3,
-                }}
-              >
-                {card.title}
-              </h3>
-              <ul
-                style={{
-                  margin: 0,
-                  paddingLeft: 24,
+                  flex: 1,
+                  background: COLORS.soft,
+                  border: `1.5px solid ${COLORS.line}`,
+                  borderTop: `7px solid ${card.accent}`,
+                  borderRadius: 16,
+                  padding: '32px 30px',
                   display: 'flex',
                   flexDirection: 'column',
-                  gap: 16,
-                  fontSize: 19,
-                  color: COLORS.sub,
-                  lineHeight: 1.54,
+                  gap: 18,
                 }}
               >
-                {card.items.map((it) => (
-                  <li key={it.bold}>
-                    <strong style={{ color: COLORS.ink }}>{it.bold}</strong>
-                    {it.text}
-                  </li>
-                ))}
-              </ul>
-            </div>
+                <h3
+                  style={{
+                    fontSize: 26,
+                    fontWeight: 800,
+                    color: COLORS.ink,
+                    margin: 0,
+                    lineHeight: 1.3,
+                  }}
+                >
+                  {card.title}
+                </h3>
+                <ul
+                  style={{
+                    margin: 0,
+                    paddingLeft: 24,
+                    display: 'flex',
+                    flexDirection: 'column',
+                    gap: 16,
+                    fontSize: 19,
+                    color: COLORS.sub,
+                    lineHeight: 1.54,
+                  }}
+                >
+                  {card.items.map((it) => (
+                    <li key={it.bold}>
+                      <strong style={{ color: COLORS.ink }}>{it.bold}</strong>
+                      {it.text}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </FocusWrap>
           </PopCard>
         ))}
       </div>

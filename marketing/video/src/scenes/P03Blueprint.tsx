@@ -1,6 +1,7 @@
 import type React from 'react';
 import { Easing, interpolate, useCurrentFrame } from 'remotion';
 import { SlideFrame } from '../components/SlideFrame';
+import { FocusWrap, useFocusAmount } from '../components/FocusHighlight';
 import { FadeUp, PopCard } from '../components/MotionPrimitives';
 import { COLORS, FONT_DISPLAY } from '../theme';
 
@@ -33,6 +34,17 @@ const BOT_PILLS = [
 
 export const P03Blueprint: React.FC = () => {
   const frame = useCurrentFrame();
+  const top = useFocusAmount('p03', 'top');
+  const mid = useFocusAmount('p03', 'mid');
+  const bot = useFocusAmount('p03', 'bot');
+  const stepFocus = [
+    useFocusAmount('p03', 'step0'),
+    useFocusAmount('p03', 'step1'),
+    useFocusAmount('p03', 'step2'),
+    useFocusAmount('p03', 'step3'),
+    useFocusAmount('p03', 'step4'),
+    useFocusAmount('p03', 'step5'),
+  ];
 
   return (
     <SlideFrame
@@ -51,14 +63,15 @@ export const P03Blueprint: React.FC = () => {
           paddingBottom: 18,
         }}
       >
-        {/* Top Layer */}
         <FadeUp delay={10} distance={18}>
           <div
             style={{
               background: 'linear-gradient(90deg, #eff6ff 0%, #f8fbff 100%)',
-              border: '1.5px solid #bfdbfe',
+              border: `1.5px solid ${top > 0.7 ? '#60a5fa' : '#bfdbfe'}`,
               borderRadius: 18,
               padding: '24px 32px',
+              opacity: interpolate(top, [0, 1], [0.5, 1]),
+              boxShadow: top > 0.7 ? '0 12px 28px rgba(0, 86, 179, 0.12)' : undefined,
             }}
           >
             <div
@@ -105,15 +118,15 @@ export const P03Blueprint: React.FC = () => {
           </div>
         </FadeUp>
 
-        {/* Middle Layer */}
         <FadeUp delay={18} distance={18}>
           <div
             style={{
               background: '#ffffff',
-              border: '2px solid #93c5fd',
+              border: `2px solid ${mid > 0.7 ? '#3b82f6' : '#93c5fd'}`,
               borderRadius: 18,
               padding: '26px 32px',
-              boxShadow: '0 12px 32px rgba(0, 86, 179, 0.08)',
+              boxShadow: mid > 0.7 ? '0 14px 34px rgba(0, 86, 179, 0.14)' : '0 12px 32px rgba(0, 86, 179, 0.08)',
+              opacity: interpolate(mid, [0, 1], [0.5, 1]),
             }}
           >
             <div
@@ -136,56 +149,57 @@ export const P03Blueprint: React.FC = () => {
             >
               {STEPS.map((s, i) => (
                 <PopCard key={s.num} delay={34 + i * 10} style={{ display: 'flex' }}>
-                  <div
-                    style={{
-                      flex: 1,
-                      background: COLORS.soft,
-                      border: `1.5px solid ${COLORS.line}`,
-                      borderTop: `6px solid ${s.red ? COLORS.red : COLORS.blue}`,
-                      borderRadius: 12,
-                      padding: '20px 16px',
-                      minHeight: 158,
-                    }}
-                  >
+                  <FocusWrap slideId="p03" target={`step${i}`} style={{ display: 'flex', flex: 1 }}>
                     <div
                       style={{
-                        fontFamily: FONT_DISPLAY,
-                        fontVariantNumeric: 'tabular-nums',
-                        fontSize: 15,
-                        fontWeight: 800,
-                        color: s.red ? COLORS.red : COLORS.blue,
-                        marginBottom: 6,
+                        flex: 1,
+                        background: stepFocus[i] > 0.7 ? '#ffffff' : COLORS.soft,
+                        border: `1.5px solid ${COLORS.line}`,
+                        borderTop: `6px solid ${s.red ? COLORS.red : COLORS.blue}`,
+                        borderRadius: 12,
+                        padding: '20px 16px',
+                        minHeight: 158,
                       }}
                     >
-                      {s.num}
+                      <div
+                        style={{
+                          fontFamily: FONT_DISPLAY,
+                          fontVariantNumeric: 'tabular-nums',
+                          fontSize: 15,
+                          fontWeight: 800,
+                          color: s.red ? COLORS.red : COLORS.blue,
+                          marginBottom: 6,
+                        }}
+                      >
+                        {s.num}
+                      </div>
+                      <div
+                        style={{
+                          fontSize: 22,
+                          fontWeight: 800,
+                          color: COLORS.ink,
+                          marginBottom: 10,
+                        }}
+                      >
+                        {s.title}
+                      </div>
+                      <div
+                        style={{
+                          fontSize: 16,
+                          color: '#475569',
+                          lineHeight: 1.48,
+                        }}
+                      >
+                        {s.desc}
+                      </div>
                     </div>
-                    <div
-                      style={{
-                        fontSize: 22,
-                        fontWeight: 800,
-                        color: COLORS.ink,
-                        marginBottom: 10,
-                      }}
-                    >
-                      {s.title}
-                    </div>
-                    <div
-                      style={{
-                        fontSize: 16,
-                        color: '#475569',
-                        lineHeight: 1.48,
-                      }}
-                    >
-                      {s.desc}
-                    </div>
-                  </div>
+                  </FocusWrap>
                 </PopCard>
               ))}
             </div>
           </div>
         </FadeUp>
 
-        {/* Bottom Layer */}
         <FadeUp delay={28} distance={18}>
           <div
             style={{
@@ -193,6 +207,8 @@ export const P03Blueprint: React.FC = () => {
               color: '#ffffff',
               borderRadius: 18,
               padding: '24px 32px',
+              opacity: interpolate(bot, [0, 1], [0.5, 1]),
+              boxShadow: bot > 0.7 ? '0 12px 28px rgba(0, 53, 117, 0.28)' : undefined,
             }}
           >
             <div
