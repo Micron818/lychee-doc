@@ -1,50 +1,50 @@
 {
   "p01": {
     "file": "p01.mp3",
-    "durationSec": 6.552
+    "durationSec": 6.192
   },
   "p02": {
     "file": "p02.mp3",
-    "durationSec": 22.5
+    "durationSec": 15.012
   },
   "p03": {
     "file": "p03.mp3",
-    "durationSec": 19.656
+    "durationSec": 21.384
   },
   "p04": {
     "file": "p04.mp3",
-    "durationSec": 22.5
+    "durationSec": 20.412
   },
   "p05": {
     "file": "p05.mp3",
-    "durationSec": 20.88
+    "durationSec": 20.412
   },
   "p06": {
     "file": "p06.mp3",
-    "durationSec": 22.032
+    "durationSec": 23.22
   },
   "p07": {
     "file": "p07.mp3",
-    "durationSec": 19.584
+    "durationSec": 22.104
   },
   "p08": {
     "file": "p08.mp3",
-    "durationSec": 19.764
+    "durationSec": 20.664
   },
   "p09": {
     "file": "p09.mp3",
-    "durationSec": 17.964
+    "durationSec": 13.248
   },
   "p10": {
     "file": "p10.mp3",
-    "durationSec": 14.688
+    "durationSec": 16.524
   },
   "p11": {
     "file": "p11.mp3",
-    "durationSec": 23.184
+    "durationSec": 21.276
   },
   "p12": {
     "file": "p12.mp3",
-    "durationSec": 12.888
+    "durationSec": 8.568
   }
 }

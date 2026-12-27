@@ -23,7 +23,7 @@ pnpm render             # 导出 1080p 正式 MP4 到 out/lychee-erp-deck-1080p.
 cp .env.example .env
 ```
 
-`pnpm tts` 会读取 `.env`。命令行里临时设置的同名变量优先于文件。带空格或括号的值必须加引号，例如 `MINIMAX_VOICE_ID="Chinese (Mandarin)_Reliable_Executive"`。
+`pnpm tts` 会读取 `.env`。命令行里临时设置的同名变量优先于文件。带空格或括号的值必须加引号，例如 `MINIMAX_VOICE_ID="Chinese (Mandarin)_Radio_Host"`。口播稿写在 `src/data/narration.ts`，按口语短句维护；英文缩写留给画面，口播用中文说法。
 
 ### 方式 1：Edge TTS（免费、快速试看）
 
@@ -43,7 +43,10 @@ TTS_PROVIDER=minimax
 MINIMAX_ENDPOINT=https://api.minimax.cn/v1/t2a_v2
 MINIMAX_API_KEY=<your-key>
 MINIMAX_MODEL=speech-2.8-hd
-MINIMAX_VOICE_ID="Chinese (Mandarin)_Reliable_Executive"
+MINIMAX_VOICE_ID="Chinese (Mandarin)_Radio_Host"
+MINIMAX_SPEED=1.08
+MINIMAX_LANGUAGE_BOOST=Chinese
+MINIMAX_TEXT_NORMALIZATION=quality
 ```
 
 国际开放平台把 `MINIMAX_ENDPOINT` 换成 `https://api.minimax.io/v1/t2a_v2`。然后：

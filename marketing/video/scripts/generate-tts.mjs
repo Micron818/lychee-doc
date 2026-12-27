@@ -134,17 +134,42 @@ async function synthesizeEdge(text, outPath) {
   });
 }
 
+function readNumberEnv(name, fallback) {
+  const raw = (process.env[name] || '').trim();
+  if (!raw) return fallback;
+  const value = Number(raw);
+  return Number.isFinite(value) ? value : fallback;
+}
+
+function readMiniMaxConfig() {
+  return {
+    voiceId: (process.env.MINIMAX_VOICE_ID || 'Chinese (Mandarin)_Radio_Host').trim(),
+    model: (process.env.MINIMAX_MODEL || 'speech-2.8-hd').trim(),
+    endpoint: (process.env.MINIMAX_ENDPOINT || 'https://api.minimax.cn/v1/t2a_v2').trim(),
+    groupId: (process.env.MINIMAX_GROUP_ID || '').trim(),
+    speed: readNumberEnv('MINIMAX_SPEED', 1.08),
+    vol: readNumberEnv('MINIMAX_VOL', 1.0),
+    pitch: readNumberEnv('MINIMAX_PITCH', 0),
+    languageBoost: (process.env.MINIMAX_LANGUAGE_BOOST || 'Chinese').trim(),
+    textNormalizationMode: (process.env.MINIMAX_TEXT_NORMALIZATION || 'quality').trim(),
+  };
+}
+
+// MiniMax pause markers stay out of narration.ts so captions remain readable.
+function withMiniMaxPauses(text) {
+  return text
+    .replace(/([。！？])(?!$)/g, '$1<#0.32#>')
+    .replace(/([；;])(?!$)/g, '$1<#0.22#>');
+}
+
 async function synthesizeMiniMax(text, outPath) {
   const rawKey = (process.env.MINIMAX_API_KEY || '').trim();
   const apiKey = rawKey.replace(/^Bearer\s+/i, '').trim();
   if (!apiKey) throw new Error('MINIMAX_API_KEY is required for TTS_PROVIDER=minimax');
-  const voiceId = process.env.MINIMAX_VOICE_ID || 'male-qn-jingying';
-  const model = process.env.MINIMAX_MODEL || 'speech-02-hd';
-  const baseEndpoint = (process.env.MINIMAX_ENDPOINT || 'https://api.minimaxi.com/v1/t2a_v2').trim();
-  const groupId = (process.env.MINIMAX_GROUP_ID || '').trim();
-  const endpoint = groupId
-    ? `${baseEndpoint}${baseEndpoint.includes('?') ? '&' : '?'}GroupId=${encodeURIComponent(groupId)}`
-    : baseEndpoint;
+  const config = readMiniMaxConfig();
+  const endpoint = config.groupId
+    ? `${config.endpoint}${config.endpoint.includes('?') ? '&' : '?'}GroupId=${encodeURIComponent(config.groupId)}`
+    : config.endpoint;
 
   const res = await fetch(endpoint, {
     method: 'POST',
@@ -153,10 +178,17 @@ async function synthesizeMiniMax(text, outPath) {
       'Content-Type': 'application/json',
     },
     body: JSON.stringify({
-      model,
-      text,
+      model: config.model,
+      text: withMiniMaxPauses(text),
       stream: false,
-      voice_setting: { voice_id: voiceId, speed: 1.0, vol: 1.0, pitch: 0 },
+      language_boost: config.languageBoost,
+      text_normalization_mode: config.textNormalizationMode,
+      voice_setting: {
+        voice_id: config.voiceId,
+        speed: config.speed,
+        vol: config.vol,
+        pitch: config.pitch,
+      },
       audio_setting: { sample_rate: 32000, bitrate: 128000, format: 'mp3', channel: 1 },
     }),
   });
@@ -175,7 +207,7 @@ async function synthesizeMiniMax(text, outPath) {
         : '';
     throw new Error(
       `MiniMax TTS error (${code}): ${msg}` +
-        `\n[诊断] endpoint=${baseEndpoint} | keyLength=${apiKey.length} | keyPrefix=${apiKey.slice(0, 6)}... | hasGroupId=${Boolean(groupId)}` +
+        `\n[诊断] endpoint=${config.endpoint} | keyLength=${apiKey.length} | keyPrefix=${apiKey.slice(0, 6)}... | hasGroupId=${Boolean(config.groupId)}` +
         hint,
     );
   }
@@ -214,12 +246,12 @@ async function synthesizeElevenLabs(text, outPath) {
 
 function logProviderConfig(provider) {
   if (provider === 'minimax') {
-    const endpoint = (process.env.MINIMAX_ENDPOINT || 'https://api.minimaxi.com/v1/t2a_v2').trim();
-    const model = process.env.MINIMAX_MODEL || 'speech-02-hd';
-    const voiceId = process.env.MINIMAX_VOICE_ID || 'male-qn-jingying';
-    console.log(`  endpoint=${endpoint}`);
-    console.log(`  model=${model}`);
-    console.log(`  voice_id=${voiceId}`);
+    const config = readMiniMaxConfig();
+    console.log(`  endpoint=${config.endpoint}`);
+    console.log(`  model=${config.model}`);
+    console.log(`  voice_id=${config.voiceId}`);
+    console.log(`  speed=${config.speed} vol=${config.vol} pitch=${config.pitch}`);
+    console.log(`  language_boost=${config.languageBoost} text_normalization=${config.textNormalizationMode}`);
     return;
   }
   if (provider === 'elevenlabs') {
