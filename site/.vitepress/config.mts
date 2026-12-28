@@ -6,7 +6,7 @@ import { withMermaid } from 'vitepress-plugin-mermaid'
  *
  * `LYCHEE_SITE=public` 只发布产品介绍，产物在 `.vitepress/dist-public`。
  * `LYCHEE_SITE=help` 发布用户训练，产物在 `.vitepress/dist-help`。
- * 未设置时是本地预览，导航保留首页、产品和用户训练。
+ * 未设置时是本地预览，导航保留首页、产品介绍和用户训练。
  *
  * 内容：`intro/` 产品介绍，`user_training/` 用户训练。
  * 中文为源；越南文入口挂在导航，待内容就绪后再升级为完整 locales。
@@ -31,7 +31,7 @@ function siteDescription(): string {
 
 function siteNav(): DefaultTheme.NavItem[] {
   const home = { text: '首页', link: '/' }
-  const product = { text: '产品', link: '/intro/', activeMatch: '/intro/' }
+  const product = { text: '产品介绍', link: '/intro/', activeMatch: '/intro/' }
   const training = { text: '用户训练', link: '/user_training/', activeMatch: '/user_training/' }
   if (siteMode === 'public') return [home, product]
   if (siteMode === 'help') return [training]
@@ -168,7 +168,7 @@ export default withMermaid({
         (isHome
           ? '连接组织、业务与财务的一体化系统。打通销售、采购与委外、计划生产、仓储与财务关账，支持深层多级 BOM、全链路溯源与企业级权限治理。'
           : isIntro
-            ? '了解 Lychee ERP 四大经营价值、六步业务闭环、六大核心能力、九大模块、平台安全治理及在线示例环境。'
+            ? '了解 Lychee ERP 四大经营价值、六步业务闭环、六大核心能力、九大模块、平台安全治理与预约演示。'
             : siteDescription())
 
       // 与 01-架构与部署.md 一致：未开启 cleanUrls，目录首页以 / 结尾

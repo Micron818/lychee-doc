@@ -38,25 +38,24 @@ onBeforeUnmount(() => {
 
 <template>
   <div class="lychee-hero-mockup">
-    <div
-      class="mockup-window"
-      role="button"
-      tabindex="0"
-      aria-label="放大查看销售订单工作台截图"
-      @click="openPreview(primaryImage)"
-      @keydown.enter.prevent="openPreview(primaryImage)"
-    >
-      <div class="mockup-bar">
-        <div class="mockup-dots" aria-hidden="true">
+    <div class="mockup-window">
+      <div class="frame-chrome">
+        <div class="chrome-dots" aria-hidden="true">
           <span class="dot red" />
           <span class="dot yellow" />
           <span class="dot green" />
         </div>
-        <div class="mockup-url">
+        <div class="chrome-path">sd/sales-orders · 销售订单(SO)</div>
+        <button
+          type="button"
+          class="chrome-zoom"
+          aria-label="放大查看销售订单工作台截图"
+          @click="openPreview(primaryImage)"
+        >
           <svg
             viewBox="0 0 24 24"
-            width="12"
-            height="12"
+            width="13"
+            height="13"
             fill="none"
             stroke="currentColor"
             stroke-width="2"
@@ -64,16 +63,20 @@ onBeforeUnmount(() => {
             stroke-linejoin="round"
             aria-hidden="true"
           >
-            <rect x="3" y="11" width="18" height="11" rx="2" ry="2" />
-            <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+            <circle cx="11" cy="11" r="8" />
+            <path d="m21 21-4.3-4.3M11 8v6M8 11h6" />
           </svg>
-          <span>footwear-demo.lycheetech.com</span>
-        </div>
-        <span class="mockup-badge">鞋业示例</span>
+          <span>放大</span>
+        </button>
       </div>
-      <div class="mockup-body">
+      <button
+        type="button"
+        class="mockup-body"
+        aria-label="放大查看销售订单工作台截图"
+        @click="openPreview(primaryImage)"
+      >
         <img :src="primaryImage.src" :alt="primaryImage.alt" loading="eager" decoding="async" />
-      </div>
+      </button>
     </div>
 
     <button
@@ -141,11 +144,10 @@ onBeforeUnmount(() => {
   border: 1px solid var(--lychee-card-border);
   border-radius: 12px;
   overflow: hidden;
-  background-color: var(--vp-c-bg);
+  background-color: #ffffff;
   box-shadow:
     0 20px 50px rgba(15, 23, 42, 0.14),
     0 4px 12px rgba(0, 86, 179, 0.08);
-  cursor: zoom-in;
   transition: transform 0.25s ease, box-shadow 0.25s ease;
 }
 
@@ -162,24 +164,29 @@ onBeforeUnmount(() => {
     0 0 0 1px rgba(59, 158, 255, 0.16);
 }
 
-.mockup-bar {
+.frame-chrome {
   display: flex;
   align-items: center;
   gap: 10px;
-  padding: 8px 12px;
-  border-bottom: 1px solid var(--lychee-card-border);
-  background-color: var(--vp-c-bg-soft);
+  padding: 9px 14px;
+  border-bottom: 1px solid rgba(15, 23, 42, 0.08);
+  background-color: #f8fafc;
 }
 
-.mockup-dots {
+.dark .frame-chrome {
+  background-color: #1e293b;
+  border-bottom-color: rgba(148, 163, 184, 0.18);
+}
+
+.chrome-dots {
   display: inline-flex;
-  gap: 5px;
+  gap: 6px;
   flex-shrink: 0;
 }
 
 .dot {
-  width: 8px;
-  height: 8px;
+  width: 9px;
+  height: 9px;
   border-radius: 999px;
 }
 
@@ -198,37 +205,48 @@ onBeforeUnmount(() => {
   opacity: 0.78;
 }
 
-.mockup-url {
+.chrome-path {
   flex: 1;
   min-width: 0;
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  padding: 3px 10px;
-  border-radius: 6px;
-  background-color: var(--vp-c-bg);
-  border: 1px solid var(--lychee-card-border);
   font-family: var(--vp-font-family-mono);
-  font-size: 11px;
+  font-size: 12px;
   color: var(--vp-c-text-2);
-  white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
-.mockup-badge {
+.chrome-zoom {
   flex-shrink: 0;
-  padding: 2px 8px;
-  border-radius: 999px;
-  font-size: 11px;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 10px;
+  border-radius: 6px;
+  border: 1px solid var(--lychee-card-border);
+  background-color: var(--vp-c-bg);
+  font-size: 12px;
+  line-height: 1.2;
   font-weight: 500;
+  color: var(--vp-c-text-2);
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all 0.18s ease;
+}
+
+.chrome-zoom:hover {
+  border-color: var(--vp-c-brand-3);
   color: var(--vp-c-brand-1);
-  background-color: var(--vp-c-brand-soft);
 }
 
 .mockup-body {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: none;
   background-color: #f8fafc;
   line-height: 0;
+  cursor: zoom-in;
 }
 
 .mockup-body img {
@@ -307,10 +325,6 @@ onBeforeUnmount(() => {
 @media (max-width: 640px) {
   .lychee-hero-mockup {
     padding: 4px 0 0;
-  }
-
-  .mockup-badge {
-    display: none;
   }
 
   .mockup-float {

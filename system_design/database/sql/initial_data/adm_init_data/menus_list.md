@@ -84,6 +84,9 @@ ORDER BY menus.sort_order::varchar ;
 |803040|FI3040|AP Credit Memos(CM)|menu.fi.apCreditMemos|
 |803050|FI3050|Payments|menu.fi.payments|
 |803060|FI3060|GR/IR Balance Analysis|menu.fi.grIrBalance|
+|803070|FI3070|AP Analysis|menu.fi.apAnalysis|
+|803080|FI3080|Uninvoiced Deliveries|menu.fi.uninvoicedDeliveries|
+|803090|FI3090|AR Analysis|menu.fi.arAnalysis|
 |8040|FI.FA|Fixed Assets|menu.fi.fixedAssetMgmt|
 |804010|FI4010|Asset Categories|menu.fi.assetCategories|
 |804020|FI4020|Fixed Assets|menu.fi.fixedAssets|
