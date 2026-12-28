@@ -140,13 +140,7 @@ onBeforeUnmount(() => {
         <nav class="footer-links" aria-label="页脚快捷导航">
           <a href="/intro/">产品介绍</a>
           <span class="footer-link-sep" aria-hidden="true">·</span>
-          <a
-            href="https://footwear-demo.lycheetech.com"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            在线演示
-          </a>
+          <a href="#contact">联系预约</a>
         </nav>
       </div>
     </div>

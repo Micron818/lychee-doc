@@ -7,13 +7,6 @@ hero:
   image:
     src: /images/showcase/sd03-sales-order-workbench.webp
     alt: Lychee ERP 销售订单工作台与单据打印预览
-  actions:
-    - theme: brand
-      text: 了解产品架构
-      link: /intro/
-    - theme: alt
-      text: 进入在线演示
-      link: https://footwear-demo.lycheetech.com
 features:
   - icon:
       src: /images/icon-sales.svg

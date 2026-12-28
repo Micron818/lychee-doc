@@ -12,20 +12,16 @@ withDefaults(
     <div class="lychee-cta">
       <div class="lychee-cta-copy">
         <span class="cta-eyebrow">在线体验</span>
-        <h2>进入鞋业示例环境，亲自走通业务闭环</h2>
+        <h2>鞋业示例环境，预约演示走通业务闭环</h2>
         <p>
-          演示站点预置虚构鞋业示例数据（款色码变体、销售订单、MRP、委外加工、库存分配与财务核销），
-          与任何正式企业数据无关。已有企业账号请通过贵司专属地址登录。
+          演示环境预置虚构鞋业示例数据（款色码变体、销售订单、MRP、委外加工、库存分配与财务核销），
+          仅面向预约客户发放临时演示账号或由顾问陪同演示，不开放自助注册，与任何正式企业数据无关。
+          已有企业账号请通过贵司专属地址登录。
         </p>
       </div>
       <div class="lychee-cta-actions">
-        <a
-          class="cta-btn primary"
-          href="https://footwear-demo.lycheetech.com"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <span>进入在线演示</span>
+        <a class="cta-btn primary" href="#contact">
+          <span>预约演示</span>
           <svg
             viewBox="0 0 24 24"
             width="16"
@@ -37,11 +33,14 @@ withDefaults(
             stroke-linejoin="round"
             aria-hidden="true"
           >
-            <path d="M7 17 17 7M7 7h10v10" />
+            <path d="M12 5v14m0 0-5-5m5 5 5-5" />
           </svg>
         </a>
         <a v-if="!hideIntroLink" class="cta-btn secondary" href="/intro/">
           <span>了解产品架构</span>
+        </a>
+        <a v-else class="cta-btn secondary" href="/">
+          <span>返回首页</span>
         </a>
       </div>
     </div>

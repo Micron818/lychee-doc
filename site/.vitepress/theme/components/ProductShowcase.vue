@@ -191,7 +191,7 @@ onBeforeUnmount(() => {
     <div class="lychee-section-header">
       <span class="lychee-eyebrow">真实系统界面预览</span>
       <h2>所见即所得，基于虚构鞋业示例环境截取</h2>
-      <p>以下界面均截自公开演示环境（<code>footwear-demo.lycheetech.com</code>），点击图片可放大查看细节。</p>
+      <p>以下界面均截自虚构鞋业示例环境，点击图片可放大查看细节。</p>
     </div>
 
     <div class="showcase-tabs" role="tablist" aria-label="系统核心界面切换">
