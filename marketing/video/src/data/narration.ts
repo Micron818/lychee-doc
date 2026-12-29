@@ -214,10 +214,10 @@ export const SLIDE_NARRATIONS: SlideNarration[] = [
   {
     id: 'p12',
     index: 12,
-    title: '封底 · 开启体验',
+    title: '封底 · 预约与联系',
     defaultDurationSec: 10,
     showCaption: false,
-    script: '严谨架构，持续打磨，长期同行。欢迎打开演示环境，体验完整业务闭环，或扫码预约演示。',
+    script: '严谨架构，持续打磨，长期同行。欢迎扫码或邮件联系预约演示。',
   },
 ];
 
