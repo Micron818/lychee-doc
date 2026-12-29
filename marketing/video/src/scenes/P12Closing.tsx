@@ -103,7 +103,7 @@ export const P12Closing: React.FC = () => {
           >
             严谨架构 · 持续打磨 · 长期同行
             <br />
-            欢迎在线体验完整业务闭环，或扫码预约沟通演示。
+            欢迎扫码或邮件联系预约演示。
           </p>
 
           <div
@@ -130,13 +130,13 @@ export const P12Closing: React.FC = () => {
               }}
             >
               <span style={{ color: COLORS.gold, fontSize: 17, fontWeight: 700, letterSpacing: '0.04em' }}>
-                在线演示环境（主体验入口）
+                预约演示
               </span>
               <span style={{ fontFamily: FONT_DISPLAY, fontSize: 28, fontWeight: 800, color: '#ffffff' }}>
-                footwear-demo.lycheetech.com ↗
+                顾问陪同，或领取临时账号
               </span>
               <span style={{ fontSize: 16.5, color: '#dbeafe', lineHeight: 1.48 }}>
-                预置虚构鞋业示例数据（多维变体、销售订单、MRP、委外加工、库存分配与财务核销），仅用于体验完整业务闭环，与任何真实企业数据无关。
+                演示环境使用虚构鞋业示例数据，需预约开通。
               </span>
             </div>
 
