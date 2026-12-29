@@ -138,6 +138,8 @@ onBeforeUnmount(() => {
       <div class="lychee-footer-bottom">
         <p class="footer-copyright">Copyright © 2026 LycheeTech</p>
         <nav class="footer-links" aria-label="页脚快捷导航">
+          <a href="/">首页</a>
+          <span class="footer-link-sep" aria-hidden="true">·</span>
           <a href="/intro/">产品介绍</a>
           <span class="footer-link-sep" aria-hidden="true">·</span>
           <a href="#contact">联系预约</a>
