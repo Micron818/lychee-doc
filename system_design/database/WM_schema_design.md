@@ -120,9 +120,10 @@ WM 模組負責管理企業的庫存與物流作業。核心功能包含 **倉�
     *   `from_warehouse_id` / `to_warehouse_id`: 來源倉與目的倉。
     *   `batch_no`: 無批號時預設空字串 `''`。
     *   雙單位：`transaction_unit_id` / `transaction_quantity`、`base_unit_id` / `base_quantity`。
-    *   `source_doc_type`: `OUTSOURCE_ORDER_COMPONENT` 或 `OTHER`。
-    *   `source_doc_id` / `source_doc_item_id`: 來源單據追溯。
-*   **唯一約束**: 明細 `(tenant_id, stock_transfer_id, item_no)`；另有業務唯一鍵涵蓋物料、進出倉、批號、來源與交易單位。
+    *   `source_doc_type`: `OUTSOURCE_ORDER_COMPONENT`、`OTHER` 或 `BACKFLUSH_REPLENISH`。
+    *   `source_doc_id` / `source_doc_item_id`: 來源單據追溯。`BACKFLUSH_REPLENISH` 行這四列留空，來源工單用料記在 `stock_transfer_item_sources`。
+*   **來源子表 `stock_transfer_item_sources`**: 僅作展示與審計追溯，不參與草稿調撥數量計算，不回寫工單已發。刪除明細時 `ON DELETE CASCADE`。
+*   **唯一約束**: 明細 `(tenant_id, stock_transfer_id, item_no)`；另有業務唯一鍵涵蓋物料、進出倉、批號、來源與交易單位。來源子表 `(tenant_id, stock_transfer_item_id, production_order_component_id)`。
 
 ### 3.4.4 盤點單 (physical_inventories / items)
 *   **用途**: 倉庫實地盤點。完成盤點後過帳，差異寫入 `ADJUSTMENT`。
@@ -239,6 +240,7 @@ WM 模組負責管理企業的庫存與物流作業。核心功能包含 **倉�
 | **customer_return_items** | `sql/schema_tables/WM/customer_return_items.sql` | 客戶退貨明細 |
 | **stock_transfers** | `sql/schema_tables/WM/stock_transfers.sql` | 調撥單表頭 |
 | **stock_transfer_items** | `sql/schema_tables/WM/stock_transfer_items.sql` | 調撥單明細 |
+| **stock_transfer_item_sources** | `sql/schema_tables/WM/stock_transfer_item_sources.sql` | 倒扣補貨明細的來源工單用料 |
 | **physical_inventories** | `sql/schema_tables/WM/physical_inventories.sql` | 盤點單表頭 |
 | **physical_inventory_items** | `sql/schema_tables/WM/physical_inventory_items.sql` | 盤點單明細 |
 | **stock_on_hand** | `sql/schema_tables/WM/stock_on_hand.sql` | 即時庫存量 |
