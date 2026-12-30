@@ -2,10 +2,10 @@
 <html lang="zh-CN">
 <head>
   <meta charset="utf-8" />
-  <title>Lychee ERP — 构建您企业的数字化核心（A4 竖版 12P 画册）</title>
+  <title>Lychee ERP — 构建您企业的数字化核心（210×285mm 竖版 12P 画册）</title>
   <style>
     @page {
-      size: 210mm 297mm;
+      size: 210mm 285mm;
       margin: 0;
     }
     :root {
@@ -15,9 +15,11 @@
       --red: #c81e1e;
       --ink: #0f172a;
       --body: #1f2937;
-      --muted: #64748b;
-      --line: #dbe4ef;
-      --soft: #f4f7fb;
+      --muted: #475569;
+      --line: #b6c4d6;
+      --soft: #e3eaf2;
+      --soft-alt: #e9edf2;
+      --soft-blue: #d6e4f7;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     html, body {
@@ -29,34 +31,28 @@
     }
     .page {
       width: 210mm;
-      height: 297mm;
+      height: 285mm;
       position: relative;
       overflow: hidden;
       background: #ffffff;
       page-break-after: always;
       break-after: page;
-      padding: 18mm 16mm 18mm;
+      padding: 14mm 16mm 16mm;
       display: flex;
       flex-direction: column;
     }
     /* Binding gutter balance for facing spreads (even = left page, odd = right page) */
-    .page.even { padding: 18mm 19mm 18mm 15mm; }
-    .page.odd  { padding: 18mm 15mm 18mm 19mm; }
+    .page.even { padding: 14mm 19mm 16mm 15mm; }
+    .page.odd  { padding: 14mm 15mm 16mm 19mm; }
     .page:last-child { page-break-after: auto; break-after: auto; }
     .tabular { font-variant-numeric: tabular-nums; }
-    .top-stripe {
-      position: absolute;
-      top: 0; left: 0; right: 0;
-      height: 2mm;
-      background: linear-gradient(90deg, var(--red) 0%, #7c2d5e 28%, var(--blue) 68%, var(--blue-bright) 100%);
-    }
     .p-header {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding-bottom: 3mm;
-      margin-bottom: 6mm;
-      border-bottom: 0.3mm solid #e2e8f0;
+      padding-bottom: 2.5mm;
+      margin-bottom: 4.5mm;
+      border-bottom: 0.35mm solid #cbd5e1;
       font-size: 8.5pt;
       color: var(--muted);
     }
@@ -67,36 +63,44 @@
     }
     .p-footer {
       position: absolute;
-      left: 16mm; right: 16mm; bottom: 9mm;
+      left: 16mm; right: 16mm; bottom: 8mm;
       display: flex;
       align-items: center;
       justify-content: space-between;
       font-size: 8pt;
-      color: #94a3b8;
-      border-top: 0.25mm solid #e2e8f0;
+      color: #526071;
+      border-top: 0.35mm solid #cbd5e1;
       padding-top: 2mm;
     }
-    .page.even .p-footer { left: 15mm; right: 19mm; }
-    .page.odd  .p-footer { left: 19mm; right: 15mm; }
+    /* Mirror page numbers to the outer edge on facing spreads */
+    .page.even .p-footer {
+      left: 15mm;
+      right: 19mm;
+      flex-direction: row-reverse;
+    }
+    .page.odd .p-footer {
+      left: 19mm;
+      right: 15mm;
+    }
 
     h2.sec-title {
       font-size: 19pt;
       font-weight: 800;
       color: var(--ink);
       line-height: 1.25;
-      margin-bottom: 2.5mm;
+      margin-bottom: 2mm;
     }
     .sec-lead {
       font-size: 10pt;
       color: #475569;
-      line-height: 1.6;
-      margin-bottom: 5.5mm;
+      line-height: 1.55;
+      margin-bottom: 4mm;
     }
     .card {
       background: var(--soft);
-      border: 0.3mm solid var(--line);
+      border: 0.35mm solid var(--line);
       border-radius: 3mm;
-      padding: 4.5mm 5mm;
+      padding: 4mm 4.8mm;
     }
     .card.accent { border-left: 1.2mm solid var(--blue); }
     .card.red { border-left: 1.2mm solid var(--red); }
@@ -104,17 +108,17 @@
       font-size: 11.2pt;
       font-weight: 800;
       color: var(--ink);
-      margin-bottom: 1.8mm;
+      margin-bottom: 1.6mm;
     }
     .card p, .card li {
       font-size: 9pt;
       color: #334155;
-      line-height: 1.55;
+      line-height: 1.52;
     }
-    .card ul { padding-left: 4mm; display: flex; flex-direction: column; gap: 1.2mm; }
+    .card ul { padding-left: 4mm; display: flex; flex-direction: column; gap: 1.1mm; }
     .shot {
       background: #fff;
-      border: 0.3mm solid #cbd5e1;
+      border: 0.35mm solid var(--line);
       border-radius: 2.5mm;
       overflow: hidden;
       box-shadow: 0 2mm 5mm rgba(15, 41, 74, 0.07);
@@ -122,23 +126,22 @@
     .shot img { width: 100%; height: auto; display: block; }
     .shot-cap {
       font-size: 7.5pt;
-      color: #475569;
-      background: #f8fafc;
-      padding: 1.5mm 2.8mm;
-      border-top: 0.25mm solid #e2e8f0;
+      color: #334155;
+      background: var(--soft-alt);
+      padding: 1.4mm 2.8mm;
+      border-top: 0.35mm solid #cbd5e1;
       font-weight: 600;
     }
     .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 4mm; }
-    .gap-sm { display: flex; flex-direction: column; gap: 3.5mm; }
-    .gap-md { display: flex; flex-direction: column; gap: 5mm; }
+    .gap-sm { display: flex; flex-direction: column; gap: 3.2mm; }
+    .gap-md { display: flex; flex-direction: column; gap: 4.5mm; }
 
     /* Cover P1 */
     .p-cover {
-      padding: 20mm 18mm 18mm;
+      padding: 18mm 18mm 15mm;
       background:
-        radial-gradient(circle at 80% 35%, rgba(26, 115, 232, 0.12) 0%, rgba(26, 115, 232, 0) 46%),
-        radial-gradient(circle at 12% 88%, rgba(200, 30, 30, 0.06) 0%, rgba(200, 30, 30, 0) 38%),
-        linear-gradient(180deg, #ffffff 0%, #f1f5fb 100%);
+        radial-gradient(circle at 80% 35%, rgba(26, 115, 232, 0.14) 0%, rgba(26, 115, 232, 0) 48%),
+        linear-gradient(180deg, #ffffff 0%, #e4ecf5 100%);
       justify-content: space-between;
     }
     .cover-top {
@@ -154,7 +157,7 @@
     }
     .cover-tag {
       font-size: 9pt; font-weight: 700; color: var(--blue-dark);
-      background: #eaf1fb; border: 0.3mm solid #bfdbfe;
+      background: var(--soft-blue); border: 0.35mm solid #93b9e8;
       padding: 1.5mm 4mm; border-radius: 99px;
     }
     .cover-hero {
@@ -163,7 +166,7 @@
     }
     .cover-hero img {
       width: 100%;
-      max-height: 126mm;
+      max-height: 118mm;
       object-fit: contain;
     }
     .cover-eyebrow {
@@ -189,7 +192,7 @@
     }
     .cover-meta {
       display: flex; justify-content: space-between; align-items: center;
-      padding-top: 4mm; border-top: 0.4mm solid #cbd5e1;
+      padding-top: 4mm; border-top: 0.4mm solid var(--line);
       font-size: 9.2pt; color: #475569;
     }
     .cover-meta a {
@@ -199,31 +202,31 @@
     }
 
     /* TOC P2 */
-    .toc-list { display: flex; flex-direction: column; gap: 3mm; margin-bottom: 8mm; }
+    .toc-list { display: flex; flex-direction: column; gap: 2.6mm; margin-bottom: 6mm; }
     .toc-item {
       display: flex; align-items: baseline; justify-content: space-between;
-      padding: 2.8mm 0;
-      border-bottom: 0.3mm dashed #cbd5e1;
+      padding: 2.6mm 0;
+      border-bottom: 0.35mm dashed var(--line);
     }
     .toc-left { display: flex; align-items: baseline; gap: 3.5mm; }
     .toc-no {
       font-family: 'Inter', sans-serif; font-size: 10pt; font-weight: 800; color: var(--blue); width: 8mm;
     }
     .toc-name { font-size: 11pt; font-weight: 700; color: var(--ink); }
-    .toc-pg { font-family: 'Inter', sans-serif; font-size: 9.5pt; font-weight: 700; color: #64748b; }
+    .toc-pg { font-family: 'Inter', sans-serif; font-size: 9.5pt; font-weight: 700; color: #475569; }
     .manifesto {
       background: linear-gradient(135deg, #003575 0%, #0056b3 100%);
       color: #ffffff;
       border-radius: 3.5mm;
-      padding: 6.5mm 7mm;
+      padding: 6mm 6.5mm;
       margin-top: auto;
     }
     .manifesto h3 { font-size: 12.5pt; margin-bottom: 2.5mm; }
-    .manifesto p { font-size: 9.2pt; color: #dbeafe; line-height: 1.65; margin-bottom: 3.5mm; }
+    .manifesto p { font-size: 9.2pt; color: #dbeafe; line-height: 1.6; margin-bottom: 3.5mm; }
     .pillars { display: grid; grid-template-columns: repeat(3, 1fr); gap: 3mm; }
     .pillar {
-      background: rgba(255,255,255,0.12);
-      border: 0.25mm solid rgba(255,255,255,0.22);
+      background: rgba(255,255,255,0.14);
+      border: 0.3mm solid rgba(255,255,255,0.28);
       border-radius: 2mm;
       padding: 3mm;
     }
@@ -239,29 +242,29 @@
       padding: 2.5mm 3mm; font-weight: 700;
     }
     table.clean td {
-      padding: 2.6mm 3mm; border-bottom: 0.25mm solid #dbe4ef; vertical-align: top; line-height: 1.5;
+      padding: 2.6mm 3mm; border-bottom: 0.35mm solid var(--line); vertical-align: top; line-height: 1.5;
     }
-    table.clean tr:nth-child(even) td { background: #f8fafc; }
+    table.clean tr:nth-child(even) td { background: var(--soft-alt); }
 
     /* Spread blueprint P4-P5 */
     .bp-band {
-      border-radius: 3mm; padding: 4.5mm 5mm; border: 0.3mm solid var(--line);
+      border-radius: 3mm; padding: 4.2mm 4.8mm; border: 0.35mm solid var(--line);
     }
-    .bp-band.top { background: #eff6ff; border-color: #bfdbfe; }
+    .bp-band.top { background: var(--soft-blue); border-color: #93b9e8; }
     .bp-band.bot { background: var(--blue-dark); color: #fff; border-color: var(--blue-dark); }
     .bp-band-title { font-size: 9.5pt; font-weight: 800; color: var(--blue-dark); margin-bottom: 2.5mm; }
     .bp-band.bot .bp-band-title { color: #fde68a; }
     .chip-wrap { display: flex; flex-wrap: wrap; gap: 2.2mm; }
     .chip {
-      background: #fff; border: 0.25mm solid #cbd5e1; border-radius: 1.8mm;
+      background: #fff; border: 0.35mm solid var(--line); border-radius: 1.8mm;
       padding: 1.4mm 2.8mm; font-size: 8.2pt; font-weight: 600; color: var(--ink);
     }
     .bp-band.bot .chip {
-      background: rgba(255,255,255,0.12); border-color: rgba(255,255,255,0.24); color: #fff;
+      background: rgba(255,255,255,0.14); border-color: rgba(255,255,255,0.28); color: #fff;
     }
     .step-card {
-      background: #ffffff; border: 0.3mm solid #cbd5e1; border-left: 1.5mm solid var(--blue);
-      border-radius: 2.5mm; padding: 4mm 4.5mm;
+      background: #ffffff; border: 0.35mm solid var(--line); border-left: 1.5mm solid var(--blue);
+      border-radius: 2.5mm; padding: 3.6mm 4.5mm;
     }
     .step-card.red { border-left-color: var(--red); }
     .step-head { display: flex; align-items: baseline; justify-content: space-between; margin-bottom: 1.5mm; }
@@ -269,26 +272,26 @@
     .step-head span { font-family: 'Inter', sans-serif; font-size: 8pt; font-weight: 800; color: var(--blue); }
     .step-card.red .step-head span { color: var(--red); }
     .step-card p { font-size: 8.6pt; color: #334155; line-height: 1.5; margin-bottom: 1.5mm; }
-    .step-docs { font-size: 7.8pt; color: #64748b; background: #f4f7fb; padding: 1.4mm 2.5mm; border-radius: 1.5mm; }
+    .step-docs { font-size: 7.8pt; color: #475569; background: var(--soft); padding: 1.4mm 2.5mm; border-radius: 1.5mm; }
 
     /* Stat pills */
     .kpi-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 3mm; }
     .kpi {
-      background: #fff; border: 0.3mm solid #cbd5e1; border-radius: 2.5mm;
-      padding: 2.6mm; text-align: center;
+      background: #fff; border: 0.35mm solid var(--line); border-radius: 2.5mm;
+      padding: 2.4mm; text-align: center;
     }
     .kpi strong { display: block; font-family: 'Inter', sans-serif; font-size: 13pt; color: var(--blue); }
-    .kpi span { font-size: 7.6pt; color: #64748b; }
+    .kpi span { font-size: 7.6pt; color: #475569; }
 
     /* Module block P9-P10 */
     .mod-block {
-      background: var(--soft); border: 0.3mm solid var(--line);
+      background: var(--soft); border: 0.35mm solid var(--line);
       border-top: 1.2mm solid var(--blue); border-radius: 3mm;
-      padding: 4mm 4.5mm;
+      padding: 3.8mm 4.5mm;
     }
     .mod-block.red { border-top-color: var(--red); }
     .mod-block-head {
-      display: flex; align-items: center; gap: 2.5mm; margin-bottom: 2mm;
+      display: flex; align-items: center; gap: 2.5mm; margin-bottom: 1.8mm;
     }
     .mod-badge {
       font-family: 'Inter', sans-serif; font-size: 8pt; font-weight: 800;
@@ -296,7 +299,7 @@
     }
     .mod-block.red .mod-badge { background: var(--red); }
     .mod-block h3 { font-size: 11.5pt; color: var(--ink); }
-    .mod-block p { font-size: 8.6pt; color: #334155; line-height: 1.58; }
+    .mod-block p { font-size: 8.6pt; color: #334155; line-height: 1.55; }
 
     /* Back Cover P12 */
     .p-back {
@@ -304,21 +307,21 @@
         radial-gradient(circle at 82% 20%, rgba(26, 115, 232, 0.25) 0%, rgba(26, 115, 232, 0) 45%),
         linear-gradient(155deg, #003575 0%, #004494 55%, #0056b3 100%);
       color: #fff;
-      padding: 22mm 18mm 18mm;
+      padding: 18mm 18mm 15mm;
       justify-content: space-between;
       text-align: center;
     }
     .back-logo { display: flex; flex-direction: column; align-items: center; gap: 3mm; }
     .back-logo span { font-family: 'Inter', sans-serif; font-size: 18pt; font-weight: 800; }
     .back-mid h2 { font-size: 23pt; font-weight: 800; margin-bottom: 3mm; }
-    .back-mid p { font-size: 10.5pt; color: #dbeafe; line-height: 1.65; margin-bottom: 8mm; }
+    .back-mid p { font-size: 10.5pt; color: #dbeafe; line-height: 1.65; margin-bottom: 6mm; }
     .qr-white {
       display: inline-block;
       background: #ffffff;
       padding: 6mm;
       border-radius: 4mm;
       box-shadow: 0 5mm 14mm rgba(0, 0, 0, 0.25);
-      margin-bottom: 7mm;
+      margin-bottom: 5.5mm;
     }
     .qr-white img { width: 42mm; height: auto; display: block; }
     .qr-white strong { display: block; margin-top: 2.5mm; font-size: 9.5pt; color: var(--ink); }
@@ -327,20 +330,19 @@
       max-width: 156mm; margin: 0 auto;
     }
     .contact-item {
-      background: rgba(255,255,255,0.12);
-      border: 0.25mm solid rgba(255,255,255,0.22);
+      background: rgba(255,255,255,0.14);
+      border: 0.3mm solid rgba(255,255,255,0.28);
       border-radius: 2.5mm; padding: 3.5mm 4.5mm;
     }
     .contact-item .lbl { display: block; font-size: 8pt; color: #bfdbfe; margin-bottom: 0.8mm; }
     .contact-item a, .contact-item strong { color: #fff; text-decoration: none; font-size: 9.5pt; font-weight: 700; }
-    .back-note { font-size: 8pt; color: #cbd5e1; line-height: 1.5; max-width: 156mm; margin: 0 auto; }
+    .back-note { font-size: 8pt; color: #e2e8f0; line-height: 1.5; max-width: 156mm; margin: 0 auto; }
   </style>
 </head>
 <body>
 
   <!-- P1 封面 -->
   <section class="page p-cover">
-    <div class="top-stripe"></div>
     <div class="cover-top">
       <div class="cover-brand">
         <img src="../../site/public/images/logo.svg" width="38" height="38" alt="Lychee ERP" />
@@ -364,7 +366,6 @@
 
   <!-- P2 目录与导读（左） -->
   <section class="page even">
-    <div class="top-stripe"></div>
     <div class="p-header"><span class="kicker">目录与导读</span><span>Lychee ERP 产品手册</span></div>
     <h2 class="sec-title">内容索引</h2>
     <p class="sec-lead">本手册基于系统已实现且可验证的能力整理，聚焦纯粹的系统核心价值、业务闭环与平台治理边界。</p>
@@ -394,12 +395,11 @@
 
   <!-- P3 01 挑战与核心价值（右） -->
   <section class="page odd">
-    <div class="top-stripe"></div>
     <div class="p-header"><span class="kicker">01 · 挑战与核心价值</span><span>Lychee ERP 产品手册</span></div>
     <h2 class="sec-title">从数据分散到数字化核心</h2>
     <p class="sec-lead">业务规模扩大后，依赖电子表格、聊天记录与分散单据维持运转，往往最先卡在数据失真、库存积压、报废浪费与生产协同低效上。Lychee ERP 让系统资料准确可信、业务执行高效透明、经营成本有据可控。</p>
 
-    <div class="gap-sm" style="margin-bottom: 5.5mm;">
+    <div class="gap-sm" style="margin-bottom: 3.5mm;">
       <div class="card accent">
         <h3>资料准确与决策依据</h3>
         <p><strong>断点：</strong>基础资料分散、口径不一，库存、成本与订单进度靠人工汇总拼凑。<br/><strong>转变：</strong>单一主数据、MRP 冻结快照与可解释性、工单齐套汇总、管理监测（健康巡检 / 日进度）与 GR/IR 余额分析，支撑可靠决策。</p>
@@ -418,8 +418,8 @@
       </div>
     </div>
 
-    <div class="shot" style="margin-top: auto;">
-      <img src="../assets/sd03-sales-order-workbench.png" alt="Lychee ERP 销售订单工作台" />
+    <div class="shot" style="margin-top: auto; flex-shrink: 0;">
+      <img src="../assets/sd03-sales-order-workbench.png" alt="Lychee ERP 销售订单工作台" style="max-height: 76mm; object-fit: contain; background: #ffffff;" />
       <div class="shot-cap">一体化业务工作台示例（SD03 · 虚构鞋业示例数据）</div>
     </div>
     <div class="p-footer tabular"><span>Lychee ERP — 构建您企业的数字化核心</span><span>P3</span></div>
@@ -427,7 +427,6 @@
 
   <!-- P4 全景蓝图（左） -->
   <section class="page even">
-    <div class="top-stripe"></div>
     <div class="p-header"><span class="kicker">02 · 数字化核心全景蓝图（左页）</span><span>三层架构 · 端到端闭环</span></div>
     <h2 class="sec-title">洞察、闭环与治理一体</h2>
     <p class="sec-lead">Lychee ERP 并非单据功能的简单堆叠，而是由管理洞察、六步端到端业务闭环与平台底座构成的一体化经营核心。</p>
@@ -469,7 +468,6 @@
 
   <!-- P5 全景蓝图（右） -->
   <section class="page odd">
-    <div class="top-stripe"></div>
     <div class="p-header"><span class="kicker">02 · 数字化核心全景蓝图（右页）</span><span>三层架构 · 端到端闭环</span></div>
     <h2 class="sec-title">从执行协同到业财关账</h2>
     <p class="sec-lead">ADM（系统管理）与 RPT（报表中心）作为横切支撑层贯穿全部六步环节，确保数据同源、权限可控、全程可回溯。</p>
@@ -512,7 +510,6 @@
 
   <!-- P6 核心能力①② BOM 与溯源（左） -->
   <section class="page even">
-    <div class="top-stripe"></div>
     <div class="p-header"><span class="kicker">03 · 核心能力 ①②</span><span>主数据、深层 BOM 与全链路溯源</span></div>
     <h2 class="sec-title">深层多级 BOM 与全链路溯源</h2>
     <div class="gap-sm" style="flex:1;">
@@ -557,7 +554,6 @@
 
   <!-- P7 核心能力③④ MRP 与工单（右） -->
   <section class="page odd">
-    <div class="top-stripe"></div>
     <div class="p-header"><span class="kicker">03 · 核心能力 ③④</span><span>MRP 运算与工单管控</span></div>
     <h2 class="sec-title">MRP 可解释引擎与防错减废</h2>
     <div class="gap-sm" style="flex:1;">
@@ -597,7 +593,6 @@
 
   <!-- P8 核心能力⑤⑥ 业财与单据（左） -->
   <section class="page even">
-    <div class="top-stripe"></div>
     <div class="p-header"><span class="kicker">03 · 核心能力 ⑤⑥</span><span>业财一体与专业单据输出</span></div>
     <h2 class="sec-title">业财同源关账与高清 PDF 输出</h2>
     <div class="gap-sm" style="flex:1;">
@@ -643,7 +638,6 @@
 
   <!-- P9 九大模块（上）（右） -->
   <section class="page odd">
-    <div class="top-stripe"></div>
     <div class="p-header"><span class="kicker">04 · 九大模块能力全景（上）</span><span>基础、主数据与核心业务链</span></div>
     <h2 class="sec-title">基础与核心业务链模块</h2>
     <p class="sec-lead">按企业经营职责精细划分，菜单与操作权限按岗位授权、按需使用。</p>
@@ -678,7 +672,6 @@
 
   <!-- P10 九大模块（下）（左） -->
   <section class="page even">
-    <div class="top-stripe"></div>
     <div class="p-header"><span class="kicker">04 · 九大模块能力全景（下）</span><span>财务与成本 · 平台与支撑</span></div>
     <h2 class="sec-title">财务与平台支撑模块</h2>
     <p class="sec-lead">将财务核算、报表输出与安全治理沉淀在同一套核心中，保障长期稳健运行。</p>
@@ -705,7 +698,6 @@
 
   <!-- P11 资料安全与治理（右） -->
   <section class="page odd">
-    <div class="top-stripe"></div>
     <div class="p-header"><span class="kicker">05 · 资料安全、治理与支撑</span><span>Lychee ERP 产品手册</span></div>
     <h2 class="sec-title">平台治理与企业级资料安全</h2>
     <p class="sec-lead">一套可长期使用的数字化核心，除了跑通业务主链，还必须具备清晰的权限边界、稳定的数据运维工具与可回溯的操作留痕。</p>
@@ -754,7 +746,7 @@
       <h2>构建您企业的数字化核心</h2>
       <p>严谨架构 · 持续打磨 · 长期同行<br/>欢迎扫码或邮件联系预约演示。</p>
       <div class="qr-white">
-        <img src="../../site/public/images/wechat-qr.png" alt="微信扫码联系" />
+        <img src="../assets/wechat-qr.png" alt="微信扫码联系" />
         <strong>微信扫码联系 / 预约演示</strong>
       </div>
       <div class="contact-grid">
