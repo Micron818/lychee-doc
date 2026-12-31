@@ -21,6 +21,7 @@ CREATE TABLE lychee_erp.inspection_decisions
 
 ALTER TABLE lychee_erp.inspection_decisions ADD CONSTRAINT inspection_decisions_pkey PRIMARY KEY (id);
 ALTER TABLE lychee_erp.inspection_decisions ADD CONSTRAINT ck_inspection_decisions_qty_positive CHECK (quantity > 0);
+ALTER TABLE lychee_erp.inspection_decisions ADD CONSTRAINT uk_inspection_decisions_order_item_no UNIQUE (tenant_id, inspection_order_id, item_no);
 CREATE INDEX idx_inspection_decisions_order ON lychee_erp.inspection_decisions (inspection_order_id ASC);
 
 ALTER TABLE lychee_erp.inspection_decisions ADD CONSTRAINT fk_inspection_decisions_tenant FOREIGN KEY (tenant_id) REFERENCES lychee_erp.tenants (id) ON DELETE No Action ON UPDATE No Action;

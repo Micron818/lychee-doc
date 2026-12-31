@@ -29,6 +29,7 @@ CREATE TABLE lychee_erp.inspection_results
 
 ALTER TABLE lychee_erp.inspection_results ADD CONSTRAINT inspection_results_pkey PRIMARY KEY (id);
 ALTER TABLE lychee_erp.inspection_results ADD CONSTRAINT uk_inspection_results_order_sample UNIQUE (tenant_id, inspection_order_id, inspection_characteristic_id, sample_no);
+ALTER TABLE lychee_erp.inspection_results ADD CONSTRAINT uk_inspection_results_order_item_no UNIQUE (tenant_id, inspection_order_id, item_no);
 CREATE INDEX idx_inspection_results_order ON lychee_erp.inspection_results (inspection_order_id ASC);
 
 ALTER TABLE lychee_erp.inspection_results ADD CONSTRAINT fk_inspection_results_tenant FOREIGN KEY (tenant_id) REFERENCES lychee_erp.tenants (id) ON DELETE No Action ON UPDATE No Action;

@@ -7,17 +7,20 @@
 
 ## 1. Liquibase 迁移策略
 
-- **禁止修改**已发布的 `baseline/01-schema.sql` 与 `baseline/02-template-tenant.sql`。
-- 新增增量脚本置于 `lychee-erp/src/main/resources/db/changelog/v2/2026/`（或按实施当年目录，如 `v2/2027/`），建议拆分为两个有序脚本：
-  1. `MMdd-001-qm-drop-legacy-and-create-schema.sql`：删除旧 5 张 `inspection_*` 空表并创建新表、索引、外键，扩展 `material_factories` 与 `stock_transactions`。
-  2. `MMdd-002-qm-menus-and-permissions.sql`：面向全部租户按自然键（`menus.path`、`roles.code`）分三段写入 QM 菜单、权限与角色授权（严禁写死 `tenant_id = 1`）。
-- 文档同步：实施完成后同步更新：
-  - `lychee-doc/system_design/database/sql/schema_tables/QM/*.sql`
-  - `lychee-doc/system_design/database/QM_schema_design.md`
-  - `lychee-doc/system_design/database/sql/schema_tables/MM/material_factories.sql` 与 `MM_schema_design.md`
-  - `lychee-doc/system_design/database/sql/schema_tables/WM/stock_transactions.sql` 与 `WM_schema_design.md`
-  - `lychee-doc/system_design/database/sql/clear_test_data_before_go_live.sql`（加入 `inspection_decisions`）
-- 新建表为业务主档/单据表，**无需**加入 `provision-tenant.sql` 复制清单（仅菜单/权限按既有机制复制）。
+- **禁止修改**已发布的 `baseline/01-schema.sql`、`baseline/02-template-tenant.sql` 及已落盘执行的增量脚本。
+- P0 已落盘脚本（`lychee-erp/src/main/resources/db/changelog/v2/2026/`）：
+  1. `1231-001-qm-drop-legacy-and-create-schema.sql`：删旧 5 张表 + 建新 6 张表 + 扩展 `material_factories` 与 `stock_transactions` + 更新 `stock_on_hand` 列注释。
+  2. `1231-002-qm-menus-and-permissions.sql`：全租户按自然键写入 `/qm` 菜单、权限，当前仅授予系统角色 `Admin`（模板租户当前也只有 `Admin`，业务角色上线后由管理员授权）。
+- **P0.5 必补增量脚本**：
+  3. `1231-003-qm-doc-rule-and-constraints.sql`：
+     - 面向全租户（**含模板租户 `lychee-template`**）按 `NOT EXISTS` 幂等插入 `sys_doc_rule`：`rule_code = 'INSPECTION_ORDER'`, `prefix = 'IQ'`, `date_format = 'yyyyMMdd'`, `seq_length = 4`, `reset_type = 'DAILY'`, `item_first_no = 1`, `item_step = 1`, `is_item_manual_edit = false`（新租户由 `provision-tenant.sql` 从模板租户复制 `sys_doc_rule`）。
+     - 补齐 4 类表级约束：
+       - `inspection_orders`：`CHECK (quantity > 0)`
+       - `inspection_plans`：`CHECK (valid_to IS NULL OR valid_to >= valid_from)`
+       - `inspection_plan_items`：`CHECK (lower_limit IS NULL OR upper_limit IS NULL OR lower_limit <= upper_limit)`
+       - `inspection_results`、`inspection_decisions`：`UNIQUE (tenant_id, inspection_order_id, item_no)`
+- 文档同步：每次增量后同步更新 `system_design/database/sql/schema_tables/` 下对应完整建表脚本与 `*_schema_design.md`。
+- 新建的 6 张 QM 表为业务主档/单据表，**无需**加入 `provision-tenant.sql` 复制清单；但**编号规则 `sys_doc_rule` 必须存在于模板租户**（已通过 `1231-003` 覆盖）。
 
 ---
 
@@ -110,6 +113,7 @@ DROP TABLE IF EXISTS lychee_erp.inspection_characteristics CASCADE;
 - 唯一约束：
   - `uk_inspection_plans_tenant_code (tenant_id, code)`
   - `uk_inspection_plans_biz (tenant_id, factory_id, material_id, inspection_type, version)`
+- 校验约束（`1231-003`）：`ck_inspection_plans_valid_dates CHECK (valid_to IS NULL OR valid_to >= valid_from)`
 - 索引：`idx_inspection_plans_lookup (tenant_id, factory_id, material_id, inspection_type, active_status)`
 
 ### 5.3 `inspection_plan_items`（检验计划明细）
@@ -131,6 +135,7 @@ DROP TABLE IF EXISTS lychee_erp.inspection_characteristics CASCADE;
 - 唯一约束：
   - `uk_inspection_plan_items_no (tenant_id, inspection_plan_id, item_no)`
   - `uk_inspection_plan_items_char (tenant_id, inspection_plan_id, inspection_characteristic_id)`
+- 校验约束（`1231-003`）：`ck_inspection_plan_items_limits CHECK (lower_limit IS NULL OR upper_limit IS NULL OR lower_limit <= upper_limit)`
 
 ### 5.4 `inspection_orders`（检验单主档）
 
@@ -163,6 +168,7 @@ DROP TABLE IF EXISTS lychee_erp.inspection_characteristics CASCADE;
 | `remarks` | `text` | NULL | 备注 |
 
 - 唯一约束：`uk_inspection_orders_tenant_code (tenant_id, code)`
+- 校验约束（`1231-003`）：`ck_inspection_orders_qty_positive CHECK (quantity > 0)`
 - 索引：
   - `idx_inspection_orders_factory_status (tenant_id, factory_id, status, inspection_date)`
   - `idx_inspection_orders_material (tenant_id, material_id, batch_no)`
@@ -199,7 +205,9 @@ DROP TABLE IF EXISTS lychee_erp.inspection_characteristics CASCADE;
 | `defect_code` | `varchar(50)` | NULL | 不良代码（预留，P4 可接 `defect_codes` 主档） |
 | `remarks` | `text` | NULL | 备注 |
 
-- 唯一约束：`uk_inspection_results_order_sample (tenant_id, inspection_order_id, inspection_characteristic_id, sample_no)`
+- 唯一约束：
+  - `uk_inspection_results_order_sample (tenant_id, inspection_order_id, inspection_characteristic_id, sample_no)`
+  - `uk_inspection_results_order_item_no (tenant_id, inspection_order_id, item_no)`（`1231-003`）
 - 索引：`idx_inspection_results_order (inspection_order_id)`
 
 ### 5.6 `inspection_decisions`（数量处置明细，支持部分处决）
@@ -218,6 +226,7 @@ DROP TABLE IF EXISTS lychee_erp.inspection_characteristics CASCADE;
 | `defect_code` | `varchar(50)` | NULL | 不良原因代码（可选） |
 | `remarks` | `text` | NULL | 处置说明（`CONCESSION` 特采时建议必填） |
 
+- 唯一约束：`uk_inspection_decisions_order_item_no (tenant_id, inspection_order_id, item_no)`（`1231-003`）
 - 约束：
   - `ck_inspection_decisions_qty_positive CHECK (quantity > 0)`
   - 过账业务校验：`SUM(quantity) = inspection_orders.quantity`（6 位小数精确相等）
@@ -245,12 +254,13 @@ ALTER TABLE lychee_erp.stock_transactions
     ADD COLUMN stock_type character varying(20) NULL;
 ```
 
-- 存量历史流水可保留 `NULL`（或视需要回填 `'UNRESTRICTED'`）；新写入流水记录实际发生变更的 `stock_type`（`UNRESTRICTED` / `INSPECTION` / `BLOCKED`）。
+- 存量历史流水可保留 `NULL`；新写入流水记录实际发生变更的 `stock_type`（`UNRESTRICTED` / `INSPECTION` / `BLOCKED`）。
 - 检验单过账时每条 `inspection_decisions` 写两条 `INSPECTION_DECISION` 流水：
-  1. 源仓源批：`stock_type = INSPECTION`，`out_quantity = quantity`
-  2. 目标仓源批：`stock_type = to_stock_type`，`in_quantity = quantity`
+  1. 源仓源批：`stock_type = INSPECTION`，`out_quantity = quantity`，`before/after_quantity` 为源仓 `qa_quantity` 桶余额
+  2. 目标仓源批：`stock_type = to_stock_type`，`in_quantity = quantity`，`before/after_quantity` 为目标仓对应桶余额
   - 冲销时沿用 `INSPECTION_DECISION`，进出方向对调。
-  - `unit_cost` 记法：同公司内状态转换不改成本，沿用 `StockLedgerUnitCostResolver`（或写 `0`，需注意进耗存汇总排除或单独统计 `INSPECTION_DECISION`）。
+  - **统计与成本口径**（详见 `02-目标架构与业务流程.md` §3.3）：成本汇总排除 `STOCK_TRANSFER` 与 `INSPECTION_DECISION`；进耗存本期发生排除**同仓**转桶、保留**跨仓**变动；期初与关账对账保留全部流水。
+  - `unit_cost` 沿用 `StockLedgerUnitCostResolver`（数量记账政策记 `0`），同公司转桶不抛会计凭证。
 
 ---
 
@@ -267,7 +277,8 @@ ALTER TABLE lychee_erp.stock_transactions
 | `/qm/inspection-plans` | `QM02` | `menu.qm.inspectionPlans` | `read`, `create`, `update`, `delete` |
 | `/qm/inspection-orders` | `QM03` | `menu.qm.inspectionOrders` | `read`, `create`, `update`, `delete`, `post`, `reverse` |
 
-> 权限码严格遵循 `backend-development.mdc`：过账用 `post`、冲销用 `reverse`，不复用 `update`。
+> 权限码严格遵循 `backend-development.mdc`：过账用 `post`、冲销用 `reverse`，不复用 `update`。  
+> 授权说明：`1231-002` 仅授予 `Admin`（模板租户当前亦仅有 `Admin` 系统角色）；业务角色上线后由租户管理员在角色管理页按需分配。
 
 ### 7.2 资料范围（`@DataScopeResource`）
 
@@ -279,6 +290,8 @@ ALTER TABLE lychee_erp.stock_transactions
 | `InspectionOrder` | `FACTORY` | `factoryId` |
 | `InspectionResult` | 继承 `InspectionOrder` | `inspectionOrderId` |
 | `InspectionDecision` | 继承 `InspectionOrder` | `inspectionOrderId` |
+
+> 说明：与收货单（`GoodsReceipt`）保持一致，检验单按 **`FACTORY` 维度**隔离；拥有工厂权限的用户可见该工厂下全部检验单。暂不叠加强制 `WAREHOUSE` 维度限制（仓级权限用户若后续需要限制跨仓检验单可见性，二期再评）。
 
 ### 7.3 接口前缀规范
 

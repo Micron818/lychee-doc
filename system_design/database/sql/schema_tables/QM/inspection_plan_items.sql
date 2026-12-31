@@ -22,6 +22,7 @@ CREATE TABLE lychee_erp.inspection_plan_items
 ALTER TABLE lychee_erp.inspection_plan_items ADD CONSTRAINT inspection_plan_items_pkey PRIMARY KEY (id);
 ALTER TABLE lychee_erp.inspection_plan_items ADD CONSTRAINT uk_inspection_plan_items_no UNIQUE (tenant_id, inspection_plan_id, item_no);
 ALTER TABLE lychee_erp.inspection_plan_items ADD CONSTRAINT uk_inspection_plan_items_char UNIQUE (tenant_id, inspection_plan_id, inspection_characteristic_id);
+ALTER TABLE lychee_erp.inspection_plan_items ADD CONSTRAINT ck_inspection_plan_items_limits CHECK (lower_limit IS NULL OR upper_limit IS NULL OR lower_limit <= upper_limit);
 CREATE INDEX idx_inspection_plan_items_plan ON lychee_erp.inspection_plan_items (inspection_plan_id ASC);
 
 ALTER TABLE lychee_erp.inspection_plan_items ADD CONSTRAINT fk_inspection_plan_items_tenant FOREIGN KEY (tenant_id) REFERENCES lychee_erp.tenants (id) ON DELETE No Action ON UPDATE No Action;

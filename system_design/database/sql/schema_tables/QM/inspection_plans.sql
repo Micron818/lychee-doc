@@ -23,6 +23,7 @@ CREATE TABLE lychee_erp.inspection_plans
 ALTER TABLE lychee_erp.inspection_plans ADD CONSTRAINT inspection_plans_pkey PRIMARY KEY (id);
 ALTER TABLE lychee_erp.inspection_plans ADD CONSTRAINT uk_inspection_plans_tenant_code UNIQUE (tenant_id, code);
 ALTER TABLE lychee_erp.inspection_plans ADD CONSTRAINT uk_inspection_plans_biz UNIQUE (tenant_id, factory_id, material_id, inspection_type, version);
+ALTER TABLE lychee_erp.inspection_plans ADD CONSTRAINT ck_inspection_plans_valid_dates CHECK (valid_to IS NULL OR valid_to >= valid_from);
 CREATE INDEX idx_inspection_plans_lookup ON lychee_erp.inspection_plans (tenant_id, factory_id, material_id, inspection_type, active_status);
 
 ALTER TABLE lychee_erp.inspection_plans ADD CONSTRAINT fk_inspection_plans_tenant FOREIGN KEY (tenant_id) REFERENCES lychee_erp.tenants (id) ON DELETE No Action ON UPDATE No Action;

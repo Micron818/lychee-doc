@@ -35,6 +35,7 @@ CREATE TABLE lychee_erp.inspection_orders
 
 ALTER TABLE lychee_erp.inspection_orders ADD CONSTRAINT inspection_orders_pkey PRIMARY KEY (id);
 ALTER TABLE lychee_erp.inspection_orders ADD CONSTRAINT uk_inspection_orders_tenant_code UNIQUE (tenant_id, code);
+ALTER TABLE lychee_erp.inspection_orders ADD CONSTRAINT ck_inspection_orders_qty_positive CHECK (quantity > 0);
 CREATE INDEX idx_inspection_orders_factory_status ON lychee_erp.inspection_orders (tenant_id, factory_id, status, inspection_date);
 CREATE INDEX idx_inspection_orders_material ON lychee_erp.inspection_orders (tenant_id, material_id, batch_no);
 CREATE INDEX idx_inspection_orders_source ON lychee_erp.inspection_orders (tenant_id, source_doc_type, source_doc_id, source_doc_item_id);

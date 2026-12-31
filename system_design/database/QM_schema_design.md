@@ -1,7 +1,7 @@
 # QM (Quality Management) 模組資料庫設計文件
 
 > 欄位以 `sql/schema_tables/QM` 與現行資料庫為準。路徑相對於本檔所在目錄 `system_design/database/`。  
-> 資料表由 `v2/2026/1231-001-qm-drop-legacy-and-create-schema.sql` 重建。後端獨立模組 `lychee-erp-qm` 於後續階段上線。
+> 資料表由 `v2/2026/1231-001-qm-drop-legacy-and-create-schema.sql` 重建；約束與取號規則由 `1231-003-qm-doc-rule-and-constraints.sql` 補齊。
 
 ## 1. 模組概述
 QM 模組負責管理企業的品質檢驗流程，包含進料檢驗 (IQC)、製程檢驗 (IPQC) 與成品出貨檢驗 (OQC/FQC)。此模組與 MM (物料)、SCM (採購收貨) 與 PP (生產) 緊密整合。
@@ -52,6 +52,7 @@ inspection_orders ── inspection_results
     *   `sampling_note`: 抽樣標準說明。
     *   `active_status`: `ACTIVE` / `INACTIVE`。
 *   **唯一約束**: `(tenant_id, factory_id, material_id, inspection_type, version)`。
+*   **校驗約束**: `valid_to IS NULL OR valid_to >= valid_from`。
 
 ### 3.3 檢驗計畫明細 (inspection_plan_items)
 *   **用途**: 定義該計畫下的具體檢驗項目與規格。
@@ -62,6 +63,7 @@ inspection_orders ── inspection_results
     *   `text_value_expected`: 預期文字結果 (如 `PASS`, `RED`)。
     *   `is_mandatory`: 是否必檢，預設 true。
 *   **唯一約束**: `(tenant_id, inspection_plan_id, item_no)`；`(tenant_id, inspection_plan_id, inspection_characteristic_id)`。
+*   **校驗約束**: 上下限皆有值時須滿足 `lower_limit <= upper_limit`。
 
 ### 3.4 檢驗單 (inspection_orders)
 *   **用途**: 檢驗執行單據。
@@ -76,6 +78,7 @@ inspection_orders ── inspection_results
     *   `overall_result`: `PENDING` / `PASSED` / `FAILED`。
     *   `usage_decision`: 匯總處置結果；混合處置時可依明細展示。
     *   `inspector_id` / `decided_by` / `decided_at`。
+*   **校驗約束**: `quantity > 0`。
 *   **部分唯一索引**: 同一來源明細在非 `REVERSED` 狀態下只能有一張有效檢驗單。
 
 ### 3.5 檢驗結果 (inspection_results)
@@ -87,7 +90,7 @@ inspection_orders ── inspection_results
     *   `measured_value` / `boolean_value` / `text_value`: 實測值。
     *   `is_passed`: 單項判定結果；未錄入時允許 `NULL`。
     *   `defect_code`: 不良代碼（預留，後續可接主檔）。
-*   **唯一約束**: `(tenant_id, inspection_order_id, inspection_characteristic_id, sample_no)`。
+*   **唯一約束**: `(tenant_id, inspection_order_id, inspection_characteristic_id, sample_no)`；`(tenant_id, inspection_order_id, item_no)`。
 
 ### 3.6 處置明細 (inspection_decisions)
 *   **用途**: 同一檢驗單的數量處置明細。
@@ -98,6 +101,7 @@ inspection_orders ── inspection_results
     *   `to_stock_type`: `ACCEPT`/`CONCESSION` → `UNRESTRICTED`；`REJECT`/`SCRAP` → `BLOCKED`。
     *   `target_warehouse_id`: 空表示同倉轉桶；非空表示移至同工廠指定倉。
     *   `defect_code` / `remarks`。
+*   **唯一約束**: `(tenant_id, inspection_order_id, item_no)`。
 
 ## 4. 列舉值 (Enums)
 
