@@ -248,32 +248,110 @@
     table.clean tr:nth-child(even) td { background: var(--soft-alt); }
 
     /* Spread blueprint P4-P5 */
+    .page.bp-spread .sec-lead {
+      min-height: 7.5mm;
+      margin-bottom: 4mm;
+    }
+    .bp-grid {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 3.4mm;
+    }
     .bp-band {
-      border-radius: 3mm; padding: 4.2mm 4.8mm; border: 0.35mm solid var(--line);
+      border-radius: 3mm; padding: 3.6mm 4.2mm; border: 0.35mm solid var(--line);
     }
-    .bp-band.top { background: var(--soft-blue); border-color: #93b9e8; }
-    .bp-band.bot { background: var(--blue-dark); color: #fff; border-color: var(--blue-dark); }
-    .bp-band-title { font-size: 9.5pt; font-weight: 800; color: var(--blue-dark); margin-bottom: 2.5mm; }
+    .bp-band.top {
+      background: var(--soft-blue); border-color: #93b9e8;
+      min-height: 33mm;
+      display: flex; flex-direction: column; gap: 2.2mm;
+    }
+    .bp-band.bot {
+      background: var(--blue-dark); color: #fff; border-color: var(--blue-dark);
+      min-height: 32mm;
+      display: flex; flex-direction: column; gap: 2.2mm;
+    }
+    .bp-band-head {
+      display: flex; align-items: baseline; justify-content: space-between; gap: 2mm;
+    }
+    .bp-band-title { font-size: 9.2pt; font-weight: 800; color: var(--blue-dark); }
+    .bp-band-sub { font-size: 7.4pt; font-weight: 600; color: #3b5f92; }
     .bp-band.bot .bp-band-title { color: #fde68a; }
-    .chip-wrap { display: flex; flex-wrap: wrap; gap: 2.2mm; }
-    .chip {
-      background: #fff; border: 0.35mm solid var(--line); border-radius: 1.8mm;
-      padding: 1.4mm 2.8mm; font-size: 8.2pt; font-weight: 600; color: var(--ink);
+    .bp-band.bot .bp-band-sub { color: #bfdbfe; }
+    .bp-top-items {
+      flex: 1;
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 2.4mm;
     }
-    .bp-band.bot .chip {
-      background: rgba(255,255,255,0.14); border-color: rgba(255,255,255,0.28); color: #fff;
+    .bp-top-item {
+      background: #fff; border: 0.35mm solid #b9d0ec; border-radius: 2mm;
+      padding: 2.4mm 2.8mm;
+      display: flex; flex-direction: column; justify-content: center; gap: 1mm;
+    }
+    .bp-top-item strong { font-size: 8.3pt; color: var(--ink); line-height: 1.3; }
+    .bp-top-item span { font-size: 7.1pt; color: #475569; line-height: 1.38; }
+    .bp-bot-items {
+      flex: 1;
+      display: grid; grid-template-columns: repeat(2, 1fr); gap: 2mm;
+    }
+    .bp-bot-item {
+      background: rgba(255,255,255,0.14); border: 0.3mm solid rgba(255,255,255,0.28);
+      border-radius: 1.8mm; padding: 1.9mm 2.8mm;
+      font-size: 8pt; font-weight: 600; color: #fff;
+      display: flex; align-items: center; gap: 1.6mm;
+    }
+    .bp-bot-item::before {
+      content: ''; width: 1.6mm; height: 1.6mm; border-radius: 99px;
+      background: #fde68a; flex-shrink: 0;
+    }
+    .bp-mid-label {
+      display: flex; align-items: center; justify-content: space-between;
+      font-size: 8.6pt; font-weight: 800; color: var(--blue);
+      letter-spacing: 0.04em;
+      padding: 0 0.5mm;
+    }
+    .bp-mid-label .bp-link {
+      font-size: 7.4pt; font-weight: 700; color: #64748b; letter-spacing: 0;
+    }
+    .bp-steps {
+      flex: 1;
+      display: flex; flex-direction: column; justify-content: space-between;
     }
     .step-card {
       background: #ffffff; border: 0.35mm solid var(--line); border-left: 1.5mm solid var(--blue);
-      border-radius: 2.5mm; padding: 3.6mm 4.5mm;
+      border-radius: 2.5mm; padding: 3.6mm 4.4mm;
+      min-height: 36mm;
+      display: flex; flex-direction: column; justify-content: space-between;
     }
     .step-card.red { border-left-color: var(--red); }
-    .step-head { display: flex; align-items: baseline; justify-content: space-between; margin-bottom: 1.5mm; }
-    .step-head strong { font-size: 11.5pt; color: var(--ink); }
-    .step-head span { font-family: 'Inter', sans-serif; font-size: 8pt; font-weight: 800; color: var(--blue); }
+    .step-head { display: flex; align-items: baseline; justify-content: space-between; margin-bottom: 1.4mm; }
+    .step-head strong { font-size: 11.4pt; color: var(--ink); }
+    .step-head span { font-family: 'Inter', sans-serif; font-size: 7.8pt; font-weight: 800; color: var(--blue); }
     .step-card.red .step-head span { color: var(--red); }
-    .step-card p { font-size: 8.6pt; color: #334155; line-height: 1.5; margin-bottom: 1.5mm; }
-    .step-docs { font-size: 7.8pt; color: #475569; background: var(--soft); padding: 1.4mm 2.5mm; border-radius: 1.5mm; }
+    .step-card p { font-size: 8.5pt; color: #334155; line-height: 1.48; margin-bottom: 1.4mm; }
+    .step-ctrl {
+      font-size: 7.6pt; color: #0f3a75; margin-bottom: 1.6mm; line-height: 1.4;
+    }
+    .step-card.red .step-ctrl { color: #8b1e1e; }
+    .step-ctrl strong { font-weight: 700; }
+    .step-docs { font-size: 7.5pt; color: #475569; background: var(--soft); padding: 1.3mm 2.4mm; border-radius: 1.5mm; line-height: 1.42; }
+    .step-arrow {
+      display: flex; align-items: center; justify-content: center;
+      height: 5mm; color: var(--blue-bright); font-size: 11pt; font-weight: 700; line-height: 1;
+      opacity: 0.85;
+    }
+    .bp-cross {
+      background: var(--soft-alt); border: 0.35mm dashed #94a3b8;
+      border-radius: 2mm; padding: 2mm 3.4mm;
+      min-height: 13mm;
+      display: flex; flex-direction: column; justify-content: center; gap: 0.6mm;
+    }
+    .bp-cross-title { font-size: 7.8pt; font-weight: 800; color: var(--blue-dark); }
+    .bp-cross-text { font-size: 7.4pt; color: #334155; line-height: 1.38; }
+    .bp-cross-flow {
+      display: flex; align-items: center; justify-content: space-between;
+      font-size: 7.3pt; font-weight: 700; color: var(--ink);
+    }
+    .bp-cross-flow span.arr { color: var(--blue); font-weight: 800; }
 
     /* Stat pills */
     .kpi-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 3mm; }
@@ -427,40 +505,77 @@
   </section>
 
   <!-- P4 全景蓝图（左） -->
-  <section class="page even">
+  <section class="page even bp-spread">
     <div class="p-header"><span class="kicker">02 · 数字化核心全景蓝图（左页）</span><span>三层架构 · 端到端闭环</span></div>
     <h2 class="sec-title">洞察、闭环与治理一体</h2>
-    <p class="sec-lead">Lychee ERP 并非单据功能的简单堆叠，而是由管理洞察、六步端到端业务闭环与平台底座构成的一体化经营核心。</p>
+    <p class="sec-lead">Lychee ERP 并非单据堆叠，而是管理洞察、六步业务闭环与平台底座的一体化经营核心。</p>
 
-    <div class="gap-md" style="flex:1;">
+    <div class="bp-grid">
       <div class="bp-band top">
-        <div class="bp-band-title">顶层 · 洞察与决策输出（资料准、看得清、出得准）</div>
-        <div class="chip-wrap">
-          <span class="chip">全链路溯源（10 类单据双向穿透）</span>
-          <span class="chip">MRP 运算解释与快照</span>
-          <span class="chip">管理监测（健康巡检 / 日进度）</span>
-          <span class="chip">双模式工单进度报表</span>
-          <span class="chip">GR/IR 余额分析</span>
-          <span class="chip">高清 PDF 导出</span>
+        <div class="bp-band-head">
+          <div class="bp-band-title">顶层 · 洞察与决策输出</div>
+          <div class="bp-band-sub">资料准 · 看得清（续见右页 P5 →）</div>
+        </div>
+        <div class="bp-top-items">
+          <div class="bp-top-item"><strong>全链路溯源</strong><span>10 类单据双向穿透，图形 / 列表双视图</span></div>
+          <div class="bp-top-item"><strong>MRP 运算解释</strong><span>冻结快照、数量桥与两档例外码</span></div>
+          <div class="bp-top-item"><strong>管理监测</strong><span>健康巡检主动预警与生产日进度汇总</span></div>
         </div>
       </div>
 
-      <div class="gap-sm">
-        <div style="font-size:9pt;font-weight:800;color:var(--blue);letter-spacing:0.04em;">中层 · 业务闭环前半程（01 → 03）</div>
+      <div class="bp-mid-label">
+        <span>中层 · 业务闭环前半程（01 → 03）</span>
+        <span class="bp-link">衔接右页 04 执行协同 →</span>
+      </div>
+
+      <div class="bp-steps">
         <div class="step-card">
-          <div class="step-head"><strong>01 主数据打底</strong><span>BASIS / MM</span></div>
-          <p>统一组织、客商、物料、多层结构与记账口径，是整个系统准确可信的底座。</p>
+          <div>
+            <div class="step-head"><strong>01 主数据打底</strong><span>BASIS / MM</span></div>
+            <p>统一组织、客商、物料、多层结构与记账口径，是整个系统准确可信的底座。</p>
+            <div class="step-ctrl"><strong>关键控制：</strong>1～200 SKU 变体批量生成 · 最高 100 层 BOM 与循环依赖检测</div>
+          </div>
           <div class="step-docs">公司/工厂/部门 · 汇率 · 尺码组/颜色/型号 · 物料资料 · 多层 BOM · 科目确定</div>
         </div>
+
+        <div class="step-arrow" aria-hidden="true">↓</div>
+
         <div class="step-card">
-          <div class="step-head"><strong>02 接单与需求</strong><span>SD</span></div>
-          <p>承接客户需求并拆解为可执行的内部工厂订单需求，串联下游计划与追溯。</p>
+          <div>
+            <div class="step-head"><strong>02 接单与需求</strong><span>SD</span></div>
+            <p>承接客户需求并拆解为可执行的内部工厂订单需求，串联下游计划与追溯。</p>
+            <div class="step-ctrl"><strong>关键控制：</strong>预告消耗与接管联动 · 源单据自动挂接 OrderPegging 供需边</div>
+          </div>
           <div class="step-docs">预告订单(SFO) · 销售订单(SO) · 工厂订单(FO)</div>
         </div>
+
+        <div class="step-arrow" aria-hidden="true">↓</div>
+
         <div class="step-card red">
-          <div class="step-head"><strong>03 MRP 运算</strong><span>PP / MRP</span></div>
-          <p>按低阶码自顶向下精准平衡供需，输出带快照、数量桥与例外码的可解释建议。</p>
+          <div>
+            <div class="step-head"><strong>03 MRP 运算</strong><span>PP / MRP</span></div>
+            <p>按低阶码自顶向下精准平衡供需，输出带快照、数量桥与例外码的可解释建议。</p>
+            <div class="step-ctrl"><strong>关键控制：</strong>自动扣除待出货占用与已追溯结余 · 5 级参数继承与定时排程 →</div>
+          </div>
           <div class="step-docs">MRP 参数 · MRP 排程 · 物料需求计划(MRP) · 供需快照与例外码</div>
+        </div>
+      </div>
+
+      <div class="bp-cross">
+        <div class="bp-cross-title">横切支撑 · ADM（系统管理）与 RPT（报表中心）贯穿 01 → 06</div>
+        <div class="bp-cross-text">数据同源 · 岗位权限可控 · 关键状态操作全程留痕 · 导入 / 导出中心统一管控</div>
+      </div>
+
+      <div class="bp-band bot">
+        <div class="bp-band-head">
+          <div class="bp-band-title">底层 · 平台支撑（架构与权限治理）</div>
+          <div class="bp-band-sub">管得住 · 守住数据边界</div>
+        </div>
+        <div class="bp-bot-items">
+          <div class="bp-bot-item">多公司 / 多工厂架构</div>
+          <div class="bp-bot-item">HR / IT 职责分离（SoD）</div>
+          <div class="bp-bot-item">三大防自提权硬防线</div>
+          <div class="bp-bot-item">公司/工厂/仓库三维权限</div>
         </div>
       </div>
     </div>
@@ -468,41 +583,82 @@
   </section>
 
   <!-- P5 全景蓝图（右） -->
-  <section class="page odd">
+  <section class="page odd bp-spread">
     <div class="p-header"><span class="kicker">02 · 数字化核心全景蓝图（右页）</span><span>三层架构 · 端到端闭环</span></div>
     <h2 class="sec-title">从执行协同到业财关账</h2>
-    <p class="sec-lead">ADM（系统管理）与 RPT（报表中心）作为横切支撑层贯穿全部六步环节，确保数据同源、权限可控、全程可回溯。</p>
+    <p class="sec-lead">业务在六步闭环内高效流转，数据在同源账本中自动沉淀，管理端随时回看数据健康状态与执行进度。</p>
 
-    <div class="gap-md" style="flex:1;">
-      <div class="gap-sm">
-        <div style="font-size:9pt;font-weight:800;color:var(--blue);letter-spacing:0.04em;">中层 · 业务闭环后半程（04 → 06）</div>
+    <div class="bp-grid">
+      <div class="bp-band top">
+        <div class="bp-band-head">
+          <div class="bp-band-title">顶层 · 洞察与决策输出（续）</div>
+          <div class="bp-band-sub">（← 接左页 P4）出得准 · 可核对</div>
+        </div>
+        <div class="bp-top-items">
+          <div class="bp-top-item"><strong>工单进度报表</strong><span>双模式导出，直看齐套率与欠料项数</span></div>
+          <div class="bp-top-item"><strong>GR/IR 余额分析</strong><span>实时追踪未清收货，核对暂估与差异</span></div>
+          <div class="bp-top-item"><strong>高清 PDF 输出</strong><span>矢量排版直出矩阵单据与中/英双语</span></div>
+        </div>
+      </div>
+
+      <div class="bp-mid-label">
+        <span>中层 · 业务闭环后半程（04 → 06）</span>
+        <span class="bp-link">← 承接左页 03 MRP 运算</span>
+      </div>
+
+      <div class="bp-steps">
         <div class="step-card">
-          <div class="step-head"><strong>04 执行协同</strong><span>SCM / PP</span></div>
-          <p>协同推进采购、委外加工与多级半成品生产，同屏掌控加工成品与发料组件。</p>
+          <div>
+            <div class="step-head"><strong>04 执行协同</strong><span>SCM / PP</span></div>
+            <p>协同推进采购、委外加工与多级半成品生产，同屏掌控加工成品与发料组件。</p>
+            <div class="step-ctrl"><strong>关键控制：</strong>← 转单冻结独立用料清单 · 倒扣料异常清单与容差结案拦截</div>
+          </div>
           <div class="step-docs">采购申请(PR) · 采购订单(PO) · 委外加工订单(OSO) · PLO / MO · 产量回馈(MOR)</div>
         </div>
+
+        <div class="step-arrow" aria-hidden="true">↓</div>
+
         <div class="step-card">
-          <div class="step-head"><strong>05 仓储收发</strong><span>WM</span></div>
-          <p>按仓库与批次沉淀每一笔实物流水，严格控账控耗，实时联动成本与库存状态。</p>
+          <div>
+            <div class="step-head"><strong>05 仓储收发</strong><span>WM</span></div>
+            <p>按仓库与批次沉淀每一笔实物流水，严格控账控耗，实时联动成本与库存状态。</p>
+            <div class="step-ctrl"><strong>关键控制：</strong>委外仓发料与倒冲流水清晰可溯 · 可配置仓库是否参与 MRP</div>
+          </div>
           <div class="step-docs">收货(GR) · 退货(PRT/CRT) · 领退料(SI/SIR) · 调拨(ST) · 盘点(PI) · 交货(DN)</div>
         </div>
+
+        <div class="step-arrow" aria-hidden="true">↓</div>
+
         <div class="step-card red">
-          <div class="step-head"><strong>06 财务关账</strong><span>FI</span></div>
-          <p>业务与财务同源入账，完成三单匹配、价差/汇差分离、成本结算与双期间结账。</p>
+          <div>
+            <div class="step-head"><strong>06 财务关账</strong><span>FI</span></div>
+            <p>业务与财务同源入账，完成三单匹配、价差/汇差分离、成本结算与双期间结账。</p>
+            <div class="step-ctrl"><strong>关键控制：</strong>规则驱动自动凭证 · 先资金后核销 · 库存与会计双关账防呆</div>
+          </div>
           <div class="step-docs">应收/应付发票与贷项 · 收付款核销 · 自动凭证 · GR/IR · 固定资产 · 成本与结账</div>
         </div>
       </div>
 
-      <div class="bp-band bot" style="margin-top:auto;">
-        <div class="bp-band-title">底层 · 平台支撑（管得住、延展强）</div>
-        <div class="chip-wrap">
-          <span class="chip">多公司 / 多工厂</span>
-          <span class="chip">HR / IT 职责分离</span>
-          <span class="chip">三大防自提权硬防线</span>
-          <span class="chip">公司/工厂/仓库三维资料权限</span>
-          <span class="chip">中 / 英 / 越三语切换</span>
-          <span class="chip">导入 / 导出中心</span>
-          <span class="chip">关键状态操作记录</span>
+      <div class="bp-cross">
+        <div class="bp-cross-title">核心经营闭环逻辑</div>
+        <div class="bp-cross-flow">
+          <span>资料准确</span><span class="arr">→</span>
+          <span>减错买/漏料/停线</span><span class="arr">→</span>
+          <span>降库存降报废 + 增效率</span><span class="arr">→</span>
+          <span>改善现金流与利润</span>
+        </div>
+      </div>
+
+      <div class="bp-band bot">
+        <div class="bp-band-head">
+          <div class="bp-band-title">底层 · 平台支撑（协作与运维保障）</div>
+          <div class="bp-band-sub">延展强 · 保障长期稳健运行</div>
+        </div>
+        <div class="bp-bot-items">
+          <div class="bp-bot-item">中 / 英 / 越三语切换</div>
+          <div class="bp-bot-item">导入 / 导出中心</div>
+          <div class="bp-bot-item">关键状态操作记录</div>
+          <div class="bp-bot-item">内置岗位操作手册</div>
         </div>
       </div>
     </div>
@@ -513,13 +669,13 @@
   <section class="page even">
     <div class="p-header"><span class="kicker">03 · 核心能力 ①②</span><span>主数据、深层 BOM 与全链路溯源</span></div>
     <h2 class="sec-title">深层多级 BOM 与全链路溯源</h2>
-    <div class="gap-sm" style="flex:1;">
+    <div class="gap-sm" style="flex:1; gap:2.8mm;">
       <div class="kpi-3 tabular">
-        <div class="kpi"><strong>1～200</strong><span>单次 SKU 变体生成</span></div>
-        <div class="kpi"><strong>200×50</strong><span>单批 BOM 矩阵规模</span></div>
-        <div class="kpi"><strong>100 层</strong><span>低阶码最大下钻深度</span></div>
+        <div class="kpi" style="padding:1.9mm;"><strong>1～200</strong><span>单次 SKU 变体生成</span></div>
+        <div class="kpi" style="padding:1.9mm;"><strong>200×50</strong><span>单批 BOM 矩阵规模</span></div>
+        <div class="kpi" style="padding:1.9mm;"><strong>100 层</strong><span>低阶码最大下钻深度</span></div>
       </div>
-      <div class="card accent">
+      <div class="card accent" style="padding:3.2mm 4.2mm;">
         <h3>① 统一主数据与深层多级 BOM</h3>
         <ul>
           <li><strong>多维变体：</strong>向导式勾选多属性组合批量生成物料 SKU（1～200 个）及工厂物料档案。</li>
@@ -529,15 +685,15 @@
       </div>
       <div class="grid-2">
         <div class="shot">
-          <img src="../assets/mm08-material-variants.png" alt="多维变体向导" />
+          <img src="../assets/mm08-material-variants.png" alt="多维变体向导" style="height:30mm; object-fit:contain; background:#ffffff;" />
           <div class="shot-cap">多维变体向导（MM08）</div>
         </div>
         <div class="shot">
-          <img src="../assets/pp01-bom-variants.png" alt="BOM 变体矩阵" />
+          <img src="../assets/pp01-bom-variants.png" alt="BOM 变体矩阵" style="height:30mm; object-fit:contain; background:#ffffff;" />
           <div class="shot-cap">BOM 变体矩阵（PP01）</div>
         </div>
       </div>
-      <div class="card red">
+      <div class="card red" style="padding:3.2mm 4.2mm;">
         <h3>② 全链路溯源与半成品匹配追踪（OrderPegging）</h3>
         <ul>
           <li>贯通 <strong>SFO / SO / FO / MRP / PLO / MO / PR / PO / OSO / GR</strong> 共 10 类单据双向穿透（图形 / 列表双视图）。</li>
@@ -545,8 +701,8 @@
           <li>节点详情联动三维资料权限过滤，范围外自动隐去单号、状态与数量。</li>
         </ul>
       </div>
-      <div class="shot">
-        <img src="../assets/sd03-sales-order-pegging.png" alt="全链路溯源图形视图" style="max-height:80mm; object-fit:contain; background:#ffffff;" />
+      <div class="shot" style="margin-top:auto; margin-bottom:2mm;">
+        <img src="../assets/sd03-sales-order-pegging-brochure.png" alt="全链路溯源图形视图" style="width:100%; max-height:100mm; object-fit:contain; background:#ffffff; padding:1.5mm;" />
         <div class="shot-cap">全链路溯源分析图（SD03 · 虚构鞋业示例数据）</div>
       </div>
     </div>
