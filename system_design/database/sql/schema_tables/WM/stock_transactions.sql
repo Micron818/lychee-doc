@@ -25,6 +25,7 @@ CREATE TABLE lychee_erp.stock_transactions
 	source_doc_no varchar(50) NOT NULL,
 	source_doc_item_id bigint NULL,
 	source_doc_item_no integer NULL,
+	stock_type varchar(20) NULL,    -- UNRESTRICTED, INSPECTION, BLOCKED；歷史流水可為 NULL
 	remarks text NULL,
 	created_at timestamp without time zone NULL,
 	updated_at timestamp without time zone NULL,
@@ -70,5 +71,10 @@ ALTER TABLE lychee_erp.stock_transactions ADD CONSTRAINT fk_stock_transactions_m
 COMMENT ON COLUMN lychee_erp.stock_transactions.transaction_type
 	IS 'GOODS_RECEIPT,PRODUCTION_RECEIPT,PURCHASE_RETURN,DELIVERY,CUSTOMER_RETURN,STOCK_ISSUE,STOCK_ISSUE_RETURN,ADJUSTMENT,STOCK_TRANSFER,BACKFLUSH。冲销沿用原过账类型（进出方向对调）；PURCHASE_RETURN 仅用于采购退货单；STOCK_ISSUE_RETURN 仅用于领料退料单；CUSTOMER_RETURN 仅用于客户退货单'
 ;
+
+COMMENT ON COLUMN lychee_erp.stock_transactions.stock_type
+	IS 'UNRESTRICTED, INSPECTION, BLOCKED; historical rows may be NULL'
+;
+
 
  

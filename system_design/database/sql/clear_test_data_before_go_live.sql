@@ -98,6 +98,7 @@ TRUNCATE TABLE
     lychee_erp.mrp_runs,
 
     -- 质量检验单（不含检验方案与检验特性）
+    lychee_erp.inspection_decisions,
     lychee_erp.inspection_results,
     lychee_erp.inspection_orders,
 

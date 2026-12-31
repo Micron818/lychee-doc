@@ -13,6 +13,8 @@ CREATE TABLE lychee_erp.material_factories
 	issue_warehouse_id bigint NULL,
 	is_batch_mandatory boolean NOT NULL   DEFAULT false,
 	is_backflush boolean NOT NULL   DEFAULT false,
+	is_iqc_required boolean NOT NULL   DEFAULT false,
+	is_fqc_required boolean NOT NULL   DEFAULT false,
 	under_issue_tolerance numeric(18,6) NOT NULL   DEFAULT 0,
 	under_delivery_tolerance numeric(18,6) NOT NULL   DEFAULT 0,
 	created_at timestamp without time zone NULL,
@@ -35,5 +37,14 @@ CREATE INDEX ixfk_material_factories_materials ON lychee_erp.material_factories 
 ALTER TABLE lychee_erp.material_factories ADD CONSTRAINT fk_material_factories_materials
 	FOREIGN KEY (material_id) REFERENCES lychee_erp.materials (id) ON DELETE No Action ON UPDATE No Action
 ;
+
+COMMENT ON COLUMN lychee_erp.material_factories.is_iqc_required
+	IS 'When true, incoming receipts default to inspection stock and may generate IQC orders'
+;
+
+COMMENT ON COLUMN lychee_erp.material_factories.is_fqc_required
+	IS 'When true, finished-goods receipts default to inspection stock and may generate FQC orders'
+;
+
 
  

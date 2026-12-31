@@ -153,10 +153,14 @@ WM 模組負責管理企業的庫存與物流作業。核心功能包含 **倉�
 1.  **即時庫存 (stock_on_hand)**
     *   **用途**: 查詢「當下有多少貨」。
     *   **維度**: 工廠 + 倉庫 + 物料 + 批號（核心索引）。
-    *   **關鍵欄位**:
-        *   `physical_quantity`: 帳面實物數量。
-        *   `reserved_quantity`: 已鎖定但未出庫數（如訂單 / 工單預留）。
-        *   `blocked_quantity` / `qa_quantity`: 凍結與待檢數量，不計入可用數。
+    *   **關鍵欄位**（互斥三桶，彼此獨立不重疊）:
+        *   `physical_quantity`: 非限制可用實物（`UNRESTRICTED`）。
+        *   `reserved_quantity`: 非限制可用實物中已被草稿領料 / 調撥 / 交貨預留的數量，只扣減 `physical_quantity`。
+        *   `qa_quantity`: 待檢實物（`INSPECTION`）。
+        *   `blocked_quantity`: 凍結 / 不合格實物（`BLOCKED`）。
+        *   可分配 / MRP 可用庫存 = `physical_quantity - reserved_quantity`。
+        *   倉內總實物（僅報表展示）= `physical_quantity + qa_quantity + blocked_quantity`。
+        *   嚴禁再從 `physical_quantity` 減去 `qa_quantity` 或 `blocked_quantity`。
         *   `location_code`: 儲位代碼。
 
 2.  **異動明細 (stock_transactions)**
@@ -166,6 +170,7 @@ WM 模組負責管理企業的庫存與物流作業。核心功能包含 **倉�
         *   `before_quantity` / `in_quantity` / `out_quantity` / `after_quantity`: 數量變動軌跡，確保帳務連續性。
         *   `unit_cost` / `total_amount`: 異動當下的成本與金額，用於庫存估值。
         *   `source_doc_id` / `source_doc_type`: 追溯至觸發異動的原始單據。
+        *   `stock_type`: 本筆流水實際變動的庫存桶（`UNRESTRICTED` / `INSPECTION` / `BLOCKED`）。歷史流水可為 `NULL`。
 
 3.  **庫存期間 (inventory_periods)**
     *   **用途**: 定義庫存月結 / 進耗存報表的會計期間（起迄日、關帳狀態）。

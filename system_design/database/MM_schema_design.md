@@ -18,7 +18,7 @@ MM 模組負責管理系統中所有的物料主檔資料，包含分類、屬�
 *   **產品變體**: `product_models` (型體), `colors` (顏色), `product_sizes` (尺碼), `product_size_groups` / `product_size_group_items`
 *   **款色碼**: `product_model_colors`、`product_model_size_codes`
 *   **單位換算**: `material_unit_conversions` (物料級)、`standard_unit_conversions` (標準單位)
-*   **工廠屬性**: `material_factories`（收發倉、批號、倒沖、容差）
+*   **工廠屬性**: `material_factories`（收發倉、批號、倒沖、容差、IQC/FQC 檢驗開關）
 *   **圖檔**: `material_images`、`product_model_images`
 
 ## 3. 資料表清單與設計備忘
@@ -85,6 +85,7 @@ MM 模組負責管理系統中所有的物料主檔資料，包含分類、屬�
     *   `receiving_warehouse_id` / `issue_warehouse_id`: 預設收貨倉、發料倉。
     *   `is_batch_mandatory`: 是否強制批號。
     *   `is_backflush`: 是否倒沖。
+    *   `is_iqc_required` / `is_fqc_required`: 工廠級進料 / 成品檢驗開關，預設 `false`。
     *   `under_issue_tolerance` / `under_delivery_tolerance`: 短發、短交容差。
 *   **唯一約束**: `(tenant_id, factory_id, material_id)`。
 
