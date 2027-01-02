@@ -1,7 +1,7 @@
 # QM 质量管理模块重构
 
 > 编写日期：2026-12-31  
-> 状态：已评审定稿。P0 / P0.5 / P1 / P2 已实现；P2.1 把待检库存计入 MRP 供给；P3 起进入 FQC 成品检验集成。  
+> 状态：已评审定稿。P0 / P0.5 / P1 / P2 / P2.1 / P3 已实现；P4 起进入 IPQC / OQC 与增强。  
 > 取代对象：`system_design/database/QM_schema_design.md` 及 `baseline/01-schema.sql` 中已建但未使用的 5 张 `inspection_*` 草稿表。
 
 系统已完成 MM（物料）、SCM（采购/委外）、PP（生产）与 WM（仓储）主流程，但尚未接入质量检验闭环。早期草稿表零代码引用、零外部外键依赖、零种子数据，且与现行枚举、组织维度、行级溯源、单号生成及资料范围规范存在多处落差。本方案确定：**通过 `v2` 增量脚本删除旧草稿表并重新设计 QM 数据架构，同时先统一 `stock_on_hand` 的待检/冻结桶口径**，再分阶段上线 `lychee-erp-qm`。
@@ -19,7 +19,7 @@
 | 5 | 统一 `stock_on_hand` 为**互斥三桶口径** | `physical_quantity`（非限制可用实物）、`qa_quantity`（待检实物）、`blocked_quantity`（冻结实物）互相独立不重叠。实施 QM 前作为 **P0** 先修正 MRP 与选库存查询公式 |
 | 6 | 检验结果快照化 + 多样本 + 部分处置 | `inspection_results` 记录 `inspection_plan_item_id`、`sample_no` 及规格快照（目标值/上下限/预期文本）；新增 `inspection_decisions` 明细表支持同一检验单**部分允收、部分特采、部分拒收、部分报废** |
 | 7 | 检验单据化、可冲销、可追溯 | 单号走 `DocumentTypeEnum.INSPECTION_ORDER` + `sys_doc_sequence`；支持行级 `source_doc_*` 五列溯源；过账/反过账或处置/冲销写入 `operation_logs` 与成对 `stock_transactions` |
-| 8 | 分期交付，优先打通 IQC 闭环 | P0 桶口径对齐 & 删旧表（已完成）→ P0.5 对账/取号/约束补丁 → P1 模块骨架 & 检验主档 → P2 IQC 闭环 → P3 FQC 集成 → P4 IPQC / OQC / 缺陷与报表 |
+| 8 | 分期交付，优先打通 IQC 闭环 | P0 桶口径对齐 & 删旧表（已完成）→ P0.5 对账/取号/约束补丁 → P1 模块骨架 & 检验主档 → P2 IQC 闭环 → P2.1 待检计入 MRP → P3 FQC 集成（已完成）→ P4 IPQC / OQC / 缺陷与报表 |
 
 ---
 
