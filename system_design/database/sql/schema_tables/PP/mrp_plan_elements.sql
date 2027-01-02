@@ -9,7 +9,7 @@ CREATE TABLE lychee_erp.mrp_plan_elements
 	mrp_run_id bigint NOT NULL,
 	factory_id bigint NOT NULL,
 	material_id bigint NOT NULL,
-	element_type varchar(30) NOT NULL,
+	element_type varchar(30) NOT NULL, -- ON_HAND, INSPECTION_STOCK, DEMAND, SCHEDULED_RECEIPT, PLANNED_RECEIPT
 	element_date date NULL,
 	quantity numeric(18,6) NULL,
 	projected_available numeric(18,6) NULL,

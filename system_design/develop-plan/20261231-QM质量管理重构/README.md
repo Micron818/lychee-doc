@@ -1,7 +1,7 @@
 # QM 质量管理模块重构
 
 > 编写日期：2026-12-31  
-> 状态：已评审定稿。P0 / P0.5 / P1 / P2 已实现；P3 起进入 FQC 成品检验集成。  
+> 状态：已评审定稿。P0 / P0.5 / P1 / P2 已实现；P2.1 把待检库存计入 MRP 供给；P3 起进入 FQC 成品检验集成。  
 > 取代对象：`system_design/database/QM_schema_design.md` 及 `baseline/01-schema.sql` 中已建但未使用的 5 张 `inspection_*` 草稿表。
 
 系统已完成 MM（物料）、SCM（采购/委外）、PP（生产）与 WM（仓储）主流程，但尚未接入质量检验闭环。早期草稿表零代码引用、零外部外键依赖、零种子数据，且与现行枚举、组织维度、行级溯源、单号生成及资料范围规范存在多处落差。本方案确定：**通过 `v2` 增量脚本删除旧草稿表并重新设计 QM 数据架构，同时先统一 `stock_on_hand` 的待检/冻结桶口径**，再分阶段上线 `lychee-erp-qm`。
@@ -47,5 +47,6 @@
 | 7 | `is_iqc_required=true` 时的强制力与覆盖范围？ | 仅限 `PURCHASE` / `OUTSOURCE`（及 P3 `PRODUCTION_REPORT`）拉单；后端强制写入 `INSPECTION`（覆盖前端默认），禁止明细改回 `UNRESTRICTED` |
 | 8 | 检验单 FQC 来源与拒收/报废后续？ | FQC 来源锁定 `GOODS_RECEIPT_ITEM`（复用 IQC）；`REJECT`/`SCRAP` 统一移至 `BLOCKED`（或报废仓），采购退货禁退未处置的 `INSPECTION` 行 |
 | 9 | 关账对账与 `INSPECTION_DECISION` 流水口径？ | 对账账面量改为三桶合计 `physical + qa + blocked`；成本汇总排除 `INSPECTION_DECISION`，进耗存排除同仓转桶、保留跨仓变动 |
+| 10 | 收货入待检后重算 MRP 会不会重复建议采购？ | 待检量 `qa_quantity` **不**进入可用库存，但作为 MRP 独立供给 `INSPECTION_STOCK` 计入净算。领料 / 选库存 / ATP 仍只看 `physical − reserved`。冻结量不进 MRP。详见 `02` §3.4 |
 
 > 上述「核心决策速览」为 8 条架构原则；「已锁定细项决策」记录评审后逐项敲定的业务口径。

@@ -59,6 +59,7 @@ inspection_orders (检验单头) ─────────< inspection_results
 - `StockType`（`UNRESTRICTED`, `INSPECTION`, `BLOCKED`）：用于 `inspection_decisions`、`stock_transactions`
 - `DocumentTypeEnum`：**新增** `INSPECTION_ORDER`（单号前缀 `IQ`）
 - `StockTransactionType`：**新增** `INSPECTION_DECISION`（或 `STOCK_STATUS_CHANGE`，建议 `INSPECTION_DECISION` 以清晰区分与普通调拨）
+- `MrpElementType`：**新增** `INSPECTION_STOCK`。`mrp_plan_elements.element_type` 已是 `varchar(30)`，不必改表。供需解释用这一行展示待检供给，不改 `on_hand_quantity`
 
 ---
 

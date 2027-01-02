@@ -54,7 +54,7 @@ MRP202612090001 对 `Z01027-A`（工厂 8，成品仓 F1-K03，参与 MRP）的�
 
 | # | 决定 |
 |---|---|
-| 1 | 仓库可用量的口径不变：启用且 `isMrpRelevant` 的仓库，physical − reserved − blocked − qa。停用仓、不参与 MRP 的仓仍不计入 |
+| 1 | 仓库可用量的口径：启用且 `isMrpRelevant` 的仓库，physical − reserved。待检量另作 MRP 供给，不进入本可用量，待出货占用也不扣待检量。停用仓、不参与 MRP 的仓仍不计入 |
 | 2 | 实际扣减 = `min(占用合计, max(0, 仓库可用量))`。进入净算的可用库存 = 仓库可用量 − 实际扣减。仓库可用量为负时实际扣减是 0，负数原样进入净算 |
 | 3 | 先在一张工厂订单明细内把已完工分给挂在它上面的销售追溯，再按销售明细、工厂汇总。同一销售明细的已交货只减一次，并按工厂 id 分到各厂 |
 | 4 | 工厂订单状态是 `CONFIRMED` / `IN_PROGRESS` / `COMPLETED`，且存在 `pegged_quantity > 0` 的 `SALES_ORDER → FACTORY_ORDER` 追溯，才参与占用。不看表头 `source_type`。`takeoverFromForecast` 不改表头，表头仍是 `FORECAST` 时，被销售订单接走的那一段完工要占用。`COMPLETED` 仍不形成需求。`DRAFT` / `CLOSED` / `CANCELLED` 不占用 |

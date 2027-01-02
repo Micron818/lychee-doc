@@ -159,6 +159,8 @@ WM 模組負責管理企業的庫存與物流作業。核心功能包含 **倉�
         *   `qa_quantity`: 待檢實物（`INSPECTION`）。
         *   `blocked_quantity`: 凍結 / 不合格實物（`BLOCKED`）。
         *   可分配 / MRP 可用庫存 = `physical_quantity - reserved_quantity`。
+        *   MRP 待檢供給 = 啟用且參與 MRP 的倉庫上 `qa_quantity` 合計。它進入淨算，但不進入可用庫存，也不能領料。
+        *   `blocked_quantity` 不進入 MRP。
         *   倉內總實物（僅報表展示）= `physical_quantity + qa_quantity + blocked_quantity`。
         *   嚴禁再從 `physical_quantity` 減去 `qa_quantity` 或 `blocked_quantity`。
         *   `location_code`: 儲位代碼。
